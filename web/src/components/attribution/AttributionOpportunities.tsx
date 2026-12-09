@@ -145,9 +145,9 @@ export function AttributionOpportunities({
   };
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
+        <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <Target size={15} className="text-purple-400" />
           <span>Central de Oportunidades & Ações Prioritárias</span>
         </div>
@@ -162,19 +162,19 @@ export function AttributionOpportunities({
           return (
             <div
               key={opp.id}
-              className="bg-[#161B26] border border-zinc-800/80 hover:border-zinc-700 rounded-xl p-3.5 flex flex-col justify-between space-y-2.5 transition-all shadow-md group"
+              className="bg-[#0f1012] border border-[#1f2125] hover:border-[#1f2125] rounded-xl p-3.5 flex flex-col justify-between space-y-2.5 transition-all shadow-md group"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 shrink-0">
+                  <div className="p-1.5 rounded-lg bg-[#0f1012] border border-[#1f2125] shrink-0">
                     <Icon size={15} className={opp.iconColor} />
                   </div>
-                  <h4 className="text-xs font-bold text-white truncate" title={opp.title}>
+                  <h4 className="text-xs font-semibold text-white truncate" title={opp.title}>
                     {opp.title}
                   </h4>
                 </div>
                 <span
-                  className={`text-[9px] px-2 py-0.5 rounded font-bold border whitespace-nowrap shrink-0 ${opp.priorityBadgeColor}`}
+                  className={`text-[11px] px-2 py-0.5 rounded font-semibold border whitespace-nowrap shrink-0 ${opp.priorityBadgeColor}`}
                 >
                   {opp.priorityLabel}
                 </span>
@@ -189,11 +189,11 @@ export function AttributionOpportunities({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between">
+              <div className="pt-2 border-t border-[#1f2125] flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => handleAction(opp)}
-                  className="w-full py-1.5 px-3 rounded-lg bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  className="w-full py-1.5 px-3 rounded-lg bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>{opp.actionButtonText}</span>
                   <ExternalLink size={12} />

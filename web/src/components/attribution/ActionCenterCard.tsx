@@ -38,7 +38,7 @@ export function ActionCenterCard({
   const list = getActiveList();
 
   return (
-    <div className="bg-[#111C44]/50 border border-[#2B3674] rounded-xl p-5 mb-5 backdrop-blur-md shadow-xl">
+    <div className="bg-[#0f1012]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl">
       {/* Header do Action Center */}
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
         <div className="flex items-center gap-2">
@@ -46,9 +46,9 @@ export function ActionCenterCard({
             <Target className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+            <h3 className="text-base font-semibold text-white flex items-center gap-2">
               Decisões da ATM
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
                 Action Center & Aprendizado
               </span>
             </h3>
@@ -57,13 +57,13 @@ export function ActionCenterCard({
         </div>
 
         {/* 4 Abas de Navegação (incluindo Aprendizado) */}
-        <div className="bg-[#0B1437] border border-[#1B255A] p-1 rounded-lg flex items-center gap-1 text-xs font-semibold flex-wrap">
+        <div className="bg-[#08090a] border border-[#23252a] p-1 rounded-lg flex items-center gap-1 text-xs font-semibold flex-wrap">
           <button
             type="button"
             onClick={() => setActiveTab('pending')}
             className={`px-3 py-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'pending'
-                ? 'bg-purple-600 text-white shadow-sm font-bold'
+                ? 'bg-purple-600 text-white shadow-sm font-semibold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -76,7 +76,7 @@ export function ActionCenterCard({
             onClick={() => setActiveTab('executed')}
             className={`px-3 py-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'executed'
-                ? 'bg-purple-600 text-white shadow-sm font-bold'
+                ? 'bg-purple-600 text-white shadow-sm font-semibold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -89,7 +89,7 @@ export function ActionCenterCard({
             onClick={() => setActiveTab('rolled_back')}
             className={`px-3 py-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'rolled_back'
-                ? 'bg-purple-600 text-white shadow-sm font-bold'
+                ? 'bg-purple-600 text-white shadow-sm font-semibold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -102,7 +102,7 @@ export function ActionCenterCard({
             onClick={() => setActiveTab('learning')}
             className={`px-3 py-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'learning'
-                ? 'bg-indigo-600 text-white shadow-sm font-bold'
+                ? 'bg-indigo-600 text-white shadow-sm font-semibold'
                 : 'text-indigo-300 hover:text-white'
             }`}
           >
@@ -119,8 +119,8 @@ export function ActionCenterCard({
           <RecommendationPerformanceCard />
         </div>
       ) : list.length === 0 ? (
-        <div className="bg-[#0B1437]/60 border border-[#1B255A] rounded-lg p-6 text-center text-xs text-slate-400 space-y-1">
-          <p className="font-bold text-slate-300">
+        <div className="bg-[#08090a]/60 border border-[#23252a] rounded-lg p-6 text-center text-xs text-slate-400 space-y-1">
+          <p className="font-semibold text-slate-300">
             Nenhuma decisão {activeTab === 'pending' ? 'pendente' : activeTab === 'executed' ? 'executada' : 'revertida'} no momento.
           </p>
           <p className="text-[11px] text-slate-500">A ATM continua monitorando suas campanhas para sugerir ações com segurança.</p>
@@ -134,14 +134,14 @@ export function ActionCenterCard({
             return (
               <div
                 key={act.id || idx}
-                className="bg-[#0B1437]/90 border border-[#1B255A] hover:border-purple-500/40 rounded-lg p-4 flex items-center justify-between flex-wrap gap-3 transition-all"
+                className="bg-[#08090a]/90 border border-[#23252a] hover:border-purple-500/40 rounded-lg p-4 flex items-center justify-between flex-wrap gap-3 transition-all"
               >
                 <div className="space-y-1 max-w-xl">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-white truncate max-w-[280px]">
+                    <span className="text-xs font-semibold text-white truncate max-w-[280px]">
                       {act.campaignName}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
+                    <span className="text-[11.5px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono">
                       {act.actionType}
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export function ActionCenterCard({
                     <button
                       type="button"
                       onClick={() => onReviewAction(act)}
-                      className="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-purple-600/20 cursor-pointer active:scale-95 transition-all"
+                      className="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-600/20 cursor-pointer transition-all"
                     >
                       <span>Revisar proposta</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

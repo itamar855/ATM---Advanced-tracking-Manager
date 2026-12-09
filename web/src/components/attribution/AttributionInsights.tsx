@@ -90,8 +90,8 @@ export function AttributionInsights({
   }
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 shadow-lg">
-      <div className="flex items-center gap-2 text-xs font-bold text-white">
+    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3 shadow-lg">
+      <div className="flex items-center gap-2 text-xs font-semibold text-white">
         <Lightbulb size={14} className="text-amber-400" />
         <span>Insights de Vendas e Oportunidades</span>
       </div>
@@ -118,11 +118,11 @@ export function AttributionInsights({
               key={item.id}
               className={`p-3 rounded-lg border flex items-start gap-2.5 transition-all ${borderClass}`}
             >
-              <div className="p-1 rounded bg-zinc-900/80 mt-0.5 shrink-0">
+              <div className="p-1 rounded bg-[#0f1012] mt-0.5 shrink-0">
                 <Icon size={14} className={iconColor} />
               </div>
               <div className="space-y-1">
-                <h4 className="text-xs font-bold text-white">{item.title}</h4>
+                <h4 className="text-xs font-semibold text-white">{item.title}</h4>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
                   {item.description}
                 </p>

@@ -176,7 +176,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
 
   if (campaigns.length === 0) {
     return (
-      <div className="glass-card p-12 text-center flex flex-col items-center justify-center space-y-3">
+      <div className="card p-12 text-center flex flex-col items-center justify-center space-y-3">
         <Layers size={36} className="text-[var(--color-text-muted)]" />
         <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
           Nenhuma campanha encontrada nesta conta de anúncios
@@ -189,7 +189,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
   }
 
   return (
-    <div className="glass-card overflow-hidden">
+    <div className="card overflow-hidden">
       {/* Painel de Ações em Massa */}
       {selectedIds.length > 0 && (
         <div className="px-5 py-3.5 bg-blue-500/10 border-b border-blue-500/20 flex items-center justify-between flex-wrap gap-2 fade-in">
@@ -201,14 +201,14 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
             <button
               onClick={() => handleBulkAction("status", "active")}
               disabled={!!loadingAction}
-              className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1 hover:bg-emerald-500/30"
+              className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-emerald-500/30"
             >
               <Play size={11} /> Ativar em Lote
             </button>
             <button
               onClick={() => handleBulkAction("status", "paused")}
               disabled={!!loadingAction}
-              className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-bold flex items-center gap-1 hover:bg-amber-500/30"
+              className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-amber-500/30"
             >
               <Pause size={11} /> Pausar em Lote
             </button>
@@ -218,7 +218,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                 if (b) handleBulkAction("budget", Number(b));
               }}
               disabled={!!loadingAction}
-              className="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold flex items-center gap-1 hover:bg-blue-500/30"
+              className="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-blue-500/30"
             >
               <DollarSign size={11} /> Ajustar Orçamento
             </button>
@@ -284,7 +284,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                         </button>
                       )}
                     </td>
-                    <td className="font-bold text-[var(--color-text-primary)] text-xs">
+                    <td className="font-semibold text-[var(--color-text-primary)] text-xs">
                       <div className="flex items-center gap-2">
                         <span className="text-blue-400">🎯</span>
                         <span className="truncate max-w-[280px]" title={campaign.campaign_name}>
@@ -295,7 +295,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                     <td>
                       <span
                         className={cn(
-                          "px-2 py-0.5 text-[9px] font-bold rounded-full border uppercase",
+                          "px-2 py-0.5 text-[11px] font-semibold rounded-full border uppercase",
                           campaign.status === "active"
                             ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                             : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20"
@@ -313,7 +313,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               const b = prompt("Alterar orçamento diário da campanha (R$):", String(campaign.budget));
                               if (b) handleManage(campaign.campaign_id, "campaign", "budget", Number(b));
                             }}
-                            className="text-zinc-500 hover:text-blue-400 p-0.5 text-[10px]"
+                            className="text-zinc-500 hover:text-blue-400 p-0.5 text-[11.5px]"
                             title="Editar Orçamento"
                           >
                             ✏️
@@ -324,19 +324,19 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                     <td className="text-right text-xs font-semibold text-[var(--color-text-primary)]">
                       R$ {campaign.spend.toFixed(2)}
                     </td>
-                    <td className="text-right text-xs font-bold text-purple-400">
+                    <td className="text-right text-xs font-semibold text-purple-400">
                       R$ {campaign.revenue.toFixed(2)}
                     </td>
-                    <td className="text-right text-xs font-bold">
+                    <td className="text-right text-xs font-semibold">
                       <span className={campaign.profit >= 0 ? "text-emerald-400" : "text-rose-400"}>
                         R$ {campaign.profit.toFixed(2)}
                       </span>
                     </td>
-                    <td className="text-right text-xs font-extrabold text-blue-400">
+                    <td className="text-right text-xs font-semibold text-blue-400">
                       {campaign.roas.toFixed(2)}x
                     </td>
                     <td className="text-right text-xs text-[var(--color-text-muted)]">
-                      <span className="font-bold text-[var(--color-text-primary)]">{campaign.conversions}</span> | R$ {campaign.cpa.toFixed(2)}
+                      <span className="font-semibold text-[var(--color-text-primary)]">{campaign.conversions}</span> | R$ {campaign.cpa.toFixed(2)}
                     </td>
                     <td className="text-center">
                       <div className="flex items-center justify-center gap-1">
@@ -397,7 +397,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               </div>
                             </td>
                             <td>
-                              <span className={cn("px-1.5 py-0.2 text-[8px] font-bold rounded border uppercase", adset.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
+                              <span className={cn("px-1.5 py-0.2 text-[11px] font-semibold rounded border uppercase", adset.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
                                 {adset.status === "active" ? "Ativo" : "Pausado"}
                               </span>
                             </td>
@@ -409,7 +409,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                     const b = prompt("Alterar orçamento diário do conjunto (R$):", String(adset.budget || "50"));
                                     if (b) handleManage(adset.id, "adset", "budget", Number(b));
                                   }}
-                                  className="text-zinc-500 hover:text-purple-400 p-0.5 text-[10px]"
+                                  className="text-zinc-500 hover:text-purple-400 p-0.5 text-[11.5px]"
                                   title="Editar Orçamento do Conjunto"
                                 >
                                   ✏️
@@ -427,7 +427,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                 R$ {adset.profit.toFixed(2)}
                               </span>
                             </td>
-                            <td className="text-right text-xs font-bold text-blue-400">
+                            <td className="text-right text-xs font-semibold text-blue-400">
                               {adset.roas.toFixed(2)}x
                             </td>
                             <td className="text-right text-xs text-[var(--color-text-muted)]">
@@ -437,21 +437,21 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               <div className="flex items-center justify-center gap-1">
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "status", adset.status === "active" ? "paused" : "active")}
-                                  className="p-1 rounded hover:bg-zinc-800 text-zinc-400 hover:text-white"
+                                  className="p-1 rounded hover:bg-[#16171a] text-zinc-400 hover:text-white"
                                   title={adset.status === "active" ? "Pausar Conjunto" : "Ativar Conjunto"}
                                 >
                                   {adset.status === "active" ? <Pause size={11} className="text-amber-400" /> : <Play size={11} className="text-emerald-400" />}
                                 </button>
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "duplicate")}
-                                  className="p-1 rounded hover:bg-zinc-800 text-zinc-500 hover:text-purple-400"
+                                  className="p-1 rounded hover:bg-[#16171a] text-zinc-500 hover:text-purple-400"
                                   title="Duplicar Conjunto"
                                 >
                                   <Copy size={11} />
                                 </button>
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "delete")}
-                                  className="p-1 rounded hover:bg-zinc-800 text-zinc-500 hover:text-rose-400"
+                                  className="p-1 rounded hover:bg-[#16171a] text-zinc-500 hover:text-rose-400"
                                   title="Excluir Conjunto"
                                 >
                                   <Trash2 size={11} />
@@ -482,11 +482,11 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                     </div>
                                   </td>
                                   <td>
-                                    <span className={cn("px-1.5 py-0.2 text-[8px] font-bold rounded border uppercase", ad.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
+                                    <span className={cn("px-1.5 py-0.2 text-[11px] font-semibold rounded border uppercase", ad.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
                                       {ad.status === "active" ? "Ativo" : "Pausado"}
                                     </span>
                                   </td>
-                                  <td className="text-[10px] text-zinc-500 font-mono">Sob Conjunto</td>
+                                  <td className="text-[11.5px] text-zinc-500 font-mono">Sob Conjunto</td>
                                   <td className="text-right font-normal text-[var(--color-text-primary)]">
                                     R$ {ad.spend.toFixed(2)}
                                   </td>
@@ -498,7 +498,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                       R$ {ad.profit.toFixed(2)}
                                     </span>
                                   </td>
-                                  <td className="text-right font-bold text-blue-400">
+                                  <td className="text-right font-semibold text-blue-400">
                                     {ad.roas.toFixed(2)}x
                                   </td>
                                   <td className="text-right text-[var(--color-text-muted)]">
@@ -508,14 +508,14 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                     <div className="flex items-center justify-center gap-1">
                                       <button
                                         onClick={() => handleManage(ad.id, "ad", "status", ad.status === "active" ? "paused" : "active")}
-                                        className="p-1 rounded hover:bg-zinc-800 text-zinc-400 hover:text-white"
+                                        className="p-1 rounded hover:bg-[#16171a] text-zinc-400 hover:text-white"
                                         title={ad.status === "active" ? "Pausar Anúncio" : "Ativar Anúncio"}
                                       >
                                         {ad.status === "active" ? <Pause size={10} className="text-amber-400" /> : <Play size={10} className="text-emerald-400" />}
                                       </button>
                                       <button
                                         onClick={() => handleManage(ad.id, "ad", "delete")}
-                                        className="p-1 rounded hover:bg-zinc-800 text-zinc-500 hover:text-rose-400"
+                                        className="p-1 rounded hover:bg-[#16171a] text-zinc-500 hover:text-rose-400"
                                         title="Excluir Anúncio"
                                       >
                                         <Trash2 size={10} />

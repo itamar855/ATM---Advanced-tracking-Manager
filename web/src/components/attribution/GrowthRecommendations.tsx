@@ -123,7 +123,7 @@ export function GrowthRecommendations({
   }
 
   return (
-    <div className="bg-[#111C44]/40 border border-[#2B3674] rounded-xl p-5 mb-6 backdrop-blur-sm">
+    <div className="bg-[#0f1012]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center gap-2 mb-4">
         <Sparkles className="w-5 h-5 text-indigo-400" />
         <h3 className="text-base font-semibold text-white">Recomendações de crescimento</h3>
@@ -138,7 +138,7 @@ export function GrowthRecommendations({
           return (
             <div
               key={rec.id}
-              className="bg-[#0B1437]/80 border border-[#1B255A] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
+              className="bg-[#08090a]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -153,8 +153,8 @@ export function GrowthRecommendations({
                 <div className="space-y-2 text-xs text-slate-300 mb-3">
                   <p><strong className="text-slate-200">Motivo:</strong> {rec.reason}</p>
 
-                  <div className="bg-[#0B1437] border border-[#1B255A] p-2.5 rounded space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                  <div className="bg-[#08090a] border border-[#23252a] p-2.5 rounded space-y-1">
+                    <span className="text-[11.5px] font-semibold text-slate-400 block">
                       Dados usados:
                     </span>
                     {rec.usedData.map((item, idx) => (
@@ -169,12 +169,12 @@ export function GrowthRecommendations({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 mt-3 pt-2 border-t border-[#1B255A]">
+              <div className="flex items-center gap-2 mt-3 pt-2 border-t border-[#23252a]">
                 {onReviewAction && rec.type === 'scale' && (
                   <button
                     type="button"
                     onClick={() => onReviewAction(rec.campaignName, rec.campaignId)}
-                    className="px-3 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5 text-amber-300" />
                     <span>Revisar proposta (+10%)</span>

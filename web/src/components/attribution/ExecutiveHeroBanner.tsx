@@ -32,13 +32,13 @@ export function ExecutiveHeroBanner({
 }: ExecutiveHeroBannerProps) {
   if (!opportunity) {
     return (
-      <div className="bg-[#111C44]/60 border border-[#2B3674] rounded-xl p-5 mb-6 backdrop-blur-md">
+      <div className="bg-[#0f1012]/60 border border-[#23252a] rounded-xl p-5 mb-6">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">Coletando dados para decisão recomendada</h3>
+            <h3 className="text-sm font-semibold text-white">Coletando dados para decisão recomendada</h3>
             <p className="text-xs text-slate-400">
               A ATM ainda está acumulando vendas atribuídas no período para indicar uma decisão prioritária com segurança.
             </p>
@@ -51,13 +51,13 @@ export function ExecutiveHeroBanner({
   const successRate = opportunity.historicalSuccessRate || 78;
 
   return (
-    <div className="bg-gradient-to-r from-purple-950/80 via-indigo-950/70 to-[#0B1437]/90 border border-purple-500/40 rounded-xl p-5 mb-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+    <div className="bg-[#0f1012] border border-[#23252a] rounded-xl p-5 mb-6 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full hidden pointer-events-none" />
 
       <div className="flex items-start justify-between flex-wrap gap-4 relative z-10">
         <div className="space-y-3 max-w-2xl">
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-semibold">
               <Rocket className="w-3.5 h-3.5 text-purple-300" />
               <span>Decisão Recomendada pela ATM</span>
             </div>
@@ -70,15 +70,15 @@ export function ExecutiveHeroBanner({
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-white tracking-tight">
+            <h2 className="text-lg font-semibold text-white tracking-tight">
               Campanha: <span className="text-purple-300">{opportunity.campaign}</span>
             </h2>
             <p className="text-xs text-slate-300 mt-1">{opportunity.reason}</p>
           </div>
 
           {/* Checklist fixo explicativo "Por que chamou atenção" */}
-          <div className="bg-[#0B1437]/80 border border-[#1B255A] rounded-lg p-3 space-y-1.5 text-xs text-slate-200">
-            <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider block mb-1">
+          <div className="bg-[#08090a]/80 border border-[#23252a] rounded-lg p-3 space-y-1.5 text-xs text-slate-200">
+            <span className="text-[11px] font-semibold text-indigo-300 block mb-1">
               Por que chamou atenção:
             </span>
             <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export function ExecutiveHeroBanner({
             <button
               type="button"
               onClick={() => onReviewAction(opportunity.campaign, opportunity.campaignId)}
-              className="px-4 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-600/30 transition-all flex items-center gap-2 cursor-pointer active:scale-95"
+              className="px-4 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-all flex items-center gap-2 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-amber-300" />
               <span>Revisar alteração (+10%)</span>
@@ -122,7 +122,7 @@ export function ExecutiveHeroBanner({
           <button
             type="button"
             onClick={() => onActionClick(opportunity.campaign)}
-            className="px-4 py-2 rounded-lg bg-[#161B26] hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 hover:text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#0f1012] hover:bg-[#16171a] border border-[#1f2125] text-zinc-200 hover:text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>Ver no ranking</span>
             <ExternalLink className="w-3.5 h-3.5" />

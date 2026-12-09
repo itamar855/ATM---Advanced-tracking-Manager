@@ -175,23 +175,23 @@ export default function OrdersPage() {
       {/* ── 1. Top Header ──────────────────────────────────────────────────── */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
             {info.showShopify ? "Pedidos Rastreados & Atribuição CAPI" : "Vendas Rastreadas & Atribuição CAPI"}
           </h1>
-          <p className="text-[13px] text-white/40 mt-0.5">
+          <p className="text-[13px] text-[#8a8f98] mt-0.5">
             Histórico e atribuição em tempo real de vendas vinculadas à Meta Conversions API
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="px-3 py-1.5 rounded-full bg-[#30d158]/10 border border-[#30d158]/20 text-[#30d158] text-[11px] font-semibold flex items-center gap-1.5">
+          <div className="px-3 py-1.5 rounded-full bg-[#3ccf7a]/10 border border-[#3ccf7a]/20 text-[#3ccf7a] text-[11px] font-semibold flex items-center gap-1.5">
             <PackageCheck size={13} />
             <span>{orders.length} Pedido(s) Sincronizado(s)</span>
           </div>
 
           <button
             onClick={() => setSyncModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white/90 font-semibold text-xs border border-white/[0.08] transition-all active:scale-[0.98]"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#e6e7ea] font-semibold text-xs border border-[#1f2125] transition-all"
           >
             <RotateCw size={12} className={syncingZedy ? "animate-spin" : ""} />
             <span>Sincronizar Pedidos</span>
@@ -200,7 +200,7 @@ export default function OrdersPage() {
           <button
             onClick={() => loadOrders(true)}
             disabled={isRefreshing}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2997ff] hover:brightness-110 text-white font-semibold text-xs transition-all shadow-[0_4px_14px_rgba(41,151,255,0.25)] active:scale-[0.98] disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs transition-all disabled:opacity-50"
           >
             <RotateCw size={12} className={isRefreshing ? "animate-spin" : ""} />
             <span>Atualizar</span>
@@ -210,46 +210,46 @@ export default function OrdersPage() {
 
       {/* ── Modal de Sincronização ── */}
       {syncModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fade-in">
-          <div className="bg-[#18181a] border border-white/[0.08] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-[0_32px_80px_rgba(0,0,0,0.7)]">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fade-in">
+          <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl max-w-lg w-full p-6 space-y-4 shadow-[0_32px_80px_rgba(0,0,0,0.7)]">
+            <div className="flex items-center justify-between border-b border-[#1f2125] pb-3">
               <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                 <span>⚡</span> Sincronizar Pedidos
               </h3>
               <button
                 onClick={() => setSyncModalOpen(false)}
-                className="text-white/40 hover:text-white text-xs font-semibold px-2 py-1 rounded-lg transition-colors"
+                className="text-[#8a8f98] hover:text-white text-xs font-semibold px-2 py-1 rounded-lg transition-colors"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-[12.5px] text-white/50 leading-relaxed">
+            <p className="text-[12.5px] text-[#8a8f98] leading-relaxed">
               Reconcilie os pedidos de hoje para alimentar as métricas do painel e atribuir o faturamento às campanhas <b>USD 1, USD 2, USD 3</b>.
             </p>
 
             {syncFeedback && (
-              <div className={cn("p-3 rounded-xl text-xs font-medium", syncFeedback.startsWith("✓") ? "bg-[#30d158]/10 text-[#30d158] border border-[#30d158]/20" : "bg-[#ff453a]/10 text-[#ff453a] border border-[#ff453a]/20")}>
+              <div className={cn("p-3 rounded-xl text-xs font-medium", syncFeedback.startsWith("✓") ? "bg-[#3ccf7a]/10 text-[#3ccf7a] border border-[#3ccf7a]/20" : "bg-[#f2555a]/10 text-[#f2555a] border border-[#f2555a]/20")}>
                 {syncFeedback}
               </div>
             )}
 
             {/* Shopify: só aparece em projeto do tipo loja */}
             {info.showShopify && (
-            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] space-y-2.5">
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-[#1f2125] space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-white/90 block">Sincronização automática (Shopify API)</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#2997ff]/15 text-[#2997ff] font-semibold border border-[#2997ff]/20">Recomendado</span>
+                <span className="text-xs font-semibold text-[#e6e7ea] block">Sincronização automática (Shopify API)</span>
+                <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-[#4d8eff]/15 text-[#4d8eff] font-semibold border border-[#4d8eff]/20">Recomendado</span>
               </div>
-              <p className="text-[11.5px] text-white/40 leading-relaxed">
+              <p className="text-[11.5px] text-[#8a8f98] leading-relaxed">
                 Como a Shopify é sua fonte da verdade, podemos buscar todos os pedidos pagos diretamente nela sem bloqueios!
-                <br/><span className="text-white/30">Requisito: Token Admin (shpat_...) configurado na aba Integrações.</span>
+                <br/><span className="text-[#6b6f76]">Requisito: Token Admin (shpat_...) configurado na aba Integrações.</span>
               </p>
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={() => handleSyncShopify(false)}
                   disabled={syncingShopify}
-                  className="flex-1 py-2 px-3 rounded-xl bg-[#2997ff] hover:brightness-110 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50"
+                  className="flex-1 py-2 px-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                 >
                   <RotateCw size={13} className={syncingShopify ? "animate-spin" : ""} />
                   <span>{syncingShopify ? "Buscando..." : "Sincronizar Pedidos Recentes"}</span>
@@ -262,7 +262,7 @@ export default function OrdersPage() {
                   }}
                   disabled={syncingShopify}
                   title="Apagar vendas de hoje e ressincronizar do zero"
-                  className="py-2 px-3 rounded-xl bg-[#ff453a]/10 hover:bg-[#ff453a]/20 text-[#ff453a] border border-[#ff453a]/20 font-semibold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                  className="py-2 px-3 rounded-xl bg-[#f2555a]/10 hover:bg-[#f2555a]/20 text-[#f2555a] border border-[#f2555a]/20 font-semibold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                 >
                   Resetar Hoje
                 </button>
@@ -271,21 +271,21 @@ export default function OrdersPage() {
             )}
 
             {/* Colar JSON / Array de Pedidos */}
-            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] space-y-2.5">
-              <span className="text-xs font-semibold text-white/90 block">Importar JSON exportado (Zedy)</span>
-              <p className="text-[11.5px] text-white/40">Exporte os pedidos recentes, cole o conteúdo JSON abaixo e clique em importar:</p>
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-[#1f2125] space-y-2.5">
+              <span className="text-xs font-semibold text-[#e6e7ea] block">Importar JSON exportado (Zedy)</span>
+              <p className="text-[11.5px] text-[#8a8f98]">Exporte os pedidos recentes, cole o conteúdo JSON abaixo e clique em importar:</p>
               <textarea
                 value={jsonInput}
                 onChange={(e) => setJsonInput(e.target.value)}
                 placeholder='[{"id":"Z-27SD508I3H2635860","totalPriceInCents":17288,"status":"paid", ...}]'
                 rows={3}
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl p-2.5 text-[11px] font-mono text-white/80 placeholder:text-white/20 focus:outline-none focus:border-[#2997ff]/40"
+                className="w-full bg-white/[0.04] border border-[#1f2125] rounded-xl p-2.5 text-[11px] font-mono text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40"
               />
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={() => handleSyncZedy("json")}
                   disabled={syncingZedy || !jsonInput.trim()}
-                  className="flex-1 py-2 px-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-semibold text-xs flex items-center justify-center gap-2 border border-white/[0.08] transition-all disabled:opacity-40"
+                  className="flex-1 py-2 px-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-semibold text-xs flex items-center justify-center gap-2 border border-[#1f2125] transition-all disabled:opacity-40"
                 >
                   <PackageCheck size={13} />
                   <span>Importar Lote</span>
@@ -298,7 +298,7 @@ export default function OrdersPage() {
                   }}
                   disabled={syncingZedy || !jsonInput.trim()}
                   title="Apagar vendas de hoje e substituir por este JSON"
-                  className="py-2 px-3 rounded-xl bg-[#ff453a]/10 hover:bg-[#ff453a]/20 text-[#ff453a] border border-[#ff453a]/20 font-semibold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-40"
+                  className="py-2 px-3 rounded-xl bg-[#f2555a]/10 hover:bg-[#f2555a]/20 text-[#f2555a] border border-[#f2555a]/20 font-semibold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-40"
                 >
                   Resetar Hoje e Importar
                 </button>
@@ -310,56 +310,56 @@ export default function OrdersPage() {
 
       {/* ── 2. Cards de Resumo ─────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-5 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block mb-1.5">
+            <span className="text-[11px] font-semibold text-[#8a8f98] block mb-1.5">
               Total de Pedidos Pagos
             </span>
-            <span className="text-2xl font-bold text-white tracking-tight">{orders.length}</span>
+            <span className="text-2xl font-semibold text-white tracking-tight">{orders.length}</span>
           </div>
-          <div className="w-11 h-11 rounded-2xl bg-[#2997ff]/10 border border-[#2997ff]/20 flex items-center justify-center text-[#2997ff]">
+          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
             <ShoppingCart size={19} />
           </div>
         </div>
 
-        <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-5 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block mb-1.5">
+            <span className="text-[11px] font-semibold text-[#8a8f98] block mb-1.5">
               Faturamento Rastreado
             </span>
-            <span className="text-2xl font-bold text-white tracking-tight">
+            <span className="text-2xl font-semibold text-white tracking-tight">
               R$ {totalRevenue.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
-          <div className="w-11 h-11 rounded-2xl bg-[#30d158]/10 border border-[#30d158]/20 flex items-center justify-center text-[#30d158]">
+          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
             <DollarSign size={19} />
           </div>
         </div>
 
-        <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-between">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-5 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block mb-1.5">
+            <span className="text-[11px] font-semibold text-[#8a8f98] block mb-1.5">
               Taxa de Atribuição CAPI
             </span>
-            <span className="text-2xl font-bold text-[#30d158] tracking-tight">100%</span>
+            <span className="text-2xl font-semibold text-[#3ccf7a] tracking-tight">100%</span>
           </div>
-          <div className="w-11 h-11 rounded-2xl bg-[#30d158]/10 border border-[#30d158]/20 flex items-center justify-center text-[#30d158]">
+          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
             <ShieldCheck size={19} />
           </div>
         </div>
       </div>
 
       {/* ── 3. Barra de Busca e Filtros ────────────────────────────────────── */}
-      <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-3 flex items-center justify-between flex-wrap gap-3">
+      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2 flex-1 min-w-[240px]">
           <div className="relative w-full max-w-sm">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b6f76]" />
             <input
               type="text"
               placeholder="Buscar por ID, cliente ou UTM..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white/[0.04] border border-white/[0.07] rounded-xl pl-9 pr-3 py-2 text-xs text-white/90 placeholder:text-white/20 focus:outline-none focus:border-[#2997ff]/40 transition-colors"
+              className="w-full bg-white/[0.04] border border-[#1f2125] rounded-xl pl-9 pr-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
             />
           </div>
         </div>
@@ -368,31 +368,31 @@ export default function OrdersPage() {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#2997ff]/40 transition-colors cursor-pointer"
+            className="bg-white/[0.04] border border-[#1f2125] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 transition-colors cursor-pointer"
           >
-            <option value="today" className="bg-[#18181a]">Hoje</option>
-            <option value="yesterday" className="bg-[#18181a]">Ontem</option>
-            <option value="7d" className="bg-[#18181a]">Últimos 7 dias</option>
-            <option value="30d" className="bg-[#18181a]">Últimos 30 dias</option>
-            <option value="all" className="bg-[#18181a]">Todo o período</option>
+            <option value="today" className="bg-[#0f1012]">Hoje</option>
+            <option value="yesterday" className="bg-[#0f1012]">Ontem</option>
+            <option value="7d" className="bg-[#0f1012]">Últimos 7 dias</option>
+            <option value="30d" className="bg-[#0f1012]">Últimos 30 dias</option>
+            <option value="all" className="bg-[#0f1012]">Todo o período</option>
           </select>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-2 text-xs text-white/80 focus:outline-none focus:border-[#2997ff]/40 transition-colors cursor-pointer"
+            className="bg-white/[0.04] border border-[#1f2125] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 transition-colors cursor-pointer"
           >
-            <option value="all" className="bg-[#18181a]">Todos os Status</option>
-            <option value="pago" className="bg-[#18181a]">Pago</option>
-            <option value="processando" className="bg-[#18181a]">Processando</option>
+            <option value="all" className="bg-[#0f1012]">Todos os Status</option>
+            <option value="pago" className="bg-[#0f1012]">Pago</option>
+            <option value="processando" className="bg-[#0f1012]">Processando</option>
           </select>
         </div>
       </div>
 
       {/* ── 4. Tabela de Pedidos ───────────────────────────────────────────── */}
-      <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.3)]">
+      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.3)]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-white/[0.02] text-white/35 font-semibold border-b border-white/[0.05] uppercase text-[10px] tracking-wider">
+            <thead className="bg-white/[0.02] text-[#8a8f98] font-semibold border-b border-[#1f2125] uppercase text-[11.5px] tracking-wider">
               <tr>
                 <th className="py-3 px-4">ID PEDIDO</th>
                 <th className="py-3 px-3">CLIENTE</th>
@@ -403,42 +403,42 @@ export default function OrdersPage() {
                 <th className="py-3 px-4 text-right">DATA</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[#1f2125]">
               {filteredOrders.length > 0 ? (
                 filteredOrders.map((order) => (
                   <tr key={order.id} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-medium text-white/90 text-[11.5px]">
+                    <td className="py-3.5 px-4 font-mono font-medium text-[#e6e7ea] text-[11.5px]">
                       {order.orderId}
                     </td>
                     <td className="py-3.5 px-3">
                       <div className="flex flex-col">
-                        <span className="font-semibold text-white/80">{order.customerName}</span>
-                        <span className="text-[10px] text-white/30 font-mono">{order.customerEmail}</span>
+                        <span className="font-semibold text-[#e6e7ea]">{order.customerName}</span>
+                        <span className="text-[11.5px] text-[#6b6f76] font-mono">{order.customerEmail}</span>
                       </div>
                     </td>
                     <td className="py-3.5 px-2 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[9.5px] font-semibold bg-[#30d158]/10 text-[#30d158] border border-[#30d158]/20 uppercase">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#3ccf7a]/10 text-[#3ccf7a] border border-[#3ccf7a]/20 uppercase">
                         {order.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-3 text-right font-semibold text-white/90 text-[13px]">
+                    <td className="py-3.5 px-3 text-right font-semibold text-[#e6e7ea] text-[13px]">
                       R$ {Number(order.value || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
-                    <td className="py-3.5 px-3 text-white/60 font-medium">
+                    <td className="py-3.5 px-3 text-[#a0a4ab] font-medium">
                       <span className="flex items-center gap-1.5">
-                        <CreditCard size={12} className="text-white/30" />
+                        <CreditCard size={12} className="text-[#6b6f76]" />
                         {order.paymentMethod}
                       </span>
                     </td>
                     <td className="py-3.5 px-3">
                       <div className="flex flex-col">
-                        <span className="text-xs font-semibold text-[#2997ff]">{order.utmSource}</span>
-                        <span className="text-[10.5px] text-white/40 truncate max-w-[260px]" title={order.utmCampaign}>
+                        <span className="text-xs font-semibold text-[#4d8eff]">{order.utmSource}</span>
+                        <span className="text-[11.5px] text-[#8a8f98] truncate max-w-[260px]" title={order.utmCampaign}>
                           {order.utmCampaign}
                         </span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right text-white/40 font-mono text-[11px]">
+                    <td className="py-3.5 px-4 text-right text-[#8a8f98] font-mono text-[11px]">
                       {new Date(order.createdAt).toLocaleString("pt-BR", {
                         day: "2-digit",
                         month: "2-digit",
@@ -450,7 +450,7 @@ export default function OrdersPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-white/30">
+                  <td colSpan={7} className="py-12 text-center text-[#6b6f76]">
                     Nenhum pedido encontrado.
                   </td>
                 </tr>

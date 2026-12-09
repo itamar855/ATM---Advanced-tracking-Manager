@@ -2,14 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useStore } from "@/contexts/StoreContext";
-import {
-  DollarSign,
-  RotateCw,
-  Info,
-  X,
-  ShoppingBag,
-} from "lucide-react";
+import { RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PageHeader, Panel, KpiStrip, KpiCell, Kpi, Segmented, selectClass, BarRow, Hint, Skeleton } from "@/components/ui";
 import Link from "next/link";
 
 /** Detalhe do P&L devolvido por /api/v1/dashboard/metrics (custos de info e app). */
@@ -64,64 +59,12 @@ interface TrafficSource {
   percent: number;
 }
 
-/* ── Metric Card Component ───────────────────────────────── */
-function MetricCard({
-  label,
-  value,
-  sub,
-  color,
-  tooltip,
-}: {
-  label: string;
-  value: string;
-  sub?: string;
-  color?: "green" | "red" | "blue" | "default";
-  tooltip?: string;
-}) {
-  const valueColor = {
-    green:   "text-[#30d158]",
-    red:     "text-[#ff453a]",
-    blue:    "text-[#2997ff]",
-    default: "text-white",
-  }[color ?? "default"];
-
-  return (
-    <div className="@container bg-[#18181a] border border-white/[0.06] rounded-2xl p-4 flex flex-col gap-3 hover:border-white/[0.1] hover:bg-[#1c1c1e] transition-all group relative overflow-hidden">
-      {/* Subtle top shimmer on hover */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      <div className="flex items-center justify-between">
-        <span className="text-[11.5px] font-medium text-white/40">{label}</span>
-        {tooltip && (
-          <div className="group/tip relative">
-            <Info size={11} className="text-white/20 hover:text-white/50 cursor-pointer transition-colors" />
-            <div className="absolute right-0 top-5 z-30 hidden group-hover/tip:block bg-[#1c1c1e] border border-white/[0.1] text-[10.5px] text-white/60 p-2.5 rounded-xl shadow-2xl w-56 leading-relaxed">
-              {tooltip}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        {/* O valor nunca quebra linha: a fonte diminui quando o card fica estreito */}
-        <span className={cn("text-[15px] @min-[10rem]:text-[18px] @min-[12.5rem]:text-[22px] whitespace-nowrap font-bold font-mono tracking-tight leading-none", valueColor)}>
-          {value}
-        </span>
-        {sub && (
-          <span className="text-[10.5px] text-white/25 leading-none">{sub}</span>
-        )}
-      </div>
-    </div>
-  );
-}
-
 /* ── Main Page ─────────────────────────────────────────────── */
 export default function DashboardResumoPage() {
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [datePreset, setDatePreset] = useState("today");
   const [selectedAccountId, setSelectedAccountId] = useState("all");
-  const [showBanner, setShowBanner] = useState(true);
   const { activeStore } = useStore();
   const [pnl, setPnl] = useState<PnlBreakdown | null>(null);
 
@@ -222,257 +165,261 @@ export default function DashboardResumoPage() {
   }
   const profitTooltip = `${profitParts.join(" − ")} = ${fmt(metrics.profit)}`;
 
+  // Cascata do lucro: do vendido até o lucro, item por item.
+  const waterfall: { label: string; value: number }[] = [
+    { label: "Anúncios", value: metrics.ad_spend },
+    { label: "Taxas do gateway", value: metrics.taxes },
+  ];
+  if (pnl) {
+    if (pnl.operational_taxes) waterfall.push({ label: "Impostos", value: pnl.operational_taxes });
+    if (pnl.affiliate) waterfall.push({ label: "Afiliados", value: pnl.affiliate });
+    if (pnl.coproduction) waterfall.push({ label: "Coprodução", value: pnl.coproduction });
+    if (pnl.refund_loss) waterfall.push({ label: "Reembolsos", value: pnl.refund_loss });
+    if (pnl.cogs) waterfall.push({ label: "Custo do produto", value: pnl.cogs });
+  }
+  const wfMax = Math.max(gross, 1);
+  const profitPositive = metrics.profit >= 0;
+  const pay = paymentMethods;
+  const payRows = [
+    { label: "Pix", count: pay.pix.count, percent: pay.pix.percent, color: "#4d8eff" },
+    { label: "Cartão", count: pay.card.count, percent: pay.card.percent, color: "#3ccf7a" },
+    { label: "Boleto", count: pay.boleto.count, percent: pay.boleto.percent, color: "#f5a524" },
+  ];
+
+  const periodOptions = [
+    { value: "today", label: "Hoje" },
+    { value: "yesterday", label: "Ontem" },
+    { value: "last_7d", label: "7 dias" },
+    { value: "last_30d", label: "30 dias" },
+    { value: "last_60d", label: "60 dias" },
+    { value: "this_month", label: "Este mês" },
+  ];
+
   return (
-    <div className="max-w-[1400px] mx-auto pb-20 space-y-5 fade-in select-none">
-
-      {/* ── 1. Page Header ────────────────────────────────────── */}
-      <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
-        <div>
-          <h1 className="text-[15px] font-semibold text-white/90 tracking-tight">
-            Resumo do Dashboard
-          </h1>
-          <p className="text-[11.5px] text-white/30 mt-0.5">
-            {activeStore?.name || "Selecione um projeto"}
-          </p>
-        </div>
-
-        <button
-          onClick={() => loadData(true, true)}
-          disabled={isRefreshing}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2997ff] hover:brightness-110 text-white font-semibold text-[12px] shadow-[0_4px_16px_rgba(41,151,255,0.25)] transition-all active:scale-95 disabled:opacity-50"
-        >
-          <RotateCw size={12} className={isRefreshing ? "animate-spin" : ""} />
-          <span>Atualizar</span>
-        </button>
-      </div>
-
-      {/* ── 2. Alert banner ───────────────────────────────────── */}
-      {showBanner && (
-        <div className="bg-[#ff9f0a]/[0.07] border border-[#ff9f0a]/20 rounded-2xl px-4 py-3 flex items-center justify-between text-[12px]">
-          <div className="flex items-center gap-2.5 text-[#ff9f0a]/90">
-            <span className="font-semibold">Grupo de avisos ATM:</span>
-            <span className="text-white/40">
-              Fique por dentro das atualizações e métricas em tempo real.
-            </span>
-            <a href="#" className="font-semibold underline text-[#ff9f0a] hover:text-white transition-colors">
-              Entrar agora
-            </a>
-          </div>
-          <button onClick={() => setShowBanner(false)} className="text-white/25 hover:text-white/60 transition-colors ml-3">
-            <X size={13} />
+    <div className="max-w-[1400px] mx-auto pb-20 space-y-4 fade-in">
+      <PageHeader
+        title="Resumo"
+        subtitle={activeStore?.name || "Selecione um projeto"}
+        actions={
+          <button
+            onClick={() => loadData(true, true)}
+            disabled={isRefreshing}
+            className="btn-secondary"
+          >
+            <RotateCw size={13} className={isRefreshing ? "animate-spin" : ""} />
+            Atualizar
           </button>
-        </div>
-      )}
+        }
+      />
 
-      {/* ── 3. Filters ────────────────────────────────────────── */}
-      <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-4">
-        <div className="flex flex-wrap gap-3">
-          {/* Período */}
-          <div className="flex flex-col gap-1 min-w-[140px]">
-            <label className="text-[10px] font-semibold uppercase tracking-widest text-white/25">
-              Período
-            </label>
-            <select
-              value={datePreset}
-              onChange={(e) => setDatePreset(e.target.value)}
-              className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-2 text-[12.5px] text-white/70 focus:outline-none focus:border-[#2997ff]/40 transition-colors"
-            >
-              <option value="today">Hoje</option>
-              <option value="yesterday">Ontem</option>
-              <option value="last_7d">Últimos 7 dias</option>
-              <option value="last_30d">Últimos 30 dias</option>
-              <option value="last_60d">Últimos 60 dias</option>
-              <option value="this_month">Este Mês</option>
-            </select>
-          </div>
-
-          {/* Conta de Anúncio */}
-          <div className="flex flex-col gap-1 min-w-[160px]">
-            <label className="text-[10px] font-semibold uppercase tracking-widest text-white/25">
-              Conta de Anúncio
-            </label>
-            <select
-              value={selectedAccountId}
-              onChange={(e) => setSelectedAccountId(e.target.value)}
-              className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-2 text-[12.5px] text-white/70 focus:outline-none focus:border-[#2997ff]/40 transition-colors"
-            >
-              <option value="all">Qualquer</option>
-              {availableAccounts.map((acc) => (
-                <option key={acc.id} value={acc.id}>{acc.name}</option>
-              ))}
-            </select>
-          </div>
-        </div>
+      {/* Filtros */}
+      <div className="flex flex-wrap items-center gap-2">
+        <Segmented label="Período" value={datePreset} onChange={setDatePreset} options={periodOptions} />
+        <select
+          aria-label="Conta de anúncio"
+          value={selectedAccountId}
+          onChange={(e) => setSelectedAccountId(e.target.value)}
+          className={selectClass}
+        >
+          <option value="all">Todas as contas de anúncio</option>
+          {availableAccounts.map((acc) => (
+            <option key={acc.id} value={acc.id}>{acc.name}</option>
+          ))}
+        </select>
+        {loading && <span className="text-[12px] text-[#6b6f76]">Carregando…</span>}
       </div>
 
-      {/* ── 4. Primary Metrics (top row) ──────────────────────── */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <MetricCard
-          label="Valor Vendido Pago"
-          value={fmt(gross)}
-          sub={`Líquido: ${fmt(metrics.net_revenue)}`}
-          tooltip="Faturamento bruto em pedidos aprovados (PIX, Cartão e Boleto pagos)."
+      {/* KPIs principais */}
+      <KpiStrip cols={4}>
+        <KpiCell
+          size="lg"
+          label="Vendido (pago)"
+          value={loading ? <Skeleton className="h-7 w-28" /> : fmt(gross)}
+          sub={`Líquido ${fmt(metrics.net_revenue)}`}
+          hint="Faturamento bruto em pedidos aprovados (PIX, cartão e boleto pagos)."
         />
-        <MetricCard
-          label="Gastos com Anúncios"
-          value={fmt(metrics.ad_spend)}
-          sub={`USD 1 = R$ ${usdBrlRate.toFixed(4)}`}
+        <KpiCell
+          size="lg"
+          label="Gasto com anúncios"
+          value={loading ? <Skeleton className="h-7 w-28" /> : fmt(metrics.ad_spend)}
+          sub={`USD 1 = R$ ${usdBrlRate.toFixed(2)}`}
         />
-        <MetricCard
+        <KpiCell
+          size="lg"
           label="ROAS"
-          value={metrics.roas.toFixed(2)}
-          color="green"
+          value={loading ? <Skeleton className="h-7 w-16" /> : `${metrics.roas.toFixed(2)}x`}
+          sub={`ROI ${metrics.roi.toFixed(2)}x`}
+          tone={metrics.roas >= 1 ? "default" : metrics.roas > 0 ? "negative" : "default"}
         />
-        <MetricCard
-          label="Lucro Líquido"
-          value={metrics.profit >= 0 ? `+${fmt(metrics.profit)}` : fmt(metrics.profit)}
-          sub={`Margem: ${metrics.margin.toFixed(1)}% · ROI: ${metrics.roi.toFixed(2)}x`}
-          color={metrics.profit >= 0 ? "green" : "red"}
-          tooltip={profitTooltip}
+        <KpiCell
+          size="lg"
+          label="Lucro líquido"
+          value={loading ? <Skeleton className="h-7 w-28" /> : profitPositive ? `+${fmt(metrics.profit)}` : fmt(metrics.profit)}
+          sub={`Margem ${metrics.margin.toFixed(1)}%`}
+          tone={metrics.profit === 0 ? "default" : profitPositive ? "positive" : "negative"}
+          hint={profitTooltip}
         />
-      </div>
+      </KpiStrip>
 
-      {/* ── 5. Secondary Metrics ──────────────────────────────── */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <MetricCard label="Margem" value={`${metrics.margin.toFixed(1)}%`} color="green" />
-        <MetricCard
-          label="Taxas Gateway"
-          value={fmt(metrics.taxes)}
-          sub={pnl?.fees_estimated ? "Estimativa" : pnl && !pnl.fees_configured ? "Nenhuma cadastrada" : undefined}
-          tooltip={
-            pnl?.fees_estimated
-              ? "Estimativa: 9,9% no PIX e 15% no cartão. Cadastre as taxas reais em Custos & Taxas."
-              : "Taxas do gateway cadastradas em Custos & Taxas."
-          }
-        />
-        <MetricCard label="Vendas Pendentes" value={fmt(metrics.pending_sales_value)} />
-        <MetricCard label="ROI" value={metrics.roi.toFixed(2)} color="green" />
-      </div>
-
-      {/* ── 5b. Custos de infoproduto e app ────────────────────── */}
-      {isInfoOrApp && pnl && (
-        <>
-          {!pnl.fees_configured && (
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#ff9f0a]/10 border border-[#ff9f0a]/20 text-[12.5px] text-[#ff9f0a]">
-              <span>
-                Nenhum custo cadastrado: o lucro está sem taxa do gateway, imposto, afiliado e coprodução.
-              </span>
-              <Link
-                href="/dashboard/settings/costs"
-                className="px-3 py-1.5 rounded-xl bg-[#ff9f0a]/15 hover:bg-[#ff9f0a]/25 border border-[#ff9f0a]/25 font-semibold text-xs transition-colors"
-              >
-                Cadastrar custos
-              </Link>
-            </div>
-          )}
-          <div className={cn("grid grid-cols-2 gap-3", pnl.project_type === "app" ? "md:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4")}>
-            <MetricCard label="Impostos" value={fmt(pnl.operational_taxes)} tooltip="Impostos cadastrados em Custos & Taxas." />
-            <MetricCard label="Afiliados" value={fmt(pnl.affiliate)} tooltip="Comissão de afiliado: % sobre o valor depois da taxa do gateway." />
-            <MetricCard label="Coprodução" value={fmt(pnl.coproduction)} tooltip="Parte do coprodutor: % sobre o que sobra depois da taxa e do afiliado." />
-            <MetricCard
-              label="Reembolsos"
-              value={pnl.refunds_and_renewals_included ? fmt(pnl.refunds) : "—"}
-              sub={pnl.refunds_and_renewals_included ? `${pnl.refunds_count} no período · −${fmt(pnl.refund_loss)} no lucro` : "Só com a conta \"Qualquer\""}
-              color={pnl.refunds > 0 ? "red" : "default"}
-              tooltip="Valor devolvido no período. No lucro sai o valor menos a parte do afiliado e do coprodutor, que também é estornada."
-            />
-            {pnl.project_type === "app" && (
-              <MetricCard
-                label="Renovações"
-                value={pnl.refunds_and_renewals_included ? fmt(pnl.renewal_revenue) : "—"}
-                sub={pnl.refunds_and_renewals_included ? `${pnl.renewals_count} cobrança(s) · já no vendido` : "Só com a conta \"Qualquer\""}
-                color="blue"
-                tooltip="Cobranças de renovação no período. Entram no valor vendido e no lucro, mas não vão para a Meta como compra nova."
-              />
-            )}
-          </div>
-        </>
+      {isInfoOrApp && pnl && !pnl.fees_configured && (
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg border border-[#f5a524]/25 bg-[#f5a524]/[0.06] text-[13px] text-[#e9c27a]">
+          <span>Nenhum custo cadastrado: o lucro está sem taxa do gateway, imposto, afiliado e coprodução.</span>
+          <Link href="/dashboard/settings/costs" className="btn-secondary">Cadastrar custos</Link>
+        </div>
       )}
 
-      {/* ── 6. Bottom row ─────────────────────────────────────── */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <MetricCard label="CPA" value={fmt(metrics.cpa)} />
-        <MetricCard label="ARPU" value={fmt(metrics.arpu)} />
-        <MetricCard label="Reembolso" value={`${metrics.refund_rate.toFixed(1)}%`} />
-        <MetricCard label="Chargeback" value={`${metrics.chargeback_rate.toFixed(1)}%`} />
-        <MetricCard label="Taxa de Aprovação (Cartão)" value={`${metrics.approval_rate.toFixed(1)}%`} color="blue" />
-      </div>
-
-      {/* ── 7. Payments + Traffic ─────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {/* Vendas por Pagamento */}
-        <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-5">
-            <span className="text-[13px] font-semibold text-white/80">Vendas por Pagamento</span>
-            <ShoppingBag size={14} className="text-white/20" />
-          </div>
-
-          {/* Donut */}
-          <div className="relative flex items-center justify-center mb-5">
-            <svg viewBox="0 0 36 36" className="w-32 h-32 -rotate-90">
-              <circle cx="18" cy="18" r="15.9" fill="transparent" stroke="rgba(255,255,255,0.05)" strokeWidth="3.5" />
-              <circle
-                cx="18" cy="18" r="15.9" fill="transparent"
-                stroke="#2997ff" strokeWidth="3.5"
-                strokeDasharray={`${paymentMethods.pix.percent} ${100 - paymentMethods.pix.percent}`}
-                strokeDashoffset="0" strokeLinecap="round"
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        {/* Cascata do lucro */}
+        <Panel
+          className="lg:col-span-3"
+          title="De onde vem o lucro"
+          description="Do valor vendido, o que sai até sobrar o lucro"
+        >
+          <div className="space-y-2.5">
+            <WaterRow label="Vendido" value={fmt(gross)} width={100} offset={0} color="#4d8eff" />
+            {(() => {
+              let acc = gross;
+              return waterfall.map((w) => {
+                const offset = Math.max(0, ((acc - w.value) / wfMax) * 100);
+                const width = Math.min(100, (w.value / wfMax) * 100);
+                acc -= w.value;
+                return <WaterRow key={w.label} label={w.label} value={`− ${fmt(w.value)}`} width={width} offset={offset} color="#5b5f68" muted />;
+              });
+            })()}
+            <div className="border-t border-[#1f2125] pt-2.5">
+              <WaterRow
+                label="Lucro"
+                value={profitPositive ? fmt(metrics.profit) : `− ${fmt(Math.abs(metrics.profit))}`}
+                width={Math.min(100, (Math.abs(metrics.profit) / wfMax) * 100)}
+                offset={0}
+                color={profitPositive ? "#3ccf7a" : "#f2555a"}
+                strong
               />
-              <circle
-                cx="18" cy="18" r="15.9" fill="transparent"
-                stroke="#30d158" strokeWidth="3.5"
-                strokeDasharray={`${paymentMethods.card.percent} ${100 - paymentMethods.card.percent}`}
-                strokeDashoffset={`-${paymentMethods.pix.percent}`} strokeLinecap="round"
-              />
-            </svg>
-            <div className="absolute flex flex-col items-center justify-center text-center">
-              <span className="text-[10px] text-white/25 font-medium">Total</span>
-              <span className="text-2xl font-bold text-white font-mono">{paymentMethods.total}</span>
             </div>
           </div>
+          {pnl?.fees_estimated && (
+            <p className="text-[12px] text-[#6b6f76] mt-4 flex items-center gap-1.5">
+              Taxas estimadas (9,9% no Pix e 15% no cartão).
+              <Link href="/dashboard/settings/costs" className="text-[#7aa8ff] hover:underline">Cadastrar as reais</Link>
+            </p>
+          )}
+        </Panel>
 
-          <div className="flex items-center justify-center gap-5 text-[11px] pt-4 border-t border-white/[0.05]">
-            <span className="flex items-center gap-1.5 text-white/50">
-              <span className="w-2 h-2 rounded-full bg-[#2997ff]" />
-              Pix ({paymentMethods.pix.percent}%)
-            </span>
-            <span className="flex items-center gap-1.5 text-white/50">
-              <span className="w-2 h-2 rounded-full bg-[#30d158]" />
-              Cartão ({paymentMethods.card.percent}%)
-            </span>
-            <span className="flex items-center gap-1.5 text-white/50">
-              <span className="w-2 h-2 rounded-full bg-[#ff9f0a]" />
-              Boleto
-            </span>
-          </div>
-        </div>
-
-        {/* Vendas por Fonte */}
-        <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-5">
-            <span className="text-[13px] font-semibold text-white/80">Vendas por Fonte</span>
-            <Info size={14} className="text-white/20" />
-          </div>
-          <div className="space-y-4">
-            {trafficSources.map((src) => (
-              <div key={src.name}>
-                <div className="flex items-center justify-between text-[12px] mb-1.5">
-                  <span className="font-medium text-white/60">{src.name}</span>
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono font-bold text-white/80">{src.count}</span>
-                    <span className="text-white/25 text-[10.5px] w-9 text-right">{src.percent}%</span>
-                  </div>
-                </div>
-                <div className="h-1 bg-white/[0.05] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#2997ff] to-[#0071e3] rounded-full transition-all duration-700"
-                    style={{ width: `${src.percent}%` }}
-                  />
-                </div>
+        {/* Indicadores */}
+        <Panel className="lg:col-span-2" title="Indicadores" bodyClassName="p-0">
+          <dl className="divide-y divide-[#1f2125]">
+            {[
+              { k: "CPA", v: fmt(metrics.cpa) },
+              { k: "Ticket médio (ARPU)", v: fmt(metrics.arpu) },
+              { k: "Vendas pendentes", v: fmt(metrics.pending_sales_value) },
+              { k: "Aprovação no cartão", v: `${metrics.approval_rate.toFixed(1)}%` },
+              { k: "Reembolso", v: `${metrics.refund_rate.toFixed(1)}%`, bad: metrics.refund_rate > 5 },
+              { k: "Chargeback", v: `${metrics.chargeback_rate.toFixed(1)}%`, bad: metrics.chargeback_rate > 1 },
+              { k: "Pedidos", v: String(metrics.total_orders ?? 0) },
+            ].map((r) => (
+              <div key={r.k} className="flex items-center justify-between px-4 py-2.5">
+                <dt className="text-[13px] text-[#8a8f98]">{r.k}</dt>
+                <dd className={cn("num text-[13px] font-medium", r.bad ? "text-[#f2555a]" : "text-[#f2f3f5]")}>{r.v}</dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
+        </Panel>
       </div>
+
+      {/* Custos de infoproduto e app */}
+      {isInfoOrApp && pnl && (
+        <KpiStrip cols={pnl.project_type === "app" ? 5 : 4}>
+          <KpiCell label="Impostos" value={fmt(pnl.operational_taxes)} hint="Impostos cadastrados em Custos & Taxas." />
+          <KpiCell label="Afiliados" value={fmt(pnl.affiliate)} hint="Comissão de afiliado: % sobre o valor depois da taxa do gateway." />
+          <KpiCell label="Coprodução" value={fmt(pnl.coproduction)} hint="Parte do coprodutor: % sobre o que sobra depois da taxa e do afiliado." />
+          <KpiCell
+            label="Reembolsos"
+            value={pnl.refunds_and_renewals_included ? fmt(pnl.refunds) : "—"}
+            sub={pnl.refunds_and_renewals_included ? `${pnl.refunds_count} no período · −${fmt(pnl.refund_loss)} no lucro` : "Só com todas as contas"}
+            tone={pnl.refunds > 0 ? "negative" : "default"}
+            hint="Valor devolvido no período. No lucro sai o valor menos a parte do afiliado e do coprodutor, que também é estornada."
+          />
+          {pnl.project_type === "app" && (
+            <KpiCell
+              label="Renovações"
+              value={pnl.refunds_and_renewals_included ? fmt(pnl.renewal_revenue) : "—"}
+              sub={pnl.refunds_and_renewals_included ? `${pnl.renewals_count} cobrança(s) · já no vendido` : "Só com todas as contas"}
+              tone="accent"
+              hint="Cobranças de renovação no período. Entram no valor vendido e no lucro, mas não vão para a Meta como compra nova."
+            />
+          )}
+        </KpiStrip>
+      )}
+
+      {/* Pagamento + fonte */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Panel title="Vendas por pagamento" action={<span className="num text-[12px] text-[#8a8f98]">{pay.total} vendas</span>}>
+          {pay.total === 0 ? (
+            <p className="text-[13px] text-[#6b6f76] py-6 text-center">Nenhuma venda no período.</p>
+          ) : (
+            <>
+              <div className="flex h-2 rounded-full overflow-hidden bg-[#1c1d21] mb-4" role="img" aria-label="Divisão das vendas por forma de pagamento">
+                {payRows.map((r) => r.percent > 0 && <div key={r.label} style={{ width: `${r.percent}%`, background: r.color }} />)}
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                {payRows.map((r) => (
+                  <div key={r.label}>
+                    <div className="flex items-center gap-1.5 text-[12px] text-[#8a8f98]">
+                      <span className="w-2 h-2 rounded-sm" style={{ background: r.color }} />
+                      {r.label}
+                    </div>
+                    <div className="num text-[17px] font-semibold text-[#f2f3f5] mt-1">{r.percent.toFixed(0)}%</div>
+                    <div className="num text-[12px] text-[#6b6f76]">{r.count} vendas</div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </Panel>
+
+        <Panel title="Vendas por fonte" action={<Hint text="De onde veio cada venda, pela UTM gravada na visita." />}>
+          {trafficSources.every((s) => s.count === 0) ? (
+            <p className="text-[13px] text-[#6b6f76] py-6 text-center">Nenhuma venda no período.</p>
+          ) : (
+            <div className="space-y-3.5">
+              {trafficSources.map((src) => (
+                <BarRow key={src.name} label={src.name} value={src.count} percent={src.percent} />
+              ))}
+            </div>
+          )}
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+function WaterRow({
+  label,
+  value,
+  width,
+  offset,
+  color,
+  muted,
+  strong,
+}: {
+  label: string;
+  value: string;
+  width: number;
+  offset: number;
+  color: string;
+  muted?: boolean;
+  strong?: boolean;
+}) {
+  return (
+    <div className="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[140px_1fr_130px] items-center gap-3">
+      <span className={cn("text-[13px] truncate", strong ? "text-[#f2f3f5] font-medium" : "text-[#8a8f98]")}>{label}</span>
+      <div className="relative h-5 bg-[#141518] rounded-[3px] overflow-hidden">
+        <div
+          className="absolute inset-y-0 rounded-[3px] transition-all duration-500"
+          style={{ left: `${offset}%`, width: `${Math.max(width, width > 0 ? 0.6 : 0)}%`, background: color, opacity: muted ? 0.9 : 1 }}
+        />
+      </div>
+      <span className={cn("num text-[13px] text-right whitespace-nowrap", strong ? "font-semibold text-[#f2f3f5]" : muted ? "text-[#a0a4ab]" : "text-[#f2f3f5]")}>{value}</span>
     </div>
   );
 }

@@ -36,7 +36,7 @@ export function MetricCard({
           )}>
             <Icon size={18} className={iconColor} />
           </div>
-          <span className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wider">
+          <span className="text-xs font-medium text-[var(--color-text-muted)]">
             {title}
           </span>
         </div>
@@ -47,7 +47,7 @@ export function MetricCard({
           {prefix && (
             <span className="text-sm text-[var(--color-text-muted)] mr-1">{prefix}</span>
           )}
-          <span className="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+          <span className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
             {value}
           </span>
         </div>
@@ -71,7 +71,7 @@ export function MetricCard({
       </div>
 
       {changeLabel && change !== undefined && (
-        <p className="text-[10px] text-[var(--color-text-muted)] mt-2">
+        <p className="text-[11.5px] text-[var(--color-text-muted)] mt-2">
           {changeLabel}
         </p>
       )}

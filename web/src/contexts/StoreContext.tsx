@@ -22,7 +22,7 @@ interface StoreContextType {
   reload: () => void;
 }
 
-const StoreContext = createContext<StoreContextType>({
+export const StoreContext = createContext<StoreContextType>({
   stores: [],
   activeStore: null,
   setActiveStore: () => {},

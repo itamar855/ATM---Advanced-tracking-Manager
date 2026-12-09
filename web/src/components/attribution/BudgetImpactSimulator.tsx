@@ -32,7 +32,7 @@ export function BudgetImpactSimulator({
     : 0;
 
   return (
-    <div className="bg-[#111C44]/40 border border-[#2B3674] rounded-xl p-5 mb-6 backdrop-blur-sm">
+    <div className="bg-[#0f1012]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center gap-2 mb-2">
         <Calculator className="w-5 h-5 text-indigo-400" />
         <h3 className="text-base font-semibold text-white">Simulador de Impacto no Orçamento</h3>
@@ -45,14 +45,14 @@ export function BudgetImpactSimulator({
         Simule como o faturamento pode reagir se você ajustar o orçamento mantendo a eficiência atual da atribuição.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0B1437]/80 border border-[#1B255A] p-4 rounded-lg">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#08090a]/80 border border-[#23252a] p-4 rounded-lg">
         {/* Controls */}
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1">
               Orçamento atual no período
             </label>
-            <div className="text-sm font-semibold text-white bg-[#111C44] px-3 py-2 rounded border border-[#2B3674]">
+            <div className="text-sm font-semibold text-white bg-[#0f1012] px-3 py-2 rounded border border-[#23252a]">
               {currencySymbol} {currentSpend.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
           </div>
@@ -68,9 +68,9 @@ export function BudgetImpactSimulator({
               step={50}
               value={newSpend}
               onChange={(e) => setNewSpend(Number(e.target.value))}
-              className="w-full h-2 bg-[#111C44] rounded-lg appearance-none cursor-pointer accent-indigo-500"
+              className="w-full h-2 bg-[#0f1012] rounded-lg appearance-none cursor-pointer accent-indigo-500"
             />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+            <div className="flex justify-between text-[11.5px] text-slate-500 mt-1">
               <span>{currencySymbol} {Math.max(100, Math.round(currentSpend * 0.5))}</span>
               <span>{currencySymbol} {Math.max(5000, Math.round(currentSpend * 3))}</span>
             </div>
@@ -78,17 +78,17 @@ export function BudgetImpactSimulator({
         </div>
 
         {/* Projected Outcome */}
-        <div className="flex flex-col justify-between bg-[#111C44] border border-[#2B3674] p-4 rounded-lg">
+        <div className="flex flex-col justify-between bg-[#0f1012] border border-[#23252a] p-4 rounded-lg">
           <div>
             <span className="text-xs font-medium text-slate-400">Projeção Estimada</span>
             <div className="mt-2 space-y-2">
               <div>
                 <span className="text-[11px] text-slate-400">Faturamento Projetado:</span>
-                <div className="text-xl font-bold text-emerald-400">
+                <div className="text-xl font-semibold text-emerald-400">
                   {currencySymbol} {projectedRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
-              <div className="flex items-center justify-between text-xs text-slate-300 pt-2 border-t border-[#1B255A]">
+              <div className="flex items-center justify-between text-xs text-slate-300 pt-2 border-t border-[#23252a]">
                 <span>Vendas Projetadas:</span>
                 <strong className="text-white">~ {projectedConversions} pedidos</strong>
               </div>
@@ -100,7 +100,7 @@ export function BudgetImpactSimulator({
           </div>
 
           {/* Mandatory Disclaimer */}
-          <div className="mt-4 pt-2 border-t border-[#1B255A] flex items-start gap-1.5 text-[11px] text-slate-400">
+          <div className="mt-4 pt-2 border-t border-[#23252a] flex items-start gap-1.5 text-[11px] text-slate-400">
             <AlertCircle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
             <span>
               <strong>Estimativa baseada no desempenho atual.</strong> Os resultados reais podem variar conforme o leilão e a saturação de público.

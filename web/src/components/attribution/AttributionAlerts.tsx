@@ -104,7 +104,7 @@ export function AttributionAlerts({
   }
 
   return (
-    <div className="bg-[#111C44]/50 border border-[#2B3674] rounded-xl p-5 mb-5 backdrop-blur-md">
+    <div className="bg-[#0f1012]/50 border border-[#23252a] rounded-xl p-5 mb-5">
       <div className="flex items-center gap-2 mb-4">
         <Bell className="w-5 h-5 text-indigo-400" />
         <h3 className="text-base font-semibold text-white">Alertas Importantes</h3>
@@ -119,17 +119,17 @@ export function AttributionAlerts({
           return (
             <div
               key={alert.id}
-              className="bg-[#0B1437]/80 border border-[#1B255A] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
+              className="bg-[#08090a]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
             >
               <div>
                 <div className="flex items-center gap-1.5 mb-2">
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${alert.badgeClass} inline-flex items-center gap-1`}>
+                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${alert.badgeClass} inline-flex items-center gap-1`}>
                     <Icon className="w-3 h-3" />
                     {alert.badge}
                   </span>
                 </div>
 
-                <h4 className="text-xs font-bold text-white mb-1.5">{alert.title}</h4>
+                <h4 className="text-xs font-semibold text-white mb-1.5">{alert.title}</h4>
                 <p className="text-xs text-slate-300 mb-2 leading-relaxed">{alert.message}</p>
                 <p className="text-[11px] text-indigo-300"><strong className="text-indigo-200">Ação:</strong> {alert.actionText}</p>
               </div>
@@ -138,7 +138,7 @@ export function AttributionAlerts({
                 <button
                   type="button"
                   onClick={() => onSelectCampaign(alert.campaignName)}
-                  className="mt-3 text-xs font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1 self-start transition-colors cursor-pointer"
+                  className="mt-3 text-xs font-semibold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1 self-start transition-colors cursor-pointer"
                 >
                   <span>Analisar no ranking</span>
                   <ArrowRight className="w-3 h-3" />

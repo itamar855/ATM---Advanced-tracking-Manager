@@ -75,7 +75,7 @@ export function AttributionCards({
       badgeColor:
         realRoas !== null && realRoas > 0
           ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
-          : "bg-zinc-800 text-zinc-400 border-zinc-700",
+          : "bg-[#16171a] text-zinc-400 border-[#1f2125]",
       icon: TrendingUp,
       iconColor: "text-blue-400",
       iconBg: "bg-blue-500/10",
@@ -94,7 +94,7 @@ export function AttributionCards({
       badgeColor:
         realCpa !== null && realCpa > 0
           ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
-          : "bg-zinc-800 text-zinc-400 border-zinc-700",
+          : "bg-[#16171a] text-zinc-400 border-[#1f2125]",
       icon: Target,
       iconColor: "text-amber-400",
       iconBg: "bg-amber-500/10",
@@ -134,14 +134,14 @@ export function AttributionCards({
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 animate-pulse"
+            className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3 animate-pulse"
           >
             <div className="flex items-center justify-between">
-              <div className="h-3 w-20 bg-zinc-800 rounded" />
-              <div className="h-6 w-6 bg-zinc-800 rounded-lg" />
+              <div className="h-3 w-20 bg-[#16171a] rounded" />
+              <div className="h-6 w-6 bg-[#16171a] rounded-lg" />
             </div>
-            <div className="h-7 w-28 bg-zinc-800 rounded" />
-            <div className="h-3 w-24 bg-zinc-800/60 rounded" />
+            <div className="h-7 w-28 bg-[#16171a] rounded" />
+            <div className="h-3 w-24 bg-[#16171a] rounded" />
           </div>
         ))}
       </div>
@@ -155,7 +155,7 @@ export function AttributionCards({
         return (
           <div
             key={card.id}
-            className="bg-[#11141E] border border-zinc-800/80 hover:border-zinc-700/80 rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg hover:shadow-xl group"
+            className="bg-[#0f1012] border border-[#1f2125] hover:border-[#1f2125] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg hover:shadow-xl group"
           >
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-medium text-zinc-300 group-hover:text-white transition-colors">
@@ -172,7 +172,7 @@ export function AttributionCards({
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-lg font-bold text-white tracking-tight">
+              <div className="text-lg font-semibold text-white tracking-tight">
                 {card.value}
               </div>
 
@@ -180,13 +180,13 @@ export function AttributionCards({
                 {card.subtext}
               </p>
 
-              <div className="pt-2 border-t border-zinc-800/60 space-y-1">
-                <p className="text-[10px] text-purple-300/90 font-medium leading-tight">
+              <div className="pt-2 border-t border-[#1f2125] space-y-1">
+                <p className="text-[11.5px] text-purple-300/90 font-medium leading-tight">
                   💡 {card.decisionExplanation}
                 </p>
 
                 {showTechnicalDetails && (
-                  <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500 pt-0.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-0.5">
                     <span className="truncate">{card.techSubtext}</span>
                     <span
                       className={cn(

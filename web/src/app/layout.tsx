@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0E14",
+  themeColor: "#08090a",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -60,7 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`${inter.variable} font-sans antialiased bg-[#0B0E14] text-zinc-100`}>
+      <body className={`${inter.variable} font-sans antialiased bg-[#08090a] text-zinc-100`}>
         <StoreProvider>
           <NotificationProvider>
             <PwaRegister />

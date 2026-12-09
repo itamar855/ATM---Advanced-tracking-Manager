@@ -83,31 +83,31 @@ export function IntelligenceActionQueue({
     switch (type) {
       case "SCALE_BUDGET_PERCENT":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
             <TrendingUp size={11} /> ESCALA ORÇAMENTÁRIA
           </span>
         );
       case "REDUCE_BUDGET_PERCENT":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1">
             <AlertTriangle size={11} /> CORTE PREVENTIVO
           </span>
         );
       case "PAUSE_CAMPAIGN":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-1">
             <PauseCircle size={11} /> PAUSA DE SANGRAMENTO
           </span>
         );
       case "PROTECT_CAMPAIGN":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center gap-1">
             <ShieldCheck size={11} /> TRAVA DE PROTEÇÃO
           </span>
         );
       case "REFRESH_CREATIVE_ALERT":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center gap-1">
             <RefreshCw size={11} /> RENOVAR CRIATIVO
           </span>
         );
@@ -117,17 +117,17 @@ export function IntelligenceActionQueue({
   };
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 shadow-lg space-y-4">
+    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 shadow-lg space-y-4">
       {/* Cabeçalho da Fila */}
-      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-zinc-800/60">
+      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#1f2125]">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
             <Zap size={16} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
               Fila de Ações Recomendadas
-              <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2 py-0.2 rounded-full text-[11.5px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 {pendingActions.length} PENDENTE{pendingActions.length !== 1 ? "S" : ""}
               </span>
             </h3>
@@ -137,7 +137,7 @@ export function IntelligenceActionQueue({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-zinc-400 bg-[#161B26] px-2.5 py-1 rounded-lg border border-zinc-800">
+        <div className="flex items-center gap-2 text-[11px] text-zinc-400 bg-[#0f1012] px-2.5 py-1 rounded-lg border border-[#1f2125]">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Modo Assistido Ativo • Autopilot Travado</span>
         </div>
@@ -165,7 +165,7 @@ export function IntelligenceActionQueue({
           <span>Carregando fila de ações recomendadas...</span>
         </div>
       ) : pendingActions.length === 0 ? (
-        <div className="py-8 text-center text-zinc-400 text-xs bg-[#161B26]/40 border border-zinc-800/40 rounded-xl space-y-1">
+        <div className="py-8 text-center text-zinc-400 text-xs bg-[#0f1012]/40 border border-[#1f2125] rounded-xl space-y-1">
           <CheckCircle2 size={22} className="mx-auto text-emerald-400/80 mb-1" />
           <p className="font-semibold text-zinc-300">Fila de ações 100% em dia!</p>
           <p className="text-[11px] text-zinc-500 max-w-md mx-auto">
@@ -183,15 +183,15 @@ export function IntelligenceActionQueue({
             return (
               <div
                 key={action.id || action.campaignId}
-                className="bg-[#161B26] border border-zinc-800/80 hover:border-zinc-700/80 rounded-xl p-3.5 transition-all space-y-3"
+                className="bg-[#0f1012] border border-[#1f2125] hover:border-[#1f2125] rounded-xl p-3.5 transition-all space-y-3"
               >
                 <div className="flex items-start justify-between flex-wrap gap-2">
                   <div className="space-y-1 max-w-xl">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold text-white tracking-wide">
+                      <span className="text-xs font-semibold text-white tracking-wide">
                         {action.campaignName}
                       </span>
-                      <span className="text-[10px] text-zinc-500 font-mono">
+                      <span className="text-[11.5px] text-zinc-500 font-mono">
                         ID: {action.campaignId}
                       </span>
                       {getActionBadge(action.actionType)}
@@ -202,11 +202,11 @@ export function IntelligenceActionQueue({
                   </div>
 
                   {/* Comparativo de Valores */}
-                  <div className="bg-[#11141E] px-3 py-1.5 rounded-lg border border-zinc-800 text-right shrink-0">
-                    <div className="text-[10px] uppercase font-bold tracking-wider text-zinc-500">
+                  <div className="bg-[#0f1012] px-3 py-1.5 rounded-lg border border-[#1f2125] text-right shrink-0">
+                    <div className="text-[11.5px] uppercase font-semibold tracking-wider text-zinc-500">
                       Orçamento Diário
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs font-bold mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold mt-0.5">
                       <span className="text-zinc-400 line-through">
                         R$ {prevVal.toFixed(2)}
                       </span>
@@ -225,7 +225,7 @@ export function IntelligenceActionQueue({
                       {diffPercent !== 0 && (
                         <span
                           className={cn(
-                            "text-[10px] px-1 rounded font-extrabold",
+                            "text-[11.5px] px-1 rounded font-semibold",
                             diffPercent > 0
                               ? "bg-emerald-500/20 text-emerald-400"
                               : "bg-red-500/20 text-red-400"
@@ -239,7 +239,7 @@ export function IntelligenceActionQueue({
                 </div>
 
                 {/* Barra de Ações do Card */}
-                <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between flex-wrap gap-2">
+                <div className="pt-2 border-t border-[#1f2125] flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-3 text-[11px] text-zinc-500">
                     <span className="flex items-center gap-1">
                       <Clock size={12} />
@@ -253,7 +253,7 @@ export function IntelligenceActionQueue({
                       type="button"
                       disabled={isProcessing}
                       onClick={() => handleDecision(action, "reject")}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800/40 hover:bg-zinc-800 border border-zinc-700/60 transition-all cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-[#16171a] hover:bg-[#16171a] border border-[#1f2125] transition-all cursor-pointer disabled:opacity-50"
                     >
                       <span className="flex items-center gap-1.5">
                         <XCircle size={13} className="text-zinc-400" />
@@ -265,7 +265,7 @@ export function IntelligenceActionQueue({
                       type="button"
                       disabled={isProcessing}
                       onClick={() => handleDecision(action, "approve")}
-                      className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.3)] transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.3)] transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                     >
                       {isProcessing ? (
                         <>

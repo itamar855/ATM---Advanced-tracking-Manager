@@ -50,7 +50,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0E14]/90 backdrop-blur-2xl border-t border-zinc-800/80 shadow-[0_-4px_24px_rgba(0,0,0,0.6)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#08090a]/90 border-t border-[#1f2125] shadow-[0_-4px_24px_rgba(0,0,0,0.6)]"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0.5rem)" }}
       aria-label="Navegação inferior mobile"
     >
@@ -80,8 +80,8 @@ export default function BottomNav() {
               </div>
               <span
                 className={cn(
-                  "text-[10px] tracking-tight mt-1 font-medium",
-                  tab.isActive ? "text-blue-400 font-bold" : "text-zinc-400"
+                  "text-[11.5px] tracking-tight mt-1 font-medium",
+                  tab.isActive ? "text-blue-400 font-semibold" : "text-zinc-400"
                 )}
               >
                 {tab.label}
@@ -99,7 +99,7 @@ export default function BottomNav() {
           <div className="relative flex items-center justify-center">
             <Menu size={20} />
           </div>
-          <span className="text-[10px] tracking-tight mt-1 font-medium text-zinc-400">
+          <span className="text-[11.5px] tracking-tight mt-1 font-medium text-zinc-400">
             Mais
           </span>
         </button>

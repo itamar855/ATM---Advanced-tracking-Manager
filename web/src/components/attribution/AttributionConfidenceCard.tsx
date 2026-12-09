@@ -16,15 +16,15 @@ export function AttributionConfidenceCard({
   modelLabel,
 }: AttributionConfidenceCardProps) {
   return (
-    <div className="bg-[#11141E] border border-emerald-500/20 rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#0f1012] border border-emerald-500/20 rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center gap-2">
         <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
           <ShieldCheck size={16} />
         </div>
         <div>
-          <h3 className="text-xs font-bold text-white flex items-center gap-2">
+          <h3 className="text-xs font-semibold text-white flex items-center gap-2">
             Por que confiar nesses dados?
-            <span className="text-[10px] text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full font-medium border border-emerald-500/30">
+            <span className="text-[11.5px] text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full font-medium border border-emerald-500/30">
               Auditado em Tempo Real
             </span>
           </h3>
@@ -36,10 +36,10 @@ export function AttributionConfidenceCard({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
         {/* Item 1 */}
-        <div className="bg-[#161B26] border border-zinc-800/80 rounded-lg p-2.5 flex items-center gap-2">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-lg p-2.5 flex items-center gap-2">
           <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
           <div>
-            <span className="text-white font-bold block text-xs">Eventos capturados</span>
+            <span className="text-white font-semibold block text-xs">Eventos capturados</span>
             <span className="text-[11px] text-zinc-400">
               {totalTouchpoints > 0 ? `${totalTouchpoints.toLocaleString("pt-BR")} toques registrados` : "Pixel ativo e monitorando"}
             </span>
@@ -47,10 +47,10 @@ export function AttributionConfidenceCard({
         </div>
 
         {/* Item 2 */}
-        <div className="bg-[#161B26] border border-zinc-800/80 rounded-lg p-2.5 flex items-center gap-2">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-lg p-2.5 flex items-center gap-2">
           <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
           <div>
-            <span className="text-white font-bold block text-xs">Pedidos identificados</span>
+            <span className="text-white font-semibold block text-xs">Pedidos identificados</span>
             <span className="text-[11px] text-zinc-400">
               {totalOrders.toLocaleString("pt-BR")} vendas auditadas no Ledger
             </span>
@@ -58,10 +58,10 @@ export function AttributionConfidenceCard({
         </div>
 
         {/* Item 3 */}
-        <div className="bg-[#161B26] border border-zinc-800/80 rounded-lg p-2.5 flex items-center gap-2">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-lg p-2.5 flex items-center gap-2">
           <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
           <div>
-            <span className="text-white font-bold block text-xs">Campanhas conectadas</span>
+            <span className="text-white font-semibold block text-xs">Campanhas conectadas</span>
             <span className="text-[11px] text-zinc-400">
               {campaignsCount} fontes de tráfego rastreadas
             </span>
@@ -69,10 +69,10 @@ export function AttributionConfidenceCard({
         </div>
 
         {/* Item 4 */}
-        <div className="bg-[#161B26] border border-zinc-800/80 rounded-lg p-2.5 flex items-center gap-2">
+        <div className="bg-[#0f1012] border border-[#1f2125] rounded-lg p-2.5 flex items-center gap-2">
           <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
           <div className="min-w-0">
-            <span className="text-white font-bold block text-xs truncate">Modelo ativo</span>
+            <span className="text-white font-semibold block text-xs truncate">Modelo ativo</span>
             <span className="text-[11px] text-zinc-400 truncate block" title={modelLabel}>
               {modelLabel}
             </span>

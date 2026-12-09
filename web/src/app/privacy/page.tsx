@@ -1,7 +1,7 @@
 export default function PrivacyPolicyPage() {
   return (
     <div className="max-w-3xl mx-auto py-16 px-6 text-[var(--color-text-secondary)] space-y-6">
-      <h1 className="text-3xl font-bold text-[var(--color-text-primary)]">Política de Privacidade — ATM Tracking</h1>
+      <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">Política de Privacidade — ATM Tracking</h1>
       <p className="text-sm">Última atualização: 26 de Agosto de 2026</p>
       
       <section className="space-y-3">

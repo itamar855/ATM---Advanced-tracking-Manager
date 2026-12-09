@@ -24,9 +24,9 @@ export function DecisionSummaryCard({
 }: DecisionSummaryCardProps) {
   if (loading) {
     return (
-      <div className="bg-[#11141E] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-2">
-        <div className="h-4 w-48 bg-zinc-800 rounded" />
-        <div className="h-5 w-3/4 bg-zinc-800/60 rounded" />
+      <div className="bg-[#0f1012] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-2">
+        <div className="h-4 w-48 bg-[#16171a] rounded" />
+        <div className="h-5 w-3/4 bg-[#16171a] rounded" />
       </div>
     );
   }
@@ -64,15 +64,15 @@ export function DecisionSummaryCard({
 
   return (
     <div className={`border rounded-xl p-4 shadow-lg transition-all flex items-start gap-3.5 ${bannerStyle}`}>
-      <div className="p-2 rounded-lg bg-zinc-950/60 border border-white/10 shrink-0 mt-0.5">
+      <div className="p-2 rounded-lg bg-[#08090a] border border-[#1f2125] shrink-0 mt-0.5">
         <IconComp size={18} />
       </div>
       <div className="space-y-1 min-w-0">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider opacity-90">
+          <span className="text-xs font-semibold opacity-90">
             Resumo da Decisão
           </span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-white/10 border border-white/20">
+          <span className="text-[11.5px] px-2 py-0.5 rounded-full font-semibold bg-white/10 border border-white/20">
             {highlightTitle}
           </span>
         </div>
