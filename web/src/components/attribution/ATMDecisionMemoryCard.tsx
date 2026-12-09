@@ -65,7 +65,7 @@ export function ATMDecisionMemoryCard({
   currencySymbol = 'R$',
 }: ATMDecisionMemoryCardProps) {
   return (
-    <div className="bg-[#0d1220]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl space-y-4">
+    <div className="bg-[#070d14]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <div className="p-2 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-400">
@@ -100,7 +100,7 @@ export function ATMDecisionMemoryCard({
             {decisions.map((dec) => (
               <div
                 key={dec.id}
-                className="bg-[#070a12]/90 border border-[#23252a] hover:border-purple-500/30 rounded-xl p-3.5 space-y-2 transition-all"
+                className="bg-[#020306]/90 border border-[#23252a] hover:border-purple-500/30 rounded-xl p-3.5 space-y-2 transition-all"
               >
                 <div className="flex items-start justify-between flex-wrap gap-2">
                   <div>
@@ -116,7 +116,7 @@ export function ATMDecisionMemoryCard({
                   <DecisionOutcomeBadge outcome={dec.outcome} impactPercent={dec.impactPercent} />
                 </div>
 
-                <div className="flex items-center justify-between text-xs bg-[#0d1220] p-2 rounded border border-[#23252a] text-slate-300">
+                <div className="flex items-center justify-between text-xs bg-[#070d14] p-2 rounded border border-[#23252a] text-slate-300">
                   <div className="flex items-center gap-2">
                     <span className="text-slate-400 text-[11px]">Orçamento:</span>
                     <span className="font-mono text-slate-400 line-through">

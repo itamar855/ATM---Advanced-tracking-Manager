@@ -6,6 +6,7 @@ import { RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageHeader, Panel, KpiStrip, KpiCell, Kpi, Segmented, selectClass, BarRow, Hint, Skeleton } from "@/components/ui";
 import Link from "next/link";
+import DailyChart, { type DailyPoint } from "@/components/dashboard/DailyChart";
 
 /** Detalhe do P&L devolvido por /api/v1/dashboard/metrics (custos de info e app). */
 interface PnlBreakdown {
@@ -108,6 +109,7 @@ export default function DashboardResumoPage() {
     { name: "N/A", count: 0, percent: 0 },
   ]);
 
+  const [daily, setDaily] = useState<DailyPoint[]>([]);
   const [topProducts, setTopProducts] = useState<TopProduct[]>([]);
   const [availableAccounts, setAvailableAccounts] = useState<Array<{ id: string; name: string }>>([]);
   const [usdBrlRate, setUsdBrlRate] = useState(5.1627);
@@ -130,6 +132,7 @@ export default function DashboardResumoPage() {
           setPnl(data.pnl || null);
           if (data.payment_methods) setPaymentMethods(data.payment_methods);
           if (data.traffic_sources) setTrafficSources(data.traffic_sources);
+          setDaily(Array.isArray(data.daily) ? data.daily : []);
           setTopProducts(Array.isArray(data.top_products) ? data.top_products : []);
           if (data.available_accounts) setAvailableAccounts(data.available_accounts);
           if (data.usdBrlRate) setUsdBrlRate(data.usdBrlRate);
@@ -190,9 +193,9 @@ export default function DashboardResumoPage() {
   const profitPositive = metrics.profit >= 0;
   const pay = paymentMethods;
   const payRows = [
-    { label: "Pix", count: pay.pix.count, percent: pay.pix.percent, color: "#4d8eff" },
-    { label: "Cartão", count: pay.card.count, percent: pay.card.percent, color: "#3ccf7a" },
-    { label: "Boleto", count: pay.boleto.count, percent: pay.boleto.percent, color: "#f5a524" },
+    { label: "Pix", count: pay.pix.count, percent: pay.pix.percent, color: "#22d3ee" },
+    { label: "Cartão", count: pay.card.count, percent: pay.card.percent, color: "#f472b6" },
+    { label: "Boleto", count: pay.boleto.count, percent: pay.boleto.percent, color: "#facc15" },
   ];
 
   const periodOptions = [
@@ -235,7 +238,7 @@ export default function DashboardResumoPage() {
             <option key={acc.id} value={acc.id}>{acc.name}</option>
           ))}
         </select>
-        {loading && <span className="text-[12px] text-[#6b7488]">Carregando…</span>}
+        {loading && <span className="text-[12px] text-[#6b8792]">Carregando…</span>}
       </div>
 
       {/* KPIs principais */}
@@ -243,6 +246,8 @@ export default function DashboardResumoPage() {
         <KpiCell
           size="lg"
           label="Vendido (pago)"
+          tone="cyan"
+          trend={daily.map((d) => d.revenue)}
           value={loading ? <Skeleton className="h-7 w-28" /> : fmt(gross)}
           sub={`Líquido ${fmt(metrics.net_revenue)}`}
           hint="Faturamento bruto em pedidos aprovados (PIX, cartão e boleto pagos)."
@@ -250,6 +255,8 @@ export default function DashboardResumoPage() {
         <KpiCell
           size="lg"
           label="Gasto com anúncios"
+          tone="pink"
+          trend={daily.map((d) => d.spend)}
           value={loading ? <Skeleton className="h-7 w-28" /> : fmt(metrics.ad_spend)}
           sub={`USD 1 = R$ ${usdBrlRate.toFixed(2)}`}
         />
@@ -258,24 +265,38 @@ export default function DashboardResumoPage() {
           label="ROAS"
           value={loading ? <Skeleton className="h-7 w-16" /> : `${metrics.roas.toFixed(2)}x`}
           sub={`ROI ${metrics.roi.toFixed(2)}x`}
-          tone={metrics.roas >= 1 ? "default" : metrics.roas > 0 ? "negative" : "default"}
+          tone={metrics.roas > 0 && metrics.roas < 1 ? "negative" : "yellow"}
+          trend={daily.map((d) => (d.spend > 0 ? d.revenue / d.spend : 0))}
         />
         <KpiCell
           size="lg"
           label="Lucro líquido"
           value={loading ? <Skeleton className="h-7 w-28" /> : profitPositive ? `+${fmt(metrics.profit)}` : fmt(metrics.profit)}
           sub={`Margem ${metrics.margin.toFixed(1)}%`}
-          tone={metrics.profit === 0 ? "default" : profitPositive ? "positive" : "negative"}
+          tone={profitPositive ? "lime" : "negative"}
           hint={profitTooltip}
         />
       </KpiStrip>
 
       {isInfoOrApp && pnl && !pnl.fees_configured && (
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg border border-[#f5a524]/25 bg-[#f5a524]/[0.06] text-[13px] text-[#e9c27a]">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg border border-[#facc15]/25 bg-[#facc15]/[0.06] text-[13px] text-[#fde68a]">
           <span>Nenhum custo cadastrado: o lucro está sem taxa do gateway, imposto, afiliado e coprodução.</span>
           <Link href="/dashboard/settings/costs" className="btn-secondary">Cadastrar custos</Link>
         </div>
       )}
+
+      <Panel
+        title="Faturamento x gasto com anúncios"
+        description="Por dia no período"
+        action={
+          <div className="flex items-center gap-4 text-[12px] text-[#8ba4ae]">
+            <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#22d3ee] shadow-[0_0_6px_#22d3ee]" />Faturamento</span>
+            <span className="flex items-center gap-1.5"><span className="w-3 border-t-2 border-dashed border-[#f472b6]" />Gasto</span>
+          </div>
+        }
+      >
+        <DailyChart data={daily} />
+      </Panel>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Cascata do lucro */}
@@ -285,38 +306,38 @@ export default function DashboardResumoPage() {
           description="Do valor vendido, o que sai até sobrar o lucro"
         >
           <div className="space-y-2.5">
-            <WaterRow label="Vendido" value={fmt(gross)} width={100} offset={0} color="#4d8eff" />
+            <WaterRow label="Vendido" value={fmt(gross)} width={100} offset={0} color="#22d3ee" />
             {(() => {
               let acc = gross;
               return waterfall.map((w) => {
                 const offset = Math.max(0, ((acc - w.value) / wfMax) * 100);
                 const width = Math.min(100, (w.value / wfMax) * 100);
                 acc -= w.value;
-                return <WaterRow key={w.label} label={w.label} value={`− ${fmt(w.value)}`} width={width} offset={offset} color="#4a5674" muted />;
+                return <WaterRow key={w.label} label={w.label} value={`− ${fmt(w.value)}`} width={width} offset={offset} color="#f472b6" muted />;
               });
             })()}
-            <div className="border-t border-[#1c2438] pt-2.5">
+            <div className="border-t border-[#0f2a33] pt-2.5">
               <WaterRow
                 label="Lucro"
                 value={profitPositive ? fmt(metrics.profit) : `− ${fmt(Math.abs(metrics.profit))}`}
                 width={Math.min(100, (Math.abs(metrics.profit) / wfMax) * 100)}
                 offset={0}
-                color={profitPositive ? "#3ccf7a" : "#f2555a"}
+                color={profitPositive ? "#a3e635" : "#ff4d6d"}
                 strong
               />
             </div>
           </div>
           {pnl?.fees_estimated && (
-            <p className="text-[12px] text-[#6b7488] mt-4 flex items-center gap-1.5">
+            <p className="text-[12px] text-[#6b8792] mt-4 flex items-center gap-1.5">
               Taxas estimadas (9,9% no Pix e 15% no cartão).
-              <Link href="/dashboard/settings/costs" className="text-[#7aa8ff] hover:underline">Cadastrar as reais</Link>
+              <Link href="/dashboard/settings/costs" className="text-[#67e8f9] hover:underline">Cadastrar as reais</Link>
             </p>
           )}
         </Panel>
 
         {/* Indicadores */}
         <Panel className="lg:col-span-2" title="Indicadores" bodyClassName="p-0">
-          <dl className="divide-y divide-[#1c2438]">
+          <dl className="divide-y divide-[#0f2a33]">
             {[
               { k: "CPA", v: fmt(metrics.cpa) },
               { k: "Ticket médio (ARPU)", v: fmt(metrics.arpu) },
@@ -327,8 +348,8 @@ export default function DashboardResumoPage() {
               { k: "Pedidos", v: String(metrics.total_orders ?? 0) },
             ].map((r) => (
               <div key={r.k} className="flex items-center justify-between px-4 py-2.5">
-                <dt className="text-[13px] text-[#8b93a7]">{r.k}</dt>
-                <dd className={cn("num text-[13px] font-medium", r.bad ? "text-[#f2555a]" : "text-[#f2f3f5]")}>{r.v}</dd>
+                <dt className="text-[13px] text-[#8ba4ae]">{r.k}</dt>
+                <dd className={cn("num text-[13px] font-medium", r.bad ? "text-[#ff4d6d]" : "text-[#f2f3f5]")}>{r.v}</dd>
               </div>
             ))}
           </dl>
@@ -367,7 +388,7 @@ export default function DashboardResumoPage() {
         bodyClassName="p-0"
       >
         {topProducts.length === 0 ? (
-          <p className="text-[13px] text-[#6b7488] py-8 text-center">
+          <p className="text-[13px] text-[#6b8792] py-8 text-center">
             {loading ? "Carregando…" : "Nenhum produto vendido no período."}
           </p>
         ) : (
@@ -390,17 +411,17 @@ export default function DashboardResumoPage() {
                     const share = (p.revenue / total) * 100;
                     return (
                       <tr key={p.name}>
-                        <td className="num text-[#6b7488]">{i + 1}</td>
+                        <td className="num text-[#6b8792]">{i + 1}</td>
                         <td className="text-[#f2f3f5] font-medium max-w-[280px] truncate" title={p.name}>{p.name}</td>
                         <td className="num text-right">{p.quantity}</td>
                         <td className="num text-right">{p.orders}</td>
                         <td className="num text-right text-[#f2f3f5] font-medium">{fmt(p.revenue)}</td>
                         <td className="hidden md:table-cell">
                           <div className="flex items-center gap-2">
-                            <div className="flex-1 h-1.5 bg-[#1a2238] rounded-full overflow-hidden">
-                              <div className="h-full bg-[#4d8eff] rounded-full" style={{ width: `${share}%` }} />
+                            <div className="flex-1 h-1.5 bg-[#0f1b26] rounded-full overflow-hidden">
+                              <div className="h-full rounded-full" style={{ width: `${share}%`, background: NEON[i % NEON.length], boxShadow: `0 0 6px ${NEON[i % NEON.length]}` }} />
                             </div>
-                            <span className="num text-[12px] text-[#6b7488] w-9 text-right">{share.toFixed(0)}%</span>
+                            <span className="num text-[12px] text-[#6b8792] w-9 text-right">{share.toFixed(0)}%</span>
                           </div>
                         </td>
                       </tr>
@@ -415,23 +436,23 @@ export default function DashboardResumoPage() {
 
       {/* Pagamento + fonte */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Panel title="Vendas por pagamento" action={<span className="num text-[12px] text-[#8b93a7]">{pay.total} vendas</span>}>
+        <Panel title="Vendas por pagamento" action={<span className="num text-[12px] text-[#8ba4ae]">{pay.total} vendas</span>}>
           {pay.total === 0 ? (
-            <p className="text-[13px] text-[#6b7488] py-6 text-center">Nenhuma venda no período.</p>
+            <p className="text-[13px] text-[#6b8792] py-6 text-center">Nenhuma venda no período.</p>
           ) : (
             <>
-              <div className="flex h-2 rounded-full overflow-hidden bg-[#1a2238] mb-4" role="img" aria-label="Divisão das vendas por forma de pagamento">
+              <div className="flex h-2 rounded-full overflow-hidden bg-[#0f1b26] mb-4" role="img" aria-label="Divisão das vendas por forma de pagamento">
                 {payRows.map((r) => r.percent > 0 && <div key={r.label} style={{ width: `${r.percent}%`, background: r.color }} />)}
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {payRows.map((r) => (
                   <div key={r.label}>
-                    <div className="flex items-center gap-1.5 text-[12px] text-[#8b93a7]">
+                    <div className="flex items-center gap-1.5 text-[12px] text-[#8ba4ae]">
                       <span className="w-2 h-2 rounded-sm" style={{ background: r.color }} />
                       {r.label}
                     </div>
                     <div className="num text-[17px] font-semibold text-[#f2f3f5] mt-1">{r.percent.toFixed(0)}%</div>
-                    <div className="num text-[12px] text-[#6b7488]">{r.count} vendas</div>
+                    <div className="num text-[12px] text-[#6b8792]">{r.count} vendas</div>
                   </div>
                 ))}
               </div>
@@ -441,7 +462,7 @@ export default function DashboardResumoPage() {
 
         <Panel title="Vendas por fonte" action={<Hint text="De onde veio cada venda, pela UTM gravada na visita." />}>
           {trafficSources.every((s) => s.count === 0) ? (
-            <p className="text-[13px] text-[#6b7488] py-6 text-center">Nenhuma venda no período.</p>
+            <p className="text-[13px] text-[#6b8792] py-6 text-center">Nenhuma venda no período.</p>
           ) : (
             <div className="space-y-3.5">
               {trafficSources.map((src) => (
@@ -454,6 +475,8 @@ export default function DashboardResumoPage() {
     </div>
   );
 }
+
+const NEON = ["#22d3ee", "#f472b6", "#facc15", "#a3e635", "#c084fc"];
 
 function WaterRow({
   label,
@@ -474,14 +497,14 @@ function WaterRow({
 }) {
   return (
     <div className="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[140px_1fr_130px] items-center gap-3">
-      <span className={cn("text-[13px] truncate", strong ? "text-[#f2f3f5] font-medium" : "text-[#8b93a7]")}>{label}</span>
-      <div className="relative h-5 bg-[#121829] rounded-[3px] overflow-hidden">
+      <span className={cn("text-[13px] truncate", strong ? "text-[#f2f3f5] font-medium" : "text-[#8ba4ae]")}>{label}</span>
+      <div className="relative h-5 bg-[#0b141e] rounded-[3px] overflow-hidden">
         <div
           className="absolute inset-y-0 rounded-[3px] transition-all duration-500"
           style={{ left: `${offset}%`, width: `${Math.max(width, width > 0 ? 0.6 : 0)}%`, background: color, opacity: muted ? 0.9 : 1 }}
         />
       </div>
-      <span className={cn("num text-[13px] text-right whitespace-nowrap", strong ? "font-semibold text-[#f2f3f5]" : muted ? "text-[#a3abbd]" : "text-[#f2f3f5]")}>{value}</span>
+      <span className={cn("num text-[13px] text-right whitespace-nowrap", strong ? "font-semibold text-[#f2f3f5]" : muted ? "text-[#aac2ca]" : "text-[#f2f3f5]")}>{value}</span>
     </div>
   );
 }

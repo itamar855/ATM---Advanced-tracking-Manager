@@ -21,12 +21,12 @@ export function AttributionTrendCard({ currentPeriod, previousPeriod, currencySy
   // If no previous period historical data is supplied
   if (!previousPeriod || previousPeriod.revenue === 0) {
     return (
-      <div className="bg-[#0d1220]/40 border border-[#23252a] rounded-xl p-5 mb-6">
+      <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
         <div className="flex items-center gap-2 mb-2">
           <Calendar className="w-5 h-5 text-indigo-400" />
           <h3 className="text-base font-semibold text-white">Comparação com período anterior</h3>
         </div>
-        <div className="flex items-center gap-2 p-3 bg-[#070a12]/60 border border-[#23252a] rounded-lg text-xs text-slate-400">
+        <div className="flex items-center gap-2 p-3 bg-[#020306]/60 border border-[#23252a] rounded-lg text-xs text-slate-400">
           <Info className="w-4 h-4 text-indigo-400 flex-shrink-0" />
           <span>Estamos coletando histórico para comparação temporal nos próximos relatórios.</span>
         </div>
@@ -49,7 +49,7 @@ export function AttributionTrendCard({ currentPeriod, previousPeriod, currencySy
     const colorClass = isPositive ? 'text-emerald-400' : 'text-rose-400';
 
     return (
-      <div className="bg-[#070a12]/80 border border-[#23252a] rounded-lg p-3">
+      <div className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-3">
         <span className="text-xs text-slate-400">{label}</span>
         <div className="flex items-baseline justify-between mt-1">
           <span className="text-base font-semibold text-white">{value}</span>
@@ -63,13 +63,13 @@ export function AttributionTrendCard({ currentPeriod, previousPeriod, currencySy
   };
 
   return (
-    <div className="bg-[#0d1220]/40 border border-[#23252a] rounded-xl p-5 mb-6">
+    <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Calendar className="w-5 h-5 text-indigo-400" />
           <h3 className="text-base font-semibold text-white">Comparação com período anterior</h3>
         </div>
-        <span className="text-xs text-slate-400 bg-[#070a12] px-2.5 py-1 rounded border border-[#23252a]">
+        <span className="text-xs text-slate-400 bg-[#020306] px-2.5 py-1 rounded border border-[#23252a]">
           Últimos 7 dias vs. 7 dias anteriores
         </span>
       </div>

@@ -36,13 +36,13 @@ export function AttributionComparisonCard({
 
   if (!hasHistory) {
     return (
-      <div className="bg-[#0d1220]/50 border border-[#23252a] rounded-xl p-5 mb-5">
+      <div className="bg-[#070d14]/50 border border-[#23252a] rounded-xl p-5 mb-5">
         <div className="flex items-center gap-2 mb-3">
           <Calendar className="w-5 h-5 text-indigo-400" />
           <h3 className="text-base font-semibold text-white">Evolução do Negócio</h3>
         </div>
 
-        <div className="flex items-center gap-2 p-3 bg-[#070a12]/70 border border-[#23252a] rounded-lg text-xs text-slate-400">
+        <div className="flex items-center gap-2 p-3 bg-[#020306]/70 border border-[#23252a] rounded-lg text-xs text-slate-400">
           <Info className="w-4 h-4 text-indigo-400 flex-shrink-0" />
           <span>A ATM está acumulando dados suficientes do histórico anterior para comparar a evolução das suas vendas.</span>
         </div>
@@ -67,7 +67,7 @@ export function AttributionComparisonCard({
     const colorClass = isPositive ? 'text-emerald-400' : 'text-rose-400';
 
     return (
-      <div className="bg-[#070a12]/80 border border-[#23252a] rounded-lg p-3.5 flex flex-col justify-between">
+      <div className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-3.5 flex flex-col justify-between">
         <span className="text-xs text-slate-400 font-medium">{label}</span>
         <div className="flex items-baseline justify-between mt-2">
           <span className="text-base font-semibold text-white">{value}</span>
@@ -82,13 +82,13 @@ export function AttributionComparisonCard({
   };
 
   return (
-    <div className="bg-[#0d1220]/50 border border-[#23252a] rounded-xl p-5 mb-5">
+    <div className="bg-[#070d14]/50 border border-[#23252a] rounded-xl p-5 mb-5">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Calendar className="w-5 h-5 text-indigo-400" />
           <h3 className="text-base font-semibold text-white">Evolução do Negócio</h3>
         </div>
-        <span className="text-xs text-slate-400 bg-[#070a12] px-2.5 py-1 rounded border border-[#23252a]">
+        <span className="text-xs text-slate-400 bg-[#020306] px-2.5 py-1 rounded border border-[#23252a]">
           Comparado ao período anterior
         </span>
       </div>

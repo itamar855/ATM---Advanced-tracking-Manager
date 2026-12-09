@@ -15,11 +15,11 @@ export function AttributionExplanationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 fade-in">
-      <div className="bg-[#0d1220] border border-purple-500/30 rounded-xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative text-zinc-100">
+      <div className="bg-[#070d14] border border-purple-500/30 rounded-xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative text-zinc-100">
         {/* Botão fechar */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg bg-[#141b2d] hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-1.5 rounded-lg bg-[#0a121b] hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <X size={16} />
         </button>
@@ -40,7 +40,7 @@ export function AttributionExplanationModal({
         </div>
 
         {/* Descrição em texto amigável */}
-        <p className="text-xs text-zinc-300 leading-relaxed bg-[#0d1220] p-3.5 rounded-xl border border-[#1c2438]">
+        <p className="text-xs text-zinc-300 leading-relaxed bg-[#070d14] p-3.5 rounded-xl border border-[#0f2a33]">
           Um cliente pode ver vários anúncios em dias ou canais diferentes antes de comprar.
           A ATM acompanha essa jornada inteira e mostra exatamente como cada anúncio contribuiu para a decisão final.
         </p>
@@ -53,7 +53,7 @@ export function AttributionExplanationModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center text-xs">
             {/* Passo 1 */}
-            <div className="bg-[#0d1220] border border-purple-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
+            <div className="bg-[#070d14] border border-purple-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
               <span className="text-[11.5px] font-semibold text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
                 1º Toque
               </span>
@@ -62,7 +62,7 @@ export function AttributionExplanationModal({
             </div>
 
             {/* Passo 2 */}
-            <div className="bg-[#0d1220] border border-blue-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
+            <div className="bg-[#070d14] border border-blue-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
               <span className="text-[11.5px] font-semibold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20">
                 2º Toque
               </span>
@@ -71,7 +71,7 @@ export function AttributionExplanationModal({
             </div>
 
             {/* Passo 3 */}
-            <div className="bg-[#0d1220] border border-amber-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
+            <div className="bg-[#070d14] border border-amber-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
               <span className="text-[11.5px] font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                 3º Toque
               </span>
@@ -93,7 +93,7 @@ export function AttributionExplanationModal({
         </div>
 
         {/* Rodapé / Botão Entendi */}
-        <div className="pt-2 border-t border-[#1c2438] flex justify-end">
+        <div className="pt-2 border-t border-[#0f2a33] flex justify-end">
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-all cursor-pointer"

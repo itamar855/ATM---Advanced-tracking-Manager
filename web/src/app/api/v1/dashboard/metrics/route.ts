@@ -666,10 +666,22 @@ export async function GET(request: NextRequest) {
 
     // Produtos mais vendidos no período (pedidos pagos do projeto, todas as contas)
     const topProducts: { name: string; quantity: number; revenue: number; orders: number }[] = [];
+    const dayKey = (iso: string) =>
+      new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+    const dailyMap = new Map<string, { revenue: number; spend: number; orders: number }>();
+    const dayOf = (k: string) => {
+      let d = dailyMap.get(k);
+      if (!d) { d = { revenue: 0, spend: 0, orders: 0 }; dailyMap.set(k, d); }
+      return d;
+    };
+    for (const snap of (costSnapshots || []) as any[]) {
+      if (!snap?.date) continue;
+      dayOf(String(snap.date).slice(0, 10)).spend += Number(snap.spend_brl ?? snap.spend ?? 0) || 0;
+    }
     try {
       const { data: paidOrders } = await supabase
         .from("orders")
-        .select("products, value")
+        .select("products, value, order_paid_at")
         .eq("store_id", storeId)
         .eq("status", "paid")
         .gte("order_paid_at", effectiveStartDate)
@@ -679,6 +691,11 @@ export async function GET(request: NextRequest) {
       for (const o of paidOrders || []) {
         const items = Array.isArray(o.products) ? o.products : [];
         const orderValue = Number(o.value) || 0;
+        if (o.order_paid_at) {
+          const d = dayOf(dayKey(o.order_paid_at));
+          d.revenue += orderValue;
+          d.orders += 1;
+        }
         const itemsTotal = items.reduce((t: number, p: any) => t + (Number(p?.price) || 0) * (Number(p?.quantity) || 1), 0);
         for (const p of items) {
           const name = String(p?.name || p?.title || p?.id || "").trim();
@@ -764,6 +781,10 @@ export async function GET(request: NextRequest) {
         { name: "N/A", count: naSalesCount, percent: Number(naPercent) },
       ],
       top_products: topProducts,
+      // Série por dia (fuso de São Paulo): faturamento dos pedidos pagos e gasto dos snapshots
+      daily: [...dailyMap.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([date, d]) => ({ date, revenue: round2(d.revenue), spend: round2(d.spend), orders: d.orders })),
       available_accounts: availableAccounts,
       meta_permission_error: metaPermissionError,
     };

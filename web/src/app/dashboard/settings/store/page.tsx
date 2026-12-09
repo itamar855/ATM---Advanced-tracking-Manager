@@ -239,36 +239,36 @@ export default function StoreSettingsPage() {
         <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
           {storeId ? "Configurações do Projeto" : "Novo Projeto"}
         </h1>
-        <p className="text-[13px] text-[#8b93a7] mt-1">
+        <p className="text-[13px] text-[#8ba4ae] mt-1">
           Tipo do projeto, domínios e CNAME para cookies de 1ª parte
         </p>
       </div>
 
       {/* Feedback Messages */}
       {successMsg && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#3ccf7a]/10 border border-[#3ccf7a]/20 text-xs text-[#3ccf7a] font-medium">
+        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/20 text-xs text-[#a3e635] font-medium">
           <CheckCircle2 size={14} />
           {successMsg}
         </div>
       )}
       {warningMsg && (
-        <div className="flex items-start gap-2 p-3.5 rounded-xl bg-[#f5a524]/10 border border-[#f5a524]/20 text-xs text-[#f5a524] font-medium">
+        <div className="flex items-start gap-2 p-3.5 rounded-xl bg-[#facc15]/10 border border-[#facc15]/20 text-xs text-[#facc15] font-medium">
           <AlertTriangle size={14} className="shrink-0 mt-px" />
           {warningMsg}
         </div>
       )}
       {errorMsg && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#f2555a]/10 border border-[#f2555a]/20 text-xs text-[#f2555a] font-medium">
+        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#ff4d6d]/10 border border-[#ff4d6d]/20 text-xs text-[#ff4d6d] font-medium">
           <AlertTriangle size={14} />
           {errorMsg}
         </div>
       )}
 
       {/* Seção 0: Tipo do projeto */}
-      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-4">
         <div>
           <h3 className="text-sm font-semibold text-[#e6e7ea]">O que você vai rastrear?</h3>
-          <p className="text-[12px] text-[#8b93a7] mt-1">O tipo muda o menu e as telas do painel. Dá para trocar depois.</p>
+          <p className="text-[12px] text-[#8ba4ae] mt-1">O tipo muda o menu e as telas do painel. Dá para trocar depois.</p>
         </div>
         <div role="radiogroup" aria-label="Tipo do projeto" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {PROJECT_TYPES.map((t) => {
@@ -282,17 +282,17 @@ export default function StoreSettingsPage() {
                 aria-checked={selected}
                 onClick={() => setProjectType(t)}
                 className={cn(
-                  "text-left p-4 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4d8eff]/60",
+                  "text-left p-4 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]/60",
                   selected
-                    ? "bg-[#4d8eff]/10 border-[#4d8eff]/40"
-                    : "bg-white/[0.02] border-[#1c2438] hover:bg-white/[0.05] hover:border-white/[0.12]"
+                    ? "bg-[#22d3ee]/10 border-[#22d3ee]/40"
+                    : "bg-white/[0.02] border-[#0f2a33] hover:bg-white/[0.05] hover:border-white/[0.12]"
                 )}
               >
-                <Icon size={18} className={selected ? "text-[#4d8eff]" : "text-[#8b93a7]"} />
+                <Icon size={18} className={selected ? "text-[#22d3ee]" : "text-[#8ba4ae]"} />
                 <span className={cn("block mt-2.5 text-[13px] font-semibold", selected ? "text-white" : "text-[#e6e7ea]")}>
                   {PROJECT_TYPE_INFO[t].label}
                 </span>
-                <span className="block mt-1 text-[11.5px] leading-snug text-[#8b93a7]">{PROJECT_TYPE_INFO[t].description}</span>
+                <span className="block mt-1 text-[11.5px] leading-snug text-[#8ba4ae]">{PROJECT_TYPE_INFO[t].description}</span>
               </button>
             );
           })}
@@ -300,16 +300,16 @@ export default function StoreSettingsPage() {
       </div>
 
       {/* Seção 1: Dados do projeto */}
-      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-5">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-5">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
+          <div className="w-9 h-9 rounded-lg bg-[#0a121b] border border-[#0f2a33] flex items-center justify-center text-[#8ba4ae]">
             <Store size={18} />
           </div>
           <h3 className="text-sm font-semibold text-[#e6e7ea]">Dados do projeto</h3>
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#8b93a7] mb-1.5">
+          <label className="block text-[11px] font-semibold text-[#8ba4ae] mb-1.5">
             Nome do projeto
           </label>
           <input
@@ -317,14 +317,14 @@ export default function StoreSettingsPage() {
             value={storeName}
             onChange={(e) => setStoreName(e.target.value)}
             placeholder={projectType === "ecommerce" ? "Ex: Minha Loja Principal" : projectType === "app" ? "Ex: Meu App" : "Ex: Curso de Inglês"}
-            className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl px-3.5 py-2.5 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+            className="w-full bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3.5 py-2.5 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-semibold text-[#8b93a7] mb-1.5">
-              {info.domainLabel} <span className="text-[#f2555a]">*</span>
+            <label className="block text-[11px] font-semibold text-[#8ba4ae] mb-1.5">
+              {info.domainLabel} <span className="text-[#ff4d6d]">*</span>
             </label>
             <input
               type="text"
@@ -336,12 +336,12 @@ export default function StoreSettingsPage() {
               onBlur={() => normalizeDomain(domain) && setDomain(normalizeDomain(domain))}
               placeholder={`Ex: ${info.domainPlaceholder}`}
               aria-describedby="domain-hint"
-              className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl px-3.5 py-2.5 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+              className="w-full bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3.5 py-2.5 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
             />
-            <p id="domain-hint" className="mt-1.5 text-[11px] text-[#6b7488] leading-snug">{info.domainHint}</p>
+            <p id="domain-hint" className="mt-1.5 text-[11px] text-[#6b8792] leading-snug">{info.domainHint}</p>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#8b93a7] mb-1.5">
+            <label className="block text-[11px] font-semibold text-[#8ba4ae] mb-1.5">
               Domínio do checkout (opcional)
             </label>
             <input
@@ -349,16 +349,16 @@ export default function StoreSettingsPage() {
               value={checkoutDomain}
               onChange={(e) => setCheckoutDomain(e.target.value)}
               placeholder="Ex: checkout.sualoja.com"
-              className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl px-3.5 py-2.5 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+              className="w-full bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3.5 py-2.5 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
             />
           </div>
         </div>
       </div>
 
       {/* Seção 2: CNAME / Custom Domains */}
-      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-5">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-5">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
+          <div className="w-9 h-9 rounded-lg bg-[#0a121b] border border-[#0f2a33] flex items-center justify-center text-[#8ba4ae]">
             <Globe size={18} />
           </div>
           <h3 className="text-sm font-semibold text-[#e6e7ea]">
@@ -366,10 +366,10 @@ export default function StoreSettingsPage() {
           </h3>
         </div>
 
-        <p className="text-[12.5px] text-[#8b93a7] leading-relaxed">
+        <p className="text-[12.5px] text-[#8ba4ae] leading-relaxed">
           Para prolongar a vida útil de cookies no iOS (contornando o bloqueio ITP do Safari), crie um registro{" "}
           <b className="text-[#e6e7ea]">CNAME</b> na sua hospedagem de domínio apontando para{" "}
-          <code className="text-[#4d8eff] font-mono bg-white/[0.06] px-1.5 py-0.5 rounded-md text-[11px]">
+          <code className="text-[#22d3ee] font-mono bg-white/[0.06] px-1.5 py-0.5 rounded-md text-[11px]">
             api.atmtracking.app
           </code>{" "}
           e cadastre o subdomínio abaixo.
@@ -382,11 +382,11 @@ export default function StoreSettingsPage() {
             onChange={(e) => setNewDomain(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAddDomain()}
             placeholder="Ex: tracking.sualoja.com"
-            className="flex-1 bg-white/[0.04] border border-[#1c2438] rounded-xl px-3.5 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+            className="flex-1 bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3.5 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
           />
           <button
             onClick={handleAddDomain}
-            className="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white text-xs font-semibold flex items-center gap-1.5 border border-[#1c2438] transition-all"
+            className="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white text-xs font-semibold flex items-center gap-1.5 border border-[#0f2a33] transition-all"
           >
             <Plus size={13} />
             Adicionar
@@ -399,17 +399,17 @@ export default function StoreSettingsPage() {
             {customDomains.map((d) => (
               <div
                 key={d}
-                className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.02] border border-[#1c2438]"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.02] border border-[#0f2a33]"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#3ccf7a]" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#a3e635]" />
                   <span className="text-xs font-semibold text-[#e6e7ea] font-mono">{d}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-[#3ccf7a]/10 text-[#3ccf7a] border border-[#3ccf7a]/20">Cadastrado</span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-[#a3e635]/10 text-[#a3e635] border border-[#a3e635]/20">Cadastrado</span>
                   <button
                     onClick={() => handleRemoveDomain(d)}
-                    className="p-1 rounded-lg hover:bg-white/[0.08] text-[#6b7488] hover:text-[#f2555a] transition-colors"
+                    className="p-1 rounded-lg hover:bg-white/[0.08] text-[#6b8792] hover:text-[#ff4d6d] transition-colors"
                   >
                     <X size={13} />
                   </button>
@@ -424,7 +424,7 @@ export default function StoreSettingsPage() {
       <button
         onClick={handleSave}
         disabled={saving}
-        className="w-full py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-[13.5px] font-semibold rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+        className="w-full py-2.5 bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-[13.5px] font-semibold rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
       >
         {saving ? (
           <>

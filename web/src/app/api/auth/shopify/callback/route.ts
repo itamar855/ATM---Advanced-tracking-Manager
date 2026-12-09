@@ -218,17 +218,17 @@ function renderSuccessHtml(data: {
   <title>ATM Tracking — Conexão Shopify Concluída</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: #070a12; color: #E4E4E7; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
-    .card { background: #070a12; border: 1px solid #141b2d; border-radius: 24px; max-width: 520px; width: 100%; padding: 40px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    body { background: #020306; color: #E4E4E7; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+    .card { background: #020306; border: 1px solid #0a121b; border-radius: 24px; max-width: 520px; width: 100%; padding: 40px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
     .icon { width: 72px; height: 72px; border-radius: 20px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #10B981; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 24px; }
     h1 { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; letter-spacing: -0.02em; }
     p { font-size: 14px; line-height: 1.6; color: #9CA3AF; margin-bottom: 24px; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; background: #0d1220; border: 1px solid #23252a; padding: 8px 16px; border-radius: 100px; font-size: 13px; color: #60A5FA; font-weight: 600; margin-bottom: 28px; font-family: monospace; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: #070d14; border: 1px solid #23252a; padding: 8px 16px; border-radius: 100px; font-size: 13px; color: #60A5FA; font-weight: 600; margin-bottom: 28px; font-family: monospace; }
     .btn-group { display: flex; flex-direction: column; gap: 12px; }
-    .btn-primary { background: #2563EB; color: #FFFFFF; text-decoration: none; padding: 14px 24px; border-radius: 14px; font-weight: 700; font-size: 14px; transition: all 0.2s; display: block; }
-    .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+    .btn-primary { background: #22d3ee; color: #FFFFFF; text-decoration: none; padding: 14px 24px; border-radius: 14px; font-weight: 700; font-size: 14px; transition: all 0.2s; display: block; }
+    .btn-primary:hover { background: #67e8f9; transform: translateY(-1px); }
     .btn-secondary { background: transparent; color: #9CA3AF; text-decoration: none; padding: 12px 24px; border-radius: 14px; font-weight: 600; font-size: 13px; border: 1px solid #23252a; display: block; }
-    .btn-secondary:hover { color: #FFFFFF; background: #0d1220; }
+    .btn-secondary:hover { color: #FFFFFF; background: #070d14; }
     .info { font-size: 12px; color: #6B7280; margin-top: 20px; }
   </style>
 </head>
@@ -275,8 +275,8 @@ function renderErrorHtml(title: string, message: string) {
   <title>ATM Tracking — Erro na Conexão Shopify</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: #070a12; color: #E4E4E7; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
-    .card { background: #070a12; border: 1px solid #331F24; border-radius: 24px; max-width: 520px; width: 100%; padding: 40px; text-align: center; }
+    body { background: #020306; color: #E4E4E7; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+    .card { background: #020306; border: 1px solid #331F24; border-radius: 24px; max-width: 520px; width: 100%; padding: 40px; text-align: center; }
     .icon { width: 72px; height: 72px; border-radius: 20px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #EF4444; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 24px; }
     h1 { font-size: 22px; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; }
     p { font-size: 14px; line-height: 1.6; color: #9CA3AF; margin-bottom: 24px; }

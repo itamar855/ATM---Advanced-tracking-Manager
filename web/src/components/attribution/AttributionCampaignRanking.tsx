@@ -115,7 +115,7 @@ export function AttributionCampaignRanking({
     }
     return {
       label: src.toUpperCase() || "DIRETO",
-      bg: "bg-[#141b2d] text-zinc-400 border-[#1c2438]",
+      bg: "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
     };
   };
 
@@ -138,13 +138,13 @@ export function AttributionCampaignRanking({
   }, [campaigns]);
 
   return (
-    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl overflow-hidden shadow-xl space-y-0 mb-6">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl overflow-hidden shadow-xl space-y-0 mb-6">
       {/* Header com Filtro de Busca e Atalhos Visuais */}
-      <div className="p-4 border-b border-[#1c2438] space-y-3">
+      <div className="p-4 border-b border-[#0f2a33] space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-white">Ranking de campanhas com ação direta</span>
-            <span className="text-xs text-zinc-500 bg-[#141b2d] px-2 py-0.5 rounded-full border border-[#1c2438]">
+            <span className="text-xs text-zinc-500 bg-[#0a121b] px-2 py-0.5 rounded-full border border-[#0f2a33]">
               {filteredCampaigns.length} identificadas
             </span>
           </div>
@@ -156,7 +156,7 @@ export function AttributionCampaignRanking({
               placeholder="Buscar por nome ou canal..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#0d1220] border border-[#1c2438] text-xs text-white placeholder-zinc-500 pl-9 pr-3 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 transition-colors"
+              className="w-full bg-[#070d14] border border-[#0f2a33] text-xs text-white placeholder-zinc-500 pl-9 pr-3 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 transition-colors"
             />
           </div>
         </div>
@@ -184,7 +184,7 @@ export function AttributionCampaignRanking({
                   "px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all cursor-pointer",
                   isSel
                     ? "bg-purple-600/90 border-purple-500 text-white font-semibold shadow-sm"
-                    : "bg-[#0d1220] border-[#1c2438] text-zinc-400 hover:text-white hover:border-[#1c2438]"
+                    : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white hover:border-[#0f2a33]"
                 )}
               >
                 {f.label}
@@ -197,7 +197,7 @@ export function AttributionCampaignRanking({
       {/* Tabela de Dados */}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#0d1220] text-zinc-400 font-semibold uppercase text-[11.5px] tracking-wider border-b border-[#1c2438] select-none">
+          <thead className="bg-[#070d14] text-zinc-400 font-semibold uppercase text-[11.5px] tracking-wider border-b border-[#0f2a33] select-none">
             <tr>
               <th
                 onClick={() => handleSort("campaignName")}
@@ -257,32 +257,32 @@ export function AttributionCampaignRanking({
               Array.from({ length: 4 }).map((_, i) => (
                 <tr key={i} className="animate-pulse">
                   <td className="py-4 px-4">
-                    <div className="h-3 w-40 bg-[#141b2d] rounded mb-1" />
-                    <div className="h-2.5 w-24 bg-[#141b2d] rounded" />
+                    <div className="h-3 w-40 bg-[#0a121b] rounded mb-1" />
+                    <div className="h-2.5 w-24 bg-[#0a121b] rounded" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-12 bg-[#141b2d] rounded mx-auto" />
+                    <div className="h-4 w-12 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4">
-                    <div className="h-5 w-20 bg-[#141b2d] rounded" />
+                    <div className="h-5 w-20 bg-[#0a121b] rounded" />
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <div className="h-4 w-24 bg-[#141b2d] rounded ml-auto" />
+                    <div className="h-4 w-24 bg-[#0a121b] rounded ml-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-10 bg-[#141b2d] rounded mx-auto" />
+                    <div className="h-4 w-10 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-16 bg-[#141b2d] rounded mx-auto" />
+                    <div className="h-4 w-16 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-10 bg-[#141b2d] rounded mx-auto" />
+                    <div className="h-4 w-10 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <div className="h-4 w-20 bg-[#141b2d] rounded ml-auto" />
+                    <div className="h-4 w-20 bg-[#0a121b] rounded ml-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-5 w-16 bg-[#141b2d] rounded mx-auto" />
+                    <div className="h-5 w-16 bg-[#0a121b] rounded mx-auto" />
                   </td>
                 </tr>
               ))
@@ -302,7 +302,7 @@ export function AttributionCampaignRanking({
                       </p>
                     </div>
 
-                    <div className="w-full bg-[#0d1220] border border-[#1c2438] rounded-xl p-3.5 text-left space-y-2.5 mt-2">
+                    <div className="w-full bg-[#070d14] border border-[#0f2a33] rounded-xl p-3.5 text-left space-y-2.5 mt-2">
                       <span className="text-[11px] font-semibold text-zinc-300 block">
                         Status de Prontidão:
                       </span>
@@ -319,7 +319,7 @@ export function AttributionCampaignRanking({
                           <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
                           <span>Eventos chegando</span>
                         </li>
-                        <li className="flex items-center gap-2 text-amber-300 font-semibold pt-1 border-t border-[#1c2438]">
+                        <li className="flex items-center gap-2 text-amber-300 font-semibold pt-1 border-t border-[#0f2a33]">
                           <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
                           <span>⏳ Aguardando compras atribuídas...</span>
                         </li>
@@ -344,7 +344,7 @@ export function AttributionCampaignRanking({
                 return (
                   <tr
                     key={`${camp.campaignId || "none"}-${camp.campaignName}-${idx}`}
-                    className="hover:bg-[#141b2d] transition-colors group"
+                    className="hover:bg-[#0a121b] transition-colors group"
                   >
                     {/* Campanha com Badges de Destaque */}
                     <td className="py-3 px-4 font-medium text-white max-w-xs">
@@ -414,7 +414,7 @@ export function AttributionCampaignRanking({
                     {/* Participação na venda */}
                     <td className="py-3 px-4 text-center">
                       <div className="flex items-center justify-center gap-1.5">
-                        <div className="w-14 h-1.5 bg-[#141b2d] rounded-full overflow-hidden">
+                        <div className="w-14 h-1.5 bg-[#0a121b] rounded-full overflow-hidden">
                           <div
                             className="h-full bg-emerald-500 rounded-full transition-all duration-300"
                             style={{ width: `${Math.min(sharePercent, 100)}%` }}

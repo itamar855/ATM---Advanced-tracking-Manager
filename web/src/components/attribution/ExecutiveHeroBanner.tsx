@@ -32,7 +32,7 @@ export function ExecutiveHeroBanner({
 }: ExecutiveHeroBannerProps) {
   if (!opportunity) {
     return (
-      <div className="bg-[#0d1220]/60 border border-[#23252a] rounded-xl p-5 mb-6">
+      <div className="bg-[#070d14]/60 border border-[#23252a] rounded-xl p-5 mb-6">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400">
             <ShieldCheck className="w-5 h-5" />
@@ -51,7 +51,7 @@ export function ExecutiveHeroBanner({
   const successRate = opportunity.historicalSuccessRate || 78;
 
   return (
-    <div className="bg-[#0d1220] border border-[#23252a] rounded-xl p-5 mb-6 relative overflow-hidden">
+    <div className="bg-[#070d14] border border-[#23252a] rounded-xl p-5 mb-6 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full hidden pointer-events-none" />
 
       <div className="flex items-start justify-between flex-wrap gap-4 relative z-10">
@@ -77,7 +77,7 @@ export function ExecutiveHeroBanner({
           </div>
 
           {/* Checklist fixo explicativo "Por que chamou atenção" */}
-          <div className="bg-[#070a12]/80 border border-[#23252a] rounded-lg p-3 space-y-1.5 text-xs text-slate-200">
+          <div className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-3 space-y-1.5 text-xs text-slate-200">
             <span className="text-[11px] font-semibold text-indigo-300 block mb-1">
               Por que chamou atenção:
             </span>
@@ -122,7 +122,7 @@ export function ExecutiveHeroBanner({
           <button
             type="button"
             onClick={() => onActionClick(opportunity.campaign)}
-            className="px-4 py-2 rounded-lg bg-[#0d1220] hover:bg-[#141b2d] border border-[#1c2438] text-zinc-200 hover:text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-zinc-200 hover:text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>Ver no ranking</span>
             <ExternalLink className="w-3.5 h-3.5" />

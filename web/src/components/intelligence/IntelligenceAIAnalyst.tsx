@@ -11,12 +11,12 @@ interface IntelligenceAIAnalystProps {
 export function IntelligenceAIAnalyst({ alerts, loading }: IntelligenceAIAnalystProps) {
   if (loading) {
     return (
-      <div className="bg-[#0d1220] border border-purple-500/20 rounded-xl p-5 space-y-3 animate-pulse shadow-lg">
+      <div className="bg-[#070d14] border border-purple-500/20 rounded-xl p-5 space-y-3 animate-pulse shadow-lg">
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-purple-500/20" />
-          <div className="h-4 w-40 bg-[#141b2d] rounded" />
+          <div className="h-4 w-40 bg-[#0a121b] rounded" />
         </div>
-        <div className="h-16 bg-[#0d1220] rounded-lg" />
+        <div className="h-16 bg-[#070d14] rounded-lg" />
       </div>
     );
   }
@@ -51,7 +51,7 @@ export function IntelligenceAIAnalyst({ alerts, loading }: IntelligenceAIAnalyst
         </div>
       </div>
 
-      <div className="bg-[#0d1220]/80 border border-[#1c2438] rounded-xl p-4 text-xs text-zinc-300 space-y-2 leading-relaxed">
+      <div className="bg-[#070d14]/80 border border-[#0f2a33] rounded-xl p-4 text-xs text-zinc-300 space-y-2 leading-relaxed">
         {alerts.length === 0 ? (
           <p className="text-zinc-400">
             ✅ <strong>Operação Equilibrada:</strong> Não foram detectadas anomalias graves de atribuição nem sangramentos financeiros nas janelas ativas. As campanhas estão performando de forma estável. Continue monitorando o volume de conversões para novas oportunidades de escala.

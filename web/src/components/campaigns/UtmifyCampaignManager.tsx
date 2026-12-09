@@ -1113,15 +1113,15 @@ export function UtmifyCampaignManager({
     <div className="space-y-4 text-zinc-200 fade-in select-none">
       {/* ── Mobile KPI Summary Bar (Topo) ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 md:hidden">
-        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-2.5 shadow-sm">
+        <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-2.5 shadow-sm">
           <span className="text-[11.5px] text-zinc-400 font-medium block">Gasto Total</span>
           <span className="text-xs font-semibold text-white font-mono mt-0.5 block">{fmtBrl(totals.spend)}</span>
         </div>
-        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-2.5 shadow-sm">
+        <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-2.5 shadow-sm">
           <span className="text-[11.5px] text-zinc-400 font-medium block">Faturamento</span>
           <span className="text-xs font-semibold text-emerald-400 font-mono mt-0.5 block">{fmtBrl(totals.revenue)}</span>
         </div>
-        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-2.5 shadow-sm">
+        <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-2.5 shadow-sm">
           <span className="text-[11.5px] text-zinc-400 font-medium block">Lucro Líquido</span>
           <span className={cn(
             "text-xs font-semibold num mt-0.5 block",
@@ -1130,7 +1130,7 @@ export function UtmifyCampaignManager({
             {fmtBrl(totals.profit)}
           </span>
         </div>
-        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-2.5 shadow-sm">
+        <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-2.5 shadow-sm">
           <span className="text-[11.5px] text-zinc-400 font-medium block">ROAS / Vendas</span>
           <span className="text-xs font-semibold text-blue-400 font-mono mt-0.5 block">
             {totals.roas.toFixed(2)}x <span className="text-zinc-500 font-normal">({totals.sales}v)</span>
@@ -1150,7 +1150,7 @@ export function UtmifyCampaignManager({
             "flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs font-semibold transition-all border-b-2 cursor-pointer",
             activeTab === "accounts"
               ? "bg-blue-500/10 text-blue-400 border-blue-500"
-              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#141b2d] border-transparent"
+              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#0a121b] border-transparent"
           )}
         >
           <Folder size={14} className={activeTab === "accounts" ? "text-blue-400" : "text-zinc-500"} />
@@ -1184,7 +1184,7 @@ export function UtmifyCampaignManager({
             "flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs font-semibold transition-all border-b-2 cursor-pointer",
             activeTab === "campaigns"
               ? "bg-blue-500/10 text-blue-400 border-blue-500"
-              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#141b2d] border-transparent"
+              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#0a121b] border-transparent"
           )}
         >
           <Layers size={14} className={activeTab === "campaigns" ? "text-blue-400" : "text-zinc-500"} />
@@ -1230,7 +1230,7 @@ export function UtmifyCampaignManager({
             "flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs font-semibold transition-all border-b-2 cursor-pointer",
             activeTab === "adsets"
               ? "bg-blue-500/10 text-blue-400 border-blue-500"
-              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#141b2d] border-transparent"
+              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#0a121b] border-transparent"
           )}
         >
           <LayoutGrid size={14} className={activeTab === "adsets" ? "text-blue-400" : "text-zinc-500"} />
@@ -1291,7 +1291,7 @@ export function UtmifyCampaignManager({
             "flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs font-semibold transition-all border-b-2 cursor-pointer",
             activeTab === "ads"
               ? "bg-blue-500/10 text-blue-400 border-blue-500"
-              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#141b2d] border-transparent"
+              : "text-zinc-400 hover:text-zinc-200 hover:bg-[#0a121b] border-transparent"
           )}
         >
           <ImageIcon size={14} className={activeTab === "ads" ? "text-blue-400" : "text-zinc-500"} />
@@ -1373,7 +1373,7 @@ export function UtmifyCampaignManager({
           {/* Ações Rápidas da Esquerda */}
           <div className="flex items-center gap-2 flex-wrap">
             {/* Alternador Mobile Cards vs Tabela */}
-            <div className="flex sm:hidden items-center bg-[#0d1220] border border-[#1c2438] rounded-lg p-0.5">
+            <div className="flex sm:hidden items-center bg-[#070d14] border border-[#0f2a33] rounded-lg p-0.5">
               <button
                 type="button"
                 onClick={() => setMobileViewMode("cards")}
@@ -1396,7 +1396,7 @@ export function UtmifyCampaignManager({
               </button>
             </div>
 
-            <button className="p-2 rounded-lg bg-[#141b2d] hover:bg-zinc-700/60 text-zinc-400 hover:text-white transition-colors" title="Colunas">
+            <button className="p-2 rounded-lg bg-[#0a121b] hover:bg-zinc-700/60 text-zinc-400 hover:text-white transition-colors" title="Colunas">
               <SlidersHorizontal size={14} />
             </button>
 
@@ -1543,7 +1543,7 @@ export function UtmifyCampaignManager({
                 placeholder="Filtrar por nome"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-[#141b2d] border border-[#1c2438] rounded-lg px-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full bg-[#0a121b] border border-[#0f2a33] rounded-lg px-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
               />
               {searchTerm && (
                 <button onClick={() => setSearchTerm("")} className="absolute right-2.5 top-2 text-zinc-500 hover:text-white">
@@ -1559,7 +1559,7 @@ export function UtmifyCampaignManager({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full bg-[#141b2d] border border-[#1c2438] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-[#0a121b] border border-[#0f2a33] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
             >
               <option value="all">Qualquer</option>
               <option value="active">Ativo</option>
@@ -1573,7 +1573,7 @@ export function UtmifyCampaignManager({
             <select
               value={datePreset}
               onChange={(e) => setDatePreset(e.target.value)}
-              className="w-full bg-[#141b2d] border border-[#1c2438] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-[#0a121b] border border-[#0f2a33] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
             >
               <option value="today">Hoje</option>
               <option value="yesterday">Ontem</option>
@@ -1589,7 +1589,7 @@ export function UtmifyCampaignManager({
             <select
               value={filterAccountSelect}
               onChange={(e) => setFilterAccountSelect(e.target.value)}
-              className="w-full bg-[#141b2d] border border-[#1c2438] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-[#0a121b] border border-[#0f2a33] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
             >
               <option value="all">Qualquer</option>
               {accounts.map((acc) => (
@@ -1603,7 +1603,7 @@ export function UtmifyCampaignManager({
           {/* 5. Produto */}
           <div className="space-y-1">
             <label className="text-[11px] font-semibold text-zinc-400">Produto</label>
-            <select className="w-full bg-[#141b2d] border border-[#1c2438] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors">
+            <select className="w-full bg-[#0a121b] border border-[#0f2a33] rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors">
               <option value="all">Qualquer</option>
             </select>
           </div>
@@ -1623,7 +1623,7 @@ export function UtmifyCampaignManager({
               <div
                 key={row.id}
                 className={cn(
-                  "bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 shadow-lg transition-all",
+                  "bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 shadow-lg transition-all",
                   isChecked && "border-blue-500/50 bg-blue-500/[0.03]"
                 )}
               >
@@ -1638,7 +1638,7 @@ export function UtmifyCampaignManager({
                           prev.includes(row.id) ? prev.filter((i) => i !== row.id) : [...prev, row.id]
                         );
                       }}
-                      className="rounded border-[#1c2438] bg-[#141b2d] text-blue-500 focus:ring-0 cursor-pointer shrink-0"
+                      className="rounded border-[#0f2a33] bg-[#0a121b] text-blue-500 focus:ring-0 cursor-pointer shrink-0"
                     />
 
                     {activeTab === "accounts" ? (
@@ -1720,16 +1720,16 @@ export function UtmifyCampaignManager({
                 </div>
 
                 {/* Grid 2x2 com 4 Métricas Chave */}
-                <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#1c2438] text-xs">
-                  <div className="bg-[#0d1220] rounded-xl p-2.5 border border-[#1c2438]">
+                <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#0f2a33] text-xs">
+                  <div className="bg-[#070d14] rounded-xl p-2.5 border border-[#0f2a33]">
                     <span className="text-[11.5px] text-zinc-400 block">Gasto:</span>
                     <span className="font-semibold num text-zinc-200 mt-0.5 block">{fmtBrl(row.spend)}</span>
                   </div>
-                  <div className="bg-[#0d1220] rounded-xl p-2.5 border border-[#1c2438]">
+                  <div className="bg-[#070d14] rounded-xl p-2.5 border border-[#0f2a33]">
                     <span className="text-[11.5px] text-zinc-400 block">Faturamento:</span>
                     <span className="font-semibold num text-emerald-400 mt-0.5 block">{fmtBrl(row.revenue)}</span>
                   </div>
-                  <div className="bg-[#0d1220] rounded-xl p-2.5 border border-[#1c2438]">
+                  <div className="bg-[#070d14] rounded-xl p-2.5 border border-[#0f2a33]">
                     <span className="text-[11.5px] text-zinc-400 block">Lucro Líquido:</span>
                     <span
                       className={cn(
@@ -1740,7 +1740,7 @@ export function UtmifyCampaignManager({
                       {fmtBrl(row.profit)}
                     </span>
                   </div>
-                  <div className="bg-[#0d1220] rounded-xl p-2.5 border border-[#1c2438]">
+                  <div className="bg-[#070d14] rounded-xl p-2.5 border border-[#0f2a33]">
                     <span className="text-[11.5px] text-zinc-400 block">Vendas / CPA:</span>
                     <span className="font-semibold num text-white mt-0.5 block">
                       {row.sales || 0} <span className="text-[11.5px] text-zinc-400 font-normal">({fmtBrl(row.cpa)})</span>
@@ -1749,7 +1749,7 @@ export function UtmifyCampaignManager({
                 </div>
 
                 {/* Rodapé do Card: Orçamento + Ações Rápidas */}
-                <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-[#1c2438] text-xs text-zinc-400">
+                <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-[#0f2a33] text-xs text-zinc-400">
                   {activeTab !== "accounts" && (
                     <div className="flex items-center gap-1.5">
                       <span className="text-[11.5px] text-zinc-500">Orçamento:</span>
@@ -1759,7 +1759,7 @@ export function UtmifyCampaignManager({
                             type="number"
                             value={editBudgetValue}
                             onChange={(e) => setEditBudgetValue(e.target.value)}
-                            className="w-16 px-1.5 py-0.5 bg-[#141b2d] text-white text-[11px] font-mono rounded border border-blue-500 focus:outline-none"
+                            className="w-16 px-1.5 py-0.5 bg-[#0a121b] text-white text-[11px] font-mono rounded border border-blue-500 focus:outline-none"
                           />
                           <button
                             onClick={() =>
@@ -1821,7 +1821,7 @@ export function UtmifyCampaignManager({
             );
           })
         ) : (
-          <div className="p-8 text-center bg-[#0d1220] border border-[#1c2438] rounded-xl text-zinc-400 text-xs space-y-3">
+          <div className="p-8 text-center bg-[#070d14] border border-[#0f2a33] rounded-xl text-zinc-400 text-xs space-y-3">
             {currentEntityError ? (
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
@@ -1873,7 +1873,7 @@ export function UtmifyCampaignManager({
       <div className={cn("bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-xl overflow-hidden", mobileViewMode === "cards" ? "hidden sm:block" : "block")}>
         <div className="overflow-x-auto max-h-[600px] overflow-y-auto custom-scrollbar">
           <table className="w-full text-left border-collapse text-[11.5px]">
-            <thead className="bg-[#0d1220] text-[#8b93a7] font-medium sticky top-0 z-20 border-b border-[#1c2438] text-[12px]">
+            <thead className="bg-[#070d14] text-[#8ba4ae] font-medium sticky top-0 z-20 border-b border-[#0f2a33] text-[12px]">
               <tr>
                 <th className="w-8 py-3 px-3 text-center">
                   <input
@@ -1883,7 +1883,7 @@ export function UtmifyCampaignManager({
                       if (e.target.checked) setSelectedRowIds(filteredData.map((d: any) => d.id));
                       else setSelectedRowIds([]);
                     }}
-                    className="rounded border-[#1c2438] bg-[#141b2d] text-blue-500 focus:ring-0 cursor-pointer"
+                    className="rounded border-[#0f2a33] bg-[#0a121b] text-blue-500 focus:ring-0 cursor-pointer"
                   />
                 </th>
                 <th className="py-3 px-2 text-center w-14">Status</th>
@@ -1932,7 +1932,7 @@ export function UtmifyCampaignManager({
                     <tr
                       key={row.id}
                       className={cn(
-                        "hover:bg-[#141b2d] transition-colors group",
+                        "hover:bg-[#0a121b] transition-colors group",
                         isChecked && "bg-blue-500/5"
                       )}
                     >
@@ -1946,7 +1946,7 @@ export function UtmifyCampaignManager({
                               prev.includes(row.id) ? prev.filter((i) => i !== row.id) : [...prev, row.id]
                             );
                           }}
-                          className="rounded border-[#1c2438] bg-[#141b2d] text-blue-500 focus:ring-0 cursor-pointer"
+                          className="rounded border-[#0f2a33] bg-[#0a121b] text-blue-500 focus:ring-0 cursor-pointer"
                         />
                       </td>
 
@@ -2003,7 +2003,7 @@ export function UtmifyCampaignManager({
                               type="text"
                               value={editNameValue}
                               onChange={(e) => setEditNameValue(e.target.value)}
-                              className="bg-[#0d1220] border border-blue-500 rounded-lg px-2 py-1 text-xs text-white font-medium focus:outline-none w-full max-w-[220px]"
+                              className="bg-[#070d14] border border-blue-500 rounded-lg px-2 py-1 text-xs text-white font-medium focus:outline-none w-full max-w-[220px]"
                               autoFocus
                               onKeyDown={(e) => {
                                 if (e.key === "Enter") handleSaveName(row.id, activeTab === "campaigns" ? "campaign" : activeTab === "adsets" ? "adset" : "ad");
@@ -2052,7 +2052,7 @@ export function UtmifyCampaignManager({
                                     setEditingNameId(row.id);
                                     setEditNameValue(row.name);
                                   }}
-                                  className="p-1 text-zinc-400 hover:text-blue-400 hover:bg-[#141b2d] rounded transition-colors"
+                                  className="p-1 text-zinc-400 hover:text-blue-400 hover:bg-[#0a121b] rounded transition-colors"
                                   title="Editar Nome"
                                 >
                                   <Edit2 size={11} />
@@ -2062,7 +2062,7 @@ export function UtmifyCampaignManager({
                                     e.stopPropagation();
                                     handleOpenDuplicate(row.id, activeTab === "campaigns" ? "campaign" : activeTab === "adsets" ? "adset" : "ad", (row as any).budget);
                                   }}
-                                  className="p-1 text-zinc-400 hover:text-purple-400 hover:bg-[#141b2d] rounded transition-colors"
+                                  className="p-1 text-zinc-400 hover:text-purple-400 hover:bg-[#0a121b] rounded transition-colors"
                                   title="Duplicar"
                                 >
                                   <Layers size={11} />
@@ -2117,7 +2117,7 @@ export function UtmifyCampaignManager({
                                   type="number"
                                   value={editBudgetValue}
                                   onChange={(e) => setEditBudgetValue(e.target.value)}
-                                  className="w-20 bg-[#141b2d] border border-blue-500 rounded px-1.5 py-0.5 text-xs text-white font-mono text-right focus:outline-none"
+                                  className="w-20 bg-[#0a121b] border border-blue-500 rounded px-1.5 py-0.5 text-xs text-white font-mono text-right focus:outline-none"
                                   autoFocus
                                   onKeyDown={(e) => {
                                     if (e.key === "Enter") handleSaveBudget(row, activeTab === "campaigns" ? "campaign" : "adset", (row as any).currency_original || (row as any).currency);
@@ -2417,7 +2417,7 @@ export function UtmifyCampaignManager({
             </tbody>
 
             {/* ── 4. Linha de Rodapé Fixada (Totais Gerais) ──────────────── */}
-            <tfoot className="bg-[#0d1220] text-zinc-200 font-semibold border-t-2 border-[#1c2438] font-mono text-[11.5px]">
+            <tfoot className="bg-[#070d14] text-zinc-200 font-semibold border-t-2 border-[#0f2a33] font-mono text-[11.5px]">
               <tr>
                 <td className="py-3 px-3 text-center">N/A</td>
                 <td className="py-3 px-2 text-center">N/A</td>
@@ -2467,7 +2467,7 @@ export function UtmifyCampaignManager({
       {/* Modal de Duplicação Inteligente */}
       {duplicateModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 animate-fade-in">
-          <div className="bg-[#070a12] border border-blue-500/20 rounded-xl p-6 sm:p-7 w-full max-w-lg relative transition-all">
+          <div className="bg-[#020306] border border-blue-500/20 rounded-xl p-6 sm:p-7 w-full max-w-lg relative transition-all">
             
             {/* Botão Fechar (apenas fora do loading e do sync para evitar interrupções) */}
             {duplicationPhase !== "loading" && !syncingAfterDuplication && (
@@ -2515,7 +2515,7 @@ export function UtmifyCampaignManager({
                       max="50"
                       value={duplicateCopies}
                       onChange={(e) => setDuplicateCopies(e.target.value)}
-                      className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-[#070d14] border border-[#0f2a33] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
                     />
                   </div>
 
@@ -2532,7 +2532,7 @@ export function UtmifyCampaignManager({
                           placeholder="Manter original"
                           value={duplicateNewBudget}
                           onChange={(e) => setDuplicateNewBudget(e.target.value)}
-                          className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg pl-12 pr-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                          className="w-full bg-[#070d14] border border-[#0f2a33] rounded-lg pl-12 pr-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
                         />
                       </div>
                       <p className="text-[11.5px] text-zinc-500 mt-1">Deixe em branco para manter o orçamento original.</p>
@@ -2540,13 +2540,13 @@ export function UtmifyCampaignManager({
                   )}
 
                   {normalizeDuplicateLevel(duplicateItemLevel) === "campaign" && (
-                    <div className="pt-3 border-t border-[#1c2438] space-y-3">
+                    <div className="pt-3 border-t border-[#0f2a33] space-y-3">
                       <label className="flex items-start gap-3 cursor-pointer select-none group">
                         <input
                           type="checkbox"
                           checked={duplicateFullClone}
                           onChange={(e) => setDuplicateFullClone(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 rounded border-[#1c2438] bg-[#0d1220] text-blue-600 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer"
+                          className="mt-0.5 w-4 h-4 rounded border-[#0f2a33] bg-[#070d14] text-blue-600 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer"
                         />
                         <div>
                           <span className="text-xs font-semibold text-white group-hover:text-blue-400 transition-colors">
@@ -2561,12 +2561,12 @@ export function UtmifyCampaignManager({
                       </label>
 
                       {/* Checkbox: Ativar campanha após duplicação (Default: true) */}
-                      <label className="flex items-start gap-3 cursor-pointer select-none group pt-2 border-t border-[#1c2438]">
+                      <label className="flex items-start gap-3 cursor-pointer select-none group pt-2 border-t border-[#0f2a33]">
                         <input
                           type="checkbox"
                           checked={duplicateActivateAfter}
                           onChange={(e) => setDuplicateActivateAfter(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 rounded border-[#1c2438] bg-[#0d1220] text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 cursor-pointer"
+                          className="mt-0.5 w-4 h-4 rounded border-[#0f2a33] bg-[#070d14] text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 cursor-pointer"
                         />
                         <div>
                           <span className="text-xs font-semibold text-white group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
@@ -2587,7 +2587,7 @@ export function UtmifyCampaignManager({
                 <div className="mt-6 flex gap-3">
                   <button
                     onClick={() => setDuplicateModalOpen(false)}
-                    className="flex-1 py-2.5 rounded-lg border border-[#1c2438] text-zinc-300 font-semibold text-sm hover:bg-[#141b2d] transition-colors"
+                    className="flex-1 py-2.5 rounded-lg border border-[#0f2a33] text-zinc-300 font-semibold text-sm hover:bg-[#0a121b] transition-colors"
                   >
                     Cancelar
                   </button>
@@ -2626,7 +2626,7 @@ export function UtmifyCampaignManager({
                       {Math.round(((duplicationStepIndex + 1) / 7) * 100)}%
                     </span>
                   </div>
-                  <div className="w-full h-2.5 bg-[#0d1220] border border-[#1c2438] rounded-full overflow-hidden p-0.5">
+                  <div className="w-full h-2.5 bg-[#070d14] border border-[#0f2a33] rounded-full overflow-hidden p-0.5">
                     <div
                       className="h-full bg-blue-600 rounded-full transition-all duration-500 ease-out"
                       style={{ width: `${((duplicationStepIndex + 1) / 7) * 100}%` }}
@@ -2635,7 +2635,7 @@ export function UtmifyCampaignManager({
                 </div>
 
                 {/* Checklist Visual das 7 Etapas */}
-                <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-3.5 space-y-2.5">
+                <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3.5 space-y-2.5">
                   {DUPLICATION_STEPS.map((stepItem, idx) => {
                     const isPassed = idx < duplicationStepIndex;
                     const isCurrent = idx === duplicationStepIndex;
@@ -2656,7 +2656,7 @@ export function UtmifyCampaignManager({
                         ) : isCurrent ? (
                           <Loader2 size={15} className="animate-spin text-blue-400 shrink-0" />
                         ) : (
-                          <div className="w-3.5 h-3.5 rounded-full border border-[#1c2438] shrink-0 ml-0.5" />
+                          <div className="w-3.5 h-3.5 rounded-full border border-[#0f2a33] shrink-0 ml-0.5" />
                         )}
                         <span>{stepItem.label}</span>
                         {isCurrent && (
@@ -2702,7 +2702,7 @@ export function UtmifyCampaignManager({
                       {syncStepIndex + 1}/{POST_DUPLICATION_SYNC_STEPS.length} ({syncProgress}%)
                     </span>
                   </div>
-                  <div className="h-2 w-full bg-[#141b2d] rounded-full overflow-hidden p-0.5 border border-[#1c2438]">
+                  <div className="h-2 w-full bg-[#0a121b] rounded-full overflow-hidden p-0.5 border border-[#0f2a33]">
                     <div
                       className="h-full bg-blue-600 rounded-full transition-all duration-300 ease-out"
                       style={{ width: `${syncProgress}%` }}
@@ -2711,7 +2711,7 @@ export function UtmifyCampaignManager({
                 </div>
 
                 {/* Lista de Estados Internos da ATM */}
-                <div className="space-y-2 bg-[#0d1220] p-4 rounded-xl border border-[#1c2438]">
+                <div className="space-y-2 bg-[#070d14] p-4 rounded-xl border border-[#0f2a33]">
                   {POST_DUPLICATION_SYNC_STEPS.map((stepItem, idx) => {
                     const isDone = syncStepIndex > idx;
                     const isCurrent = syncStepIndex === idx;
@@ -2732,7 +2732,7 @@ export function UtmifyCampaignManager({
                         ) : isCurrent ? (
                           <Loader2 size={15} className="shrink-0 animate-spin text-blue-400" />
                         ) : (
-                          <div className="w-3.5 h-3.5 rounded-full border border-[#1c2438] shrink-0 ml-0.5" />
+                          <div className="w-3.5 h-3.5 rounded-full border border-[#0f2a33] shrink-0 ml-0.5" />
                         )}
                         <span>{stepItem.label}</span>
                         {isCurrent && (
@@ -2763,7 +2763,7 @@ export function UtmifyCampaignManager({
                 </div>
 
                 {/* Card de Identificação Exclusiva da Campanha Criada */}
-                <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 space-y-3">
+                <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0 flex-1">
                       <span className="text-[11px] text-zinc-400 font-medium block">Nome da Campanha</span>
@@ -2781,7 +2781,7 @@ export function UtmifyCampaignManager({
                     </span>
                   </div>
 
-                  <div className="pt-2 border-t border-[#1c2438] grid grid-cols-2 gap-2 text-xs">
+                  <div className="pt-2 border-t border-[#0f2a33] grid grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-zinc-500 text-[11.5px] block">ID da Campanha</span>
                       <span className="font-mono text-zinc-300 font-medium text-[11px] select-all">
@@ -2797,7 +2797,7 @@ export function UtmifyCampaignManager({
                   </div>
 
                   {duplicationResult?.activated_at && (
-                    <div className="pt-2 border-t border-[#1c2438] flex items-center justify-between text-xs">
+                    <div className="pt-2 border-t border-[#0f2a33] flex items-center justify-between text-xs">
                       <span className="text-zinc-400 flex items-center gap-1.5 text-[11px]">
                         <Clock size={12} className="text-emerald-400" />
                         Hora de ativação
@@ -2815,7 +2815,7 @@ export function UtmifyCampaignManager({
 
                 {/* Grid Executivo de Resumo */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-3.5 space-y-1">
+                  <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3.5 space-y-1">
                     <span className="text-[11px] text-zinc-400 font-medium">Conjuntos Criados</span>
                     <p className="text-base font-semibold text-white">
                       {duplicationResult?.adsets_count ?? 0}
@@ -2823,7 +2823,7 @@ export function UtmifyCampaignManager({
                     <span className="text-[11.5px] text-zinc-500">Ad Sets vinculados</span>
                   </div>
 
-                  <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-3.5 space-y-1">
+                  <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3.5 space-y-1">
                     <span className="text-[11px] text-zinc-400 font-medium">Anúncios Criados</span>
                     <p className="text-base font-semibold text-white">
                       {duplicationResult?.ads_count ?? 0}
@@ -2833,7 +2833,7 @@ export function UtmifyCampaignManager({
                 </div>
 
                 {duplicationResult?.duration_ms ? (
-                  <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+                  <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
                     <span className="text-zinc-400 flex items-center gap-1.5">
                       <Clock size={13} className="text-zinc-500" />
                       Tempo de duplicação
@@ -2881,7 +2881,7 @@ export function UtmifyCampaignManager({
                 </div>
 
                 <div className="space-y-2.5">
-                  <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 space-y-2">
+                  <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 space-y-2">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-zinc-400">Etapa da falha:</span>
                       <span className="font-semibold text-rose-400 bg-rose-950/40 px-2 py-0.5 rounded border border-rose-500/30">
@@ -2890,7 +2890,7 @@ export function UtmifyCampaignManager({
                     </div>
                     <div>
                       <span className="text-[11px] text-zinc-500 block mb-1">Motivo:</span>
-                      <p className="text-xs text-zinc-300 bg-[#0d1220] p-2.5 rounded border border-[#1c2438] leading-relaxed break-words">
+                      <p className="text-xs text-zinc-300 bg-[#070d14] p-2.5 rounded border border-[#0f2a33] leading-relaxed break-words">
                         {duplicationResult?.error_message || "Erro inesperado na Meta Graph API."}
                       </p>
                     </div>
@@ -2917,7 +2917,7 @@ export function UtmifyCampaignManager({
                 <div className="flex gap-3">
                   <button
                     onClick={() => setDuplicateModalOpen(false)}
-                    className="flex-1 py-2.5 rounded-lg border border-[#1c2438] text-zinc-300 font-semibold text-sm hover:bg-[#141b2d] transition-colors"
+                    className="flex-1 py-2.5 rounded-lg border border-[#0f2a33] text-zinc-300 font-semibold text-sm hover:bg-[#0a121b] transition-colors"
                   >
                     Fechar
                   </button>
@@ -2941,7 +2941,7 @@ export function UtmifyCampaignManager({
       {/* Modal de Orçamento em Massa */}
       {bulkBudgetModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 animate-fade-in">
-          <div className="bg-[#070a12] border border-blue-500/20 rounded-xl p-6 w-full max-w-md shadow-2xl relative">
+          <div className="bg-[#020306] border border-blue-500/20 rounded-xl p-6 w-full max-w-md shadow-2xl relative">
             <button
               onClick={() => setBulkBudgetModalOpen(false)}
               className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-300"
@@ -2969,7 +2969,7 @@ export function UtmifyCampaignManager({
                     placeholder="Ex: 50.00"
                     value={bulkBudgetValue}
                     onChange={(e) => setBulkBudgetValue(e.target.value)}
-                    className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg pl-12 pr-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full bg-[#070d14] border border-[#0f2a33] rounded-lg pl-12 pr-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
               </div>
@@ -2978,7 +2978,7 @@ export function UtmifyCampaignManager({
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setBulkBudgetModalOpen(false)}
-                className="flex-1 py-2.5 rounded-lg border border-[#1c2438] text-zinc-300 font-semibold text-sm hover:bg-[#141b2d] transition-colors"
+                className="flex-1 py-2.5 rounded-lg border border-[#0f2a33] text-zinc-300 font-semibold text-sm hover:bg-[#0a121b] transition-colors"
               >
                 Cancelar
               </button>

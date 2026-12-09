@@ -25,7 +25,7 @@ export default function StoreGuard({ children }: { children: React.ReactNode }) 
   if (stores.length === 0 && pathname !== "/dashboard/settings/store") {
     return (
       <div className="flex h-[calc(100vh-4rem)] items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#0d1220] border border-[#1c2438] rounded-xl p-8 text-center flex flex-col items-center">
+        <div className="max-w-md w-full bg-[#070d14] border border-[#0f2a33] rounded-xl p-8 text-center flex flex-col items-center">
           <div className="w-16 h-16 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center mb-6 border border-blue-500/20">
             <Store size={32} />
           </div>

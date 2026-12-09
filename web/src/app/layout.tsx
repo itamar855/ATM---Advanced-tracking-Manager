@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { StoreProvider } from "@/contexts/StoreContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import PwaRegister from "@/components/pwa/PwaRegister";
 import "./globals.css";
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-num",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,7 +18,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#070a12",
+  themeColor: "#020306",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -60,7 +66,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`${inter.variable} font-sans antialiased bg-[#070a12] text-zinc-100`}>
+      <body className={`${inter.variable} ${mono.variable} font-sans antialiased bg-[#020306] text-zinc-100`}>
         <StoreProvider>
           <NotificationProvider>
             <PwaRegister />

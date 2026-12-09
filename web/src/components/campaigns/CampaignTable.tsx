@@ -437,21 +437,21 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               <div className="flex items-center justify-center gap-1">
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "status", adset.status === "active" ? "paused" : "active")}
-                                  className="p-1 rounded hover:bg-[#141b2d] text-zinc-400 hover:text-white"
+                                  className="p-1 rounded hover:bg-[#0a121b] text-zinc-400 hover:text-white"
                                   title={adset.status === "active" ? "Pausar Conjunto" : "Ativar Conjunto"}
                                 >
                                   {adset.status === "active" ? <Pause size={11} className="text-amber-400" /> : <Play size={11} className="text-emerald-400" />}
                                 </button>
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "duplicate")}
-                                  className="p-1 rounded hover:bg-[#141b2d] text-zinc-500 hover:text-purple-400"
+                                  className="p-1 rounded hover:bg-[#0a121b] text-zinc-500 hover:text-purple-400"
                                   title="Duplicar Conjunto"
                                 >
                                   <Copy size={11} />
                                 </button>
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "delete")}
-                                  className="p-1 rounded hover:bg-[#141b2d] text-zinc-500 hover:text-rose-400"
+                                  className="p-1 rounded hover:bg-[#0a121b] text-zinc-500 hover:text-rose-400"
                                   title="Excluir Conjunto"
                                 >
                                   <Trash2 size={11} />
@@ -508,14 +508,14 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                     <div className="flex items-center justify-center gap-1">
                                       <button
                                         onClick={() => handleManage(ad.id, "ad", "status", ad.status === "active" ? "paused" : "active")}
-                                        className="p-1 rounded hover:bg-[#141b2d] text-zinc-400 hover:text-white"
+                                        className="p-1 rounded hover:bg-[#0a121b] text-zinc-400 hover:text-white"
                                         title={ad.status === "active" ? "Pausar Anúncio" : "Ativar Anúncio"}
                                       >
                                         {ad.status === "active" ? <Pause size={10} className="text-amber-400" /> : <Play size={10} className="text-emerald-400" />}
                                       </button>
                                       <button
                                         onClick={() => handleManage(ad.id, "ad", "delete")}
-                                        className="p-1 rounded hover:bg-[#141b2d] text-zinc-500 hover:text-rose-400"
+                                        className="p-1 rounded hover:bg-[#0a121b] text-zinc-500 hover:text-rose-400"
                                         title="Excluir Anúncio"
                                       >
                                         <Trash2 size={10} />

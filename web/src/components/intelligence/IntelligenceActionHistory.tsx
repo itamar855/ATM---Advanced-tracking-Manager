@@ -91,7 +91,7 @@ export function IntelligenceActionHistory({
         );
       case "rejected":
         return (
-          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#141b2d] text-zinc-400 border border-[#1c2438] flex items-center gap-1 w-fit">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#0a121b] text-zinc-400 border border-[#0f2a33] flex items-center gap-1 w-fit">
             <XCircle size={11} /> DESCARTADO PELO GESTOR
           </span>
         );
@@ -103,7 +103,7 @@ export function IntelligenceActionHistory({
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#141b2d] text-zinc-400">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#0a121b] text-zinc-400">
             {status}
           </span>
         );
@@ -111,8 +111,8 @@ export function IntelligenceActionHistory({
   };
 
   return (
-    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 shadow-lg space-y-4">
-      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#1c2438]">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 shadow-lg space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#0f2a33]">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
             <History size={16} />
@@ -162,7 +162,7 @@ export function IntelligenceActionHistory({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#1c2438] text-[11.5px] font-semibold text-zinc-400">
+              <tr className="border-b border-[#0f2a33] text-[11.5px] font-semibold text-zinc-400">
                 <th className="pb-2">Data / Hora</th>
                 <th className="pb-2">Campanha</th>
                 <th className="pb-2">Ação</th>
@@ -178,7 +178,7 @@ export function IntelligenceActionHistory({
                 const dateStr = action.executedAt || action.createdAt;
 
                 return (
-                  <tr key={action.id} className="hover:bg-[#0d1220]/50 transition-colors">
+                  <tr key={action.id} className="hover:bg-[#070d14]/50 transition-colors">
                     <td className="py-3 text-zinc-400 whitespace-nowrap font-mono text-[11px]">
                       {new Date(dateStr).toLocaleString([], {
                         day: "2-digit",

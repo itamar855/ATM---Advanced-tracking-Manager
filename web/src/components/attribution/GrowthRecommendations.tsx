@@ -123,7 +123,7 @@ export function GrowthRecommendations({
   }
 
   return (
-    <div className="bg-[#0d1220]/40 border border-[#23252a] rounded-xl p-5 mb-6">
+    <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center gap-2 mb-4">
         <Sparkles className="w-5 h-5 text-indigo-400" />
         <h3 className="text-base font-semibold text-white">Recomendações de crescimento</h3>
@@ -138,7 +138,7 @@ export function GrowthRecommendations({
           return (
             <div
               key={rec.id}
-              className="bg-[#070a12]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
+              className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -153,7 +153,7 @@ export function GrowthRecommendations({
                 <div className="space-y-2 text-xs text-slate-300 mb-3">
                   <p><strong className="text-slate-200">Motivo:</strong> {rec.reason}</p>
 
-                  <div className="bg-[#070a12] border border-[#23252a] p-2.5 rounded space-y-1">
+                  <div className="bg-[#020306] border border-[#23252a] p-2.5 rounded space-y-1">
                     <span className="text-[11.5px] font-semibold text-slate-400 block">
                       Dados usados:
                     </span>

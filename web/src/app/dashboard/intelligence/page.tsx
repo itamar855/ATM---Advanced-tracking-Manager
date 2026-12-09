@@ -170,7 +170,7 @@ export default function IntelligenceDashboardPage() {
         <div className="flex items-center gap-2.5 text-xs font-semibold">
           <button
             onClick={() => setSettingsOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d1220] hover:bg-[#141b2d] border border-[#1c2438] text-zinc-200 font-medium transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-zinc-200 font-medium transition-all cursor-pointer"
           >
             <Sliders size={13} className="text-amber-400" />
             <span>Guardrails & Segurança</span>
@@ -182,7 +182,7 @@ export default function IntelligenceDashboardPage() {
               loadActions();
             }}
             disabled={refreshing || loading}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0d1220] hover:bg-[#141b2d] border border-[#1c2438] text-white font-medium transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-white font-medium transition-all disabled:opacity-50 cursor-pointer"
           >
             <RotateCw size={13} className={cn(refreshing && "animate-spin text-amber-400")} />
             <span>{refreshing ? "Atualizando..." : "Sincronizar"}</span>
@@ -191,7 +191,7 @@ export default function IntelligenceDashboardPage() {
       </div>
 
       {/* ── 2. Navegação em Abas & Seletor de Período ─────────────────── */}
-      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
         {/* Abas */}
         <div className="flex items-center gap-2">
           <button
@@ -201,7 +201,7 @@ export default function IntelligenceDashboardPage() {
               "px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center gap-1.5",
               activeTab === "actions"
                 ? "bg-amber-600 border-amber-500 text-white"
-                : "bg-[#0d1220] border-[#1c2438] text-zinc-400 hover:text-white"
+                : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white"
             )}
           >
             <Zap size={13} />
@@ -220,13 +220,13 @@ export default function IntelligenceDashboardPage() {
               "px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center gap-1.5",
               activeTab === "alerts"
                 ? "bg-amber-600 border-amber-500 text-white"
-                : "bg-[#0d1220] border-[#1c2438] text-zinc-400 hover:text-white"
+                : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white"
             )}
           >
             <Bell size={13} />
             <span>Alertas Analíticos</span>
             {alertsList.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#141b2d] text-zinc-300 ml-1">
+              <span className="px-1.5 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#0a121b] text-zinc-300 ml-1">
                 {alertsList.length}
               </span>
             )}
@@ -253,7 +253,7 @@ export default function IntelligenceDashboardPage() {
                   "px-2.5 py-1 rounded-md text-xs font-medium border transition-all cursor-pointer",
                   isSel
                     ? "bg-zinc-700 border-zinc-600 text-white font-semibold"
-                    : "bg-[#0d1220] border-[#1c2438] text-zinc-400 hover:text-white"
+                    : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white"
                 )}
               >
                 {labels[days]}

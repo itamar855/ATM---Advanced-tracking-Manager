@@ -35,22 +35,22 @@ function StatCard({
   tone?: "blue" | "green" | "red" | "amber";
 }) {
   const tones = {
-    blue: "bg-[#4d8eff]/10 border-[#4d8eff]/20 text-[#4d8eff]",
-    green: "bg-[#3ccf7a]/10 border-[#3ccf7a]/20 text-[#3ccf7a]",
-    red: "bg-[#f2555a]/10 border-[#f2555a]/20 text-[#f2555a]",
-    amber: "bg-[#f5a524]/10 border-[#f5a524]/20 text-[#f5a524]",
+    blue: "bg-[#22d3ee]/10 border-[#22d3ee]/20 text-[#22d3ee]",
+    green: "bg-[#a3e635]/10 border-[#a3e635]/20 text-[#a3e635]",
+    red: "bg-[#ff4d6d]/10 border-[#ff4d6d]/20 text-[#ff4d6d]",
+    amber: "bg-[#facc15]/10 border-[#facc15]/20 text-[#facc15]",
   };
   return (
-    <div className="@container bg-[#0d1220] border border-[#1c2438] rounded-xl p-5">
+    <div className="@container bg-[#070d14] border border-[#0f2a33] rounded-xl p-5">
       <div className="flex items-start justify-between gap-3 mb-2">
-        <span className="text-[11px] font-semibold text-[#8b93a7] leading-snug pt-1">{label}</span>
+        <span className="text-[11px] font-semibold text-[#8ba4ae] leading-snug pt-1">{label}</span>
         <div className={cn("w-8 h-8 rounded-xl border flex items-center justify-center shrink-0", tones[tone])}>
           <Icon size={15} />
         </div>
       </div>
       {/* O valor usa a largura toda e nunca quebra linha: a fonte diminui quando o card fica estreito */}
       <span className="block whitespace-nowrap text-lg @min-[11rem]:text-2xl font-semibold text-white tracking-tight tabular-nums">{value}</span>
-      {hint && <span className="text-[11.5px] text-[#8b93a7] block mt-1">{hint}</span>}
+      {hint && <span className="text-[11.5px] text-[#8ba4ae] block mt-1">{hint}</span>}
     </div>
   );
 }
@@ -110,15 +110,15 @@ export default function SubscriptionsPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
-            <Repeat size={22} className="text-[#4d8eff]" />
+            <Repeat size={22} className="text-[#22d3ee]" />
             Assinaturas
           </h1>
-          <p className="text-[13px] text-[#8b93a7] mt-1">
+          <p className="text-[13px] text-[#8ba4ae] mt-1">
             Receita recorrente dos seus web apps, cancelamentos e quanto cada campanha traz de assinante.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex rounded-xl bg-white/[0.04] border border-[#1c2438] p-0.5" role="tablist" aria-label="Período">
+          <div className="flex rounded-xl bg-white/[0.04] border border-[#0f2a33] p-0.5" role="tablist" aria-label="Período">
             {PERIODS.map((p) => (
               <button
                 key={p.days}
@@ -127,7 +127,7 @@ export default function SubscriptionsPage() {
                 onClick={() => setDays(p.days)}
                 className={cn(
                   "px-3 py-1.5 rounded-[10px] text-xs font-semibold transition-all cursor-pointer",
-                  days === p.days ? "bg-white/[0.12] text-white" : "text-[#8b93a7] hover:text-[#e6e7ea]"
+                  days === p.days ? "bg-white/[0.12] text-white" : "text-[#8ba4ae] hover:text-[#e6e7ea]"
                 )}
               >
                 {p.label}
@@ -137,7 +137,7 @@ export default function SubscriptionsPage() {
           <button
             onClick={() => setReloadTick((t) => t + 1)}
             disabled={loading}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#e6e7ea] font-semibold text-xs border border-[#1c2438] transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#e6e7ea] font-semibold text-xs border border-[#0f2a33] transition-all disabled:opacity-50 cursor-pointer"
           >
             <RotateCw size={12} className={loading ? "animate-spin" : ""} />
             Atualizar
@@ -146,7 +146,7 @@ export default function SubscriptionsPage() {
       </div>
 
       {error && (
-        <div className={cn("p-4 rounded-xl border text-[13px]", setupRequired ? "bg-[#f5a524]/10 border-[#f5a524]/20 text-[#f5a524]" : "bg-[#f2555a]/10 border-[#f2555a]/20 text-[#f2555a]")}>
+        <div className={cn("p-4 rounded-xl border text-[13px]", setupRequired ? "bg-[#facc15]/10 border-[#facc15]/20 text-[#facc15]" : "bg-[#ff4d6d]/10 border-[#ff4d6d]/20 text-[#ff4d6d]")}>
           {error}
         </div>
       )}
@@ -154,21 +154,21 @@ export default function SubscriptionsPage() {
       {loading && !m && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-[104px] rounded-xl bg-white/[0.03] border border-[#1c2438] animate-pulse" />
+            <div key={i} className="h-[104px] rounded-xl bg-white/[0.03] border border-[#0f2a33] animate-pulse" />
           ))}
         </div>
       )}
 
       {m && isEmpty && (
-        <div className="rounded-xl border border-[#1c2438] bg-[#0d1220] p-8 text-center space-y-3">
-          <Repeat size={28} className="mx-auto text-[#6b7488]" />
+        <div className="rounded-xl border border-[#0f2a33] bg-[#070d14] p-8 text-center space-y-3">
+          <Repeat size={28} className="mx-auto text-[#6b8792]" />
           <h2 className="text-base font-semibold text-white">Nenhuma assinatura registrada ainda</h2>
-          <p className="text-[13px] text-[#8b93a7] max-w-lg mx-auto leading-relaxed">
-            Seu web app ou gateway manda para a API de conversões os eventos <code className="text-[#4d8eff]">assinatura_iniciada</code>,{" "}
-            <code className="text-[#4d8eff]">assinatura_renovada</code> e <code className="text-[#4d8eff]">assinatura_cancelada</code>,
-            sempre com o <code className="text-[#4d8eff]">subscription.id</code>.
+          <p className="text-[13px] text-[#8ba4ae] max-w-lg mx-auto leading-relaxed">
+            Seu web app ou gateway manda para a API de conversões os eventos <code className="text-[#22d3ee]">assinatura_iniciada</code>,{" "}
+            <code className="text-[#22d3ee]">assinatura_renovada</code> e <code className="text-[#22d3ee]">assinatura_cancelada</code>,
+            sempre com o <code className="text-[#22d3ee]">subscription.id</code>.
           </p>
-          <Link href="/dashboard/settings/integrations" className="inline-block text-xs font-semibold text-[#4d8eff] hover:underline">
+          <Link href="/dashboard/settings/integrations" className="inline-block text-xs font-semibold text-[#22d3ee] hover:underline">
             Ver URL e token da API em Integrações →
           </Link>
         </div>
@@ -225,11 +225,11 @@ export default function SubscriptionsPage() {
             />
           </div>
 
-          <div className="rounded-xl border border-[#1c2438] bg-[#0d1220] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#1c2438] flex items-center justify-between gap-3">
+          <div className="rounded-xl border border-[#0f2a33] bg-[#070d14] overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#0f2a33] flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-semibold text-white">Por campanha</h2>
-                <p className="text-[11.5px] text-[#8b93a7] mt-0.5">
+                <p className="text-[11.5px] text-[#8ba4ae] mt-0.5">
                   A campanha é a do primeiro clique do assinante (UTM <code>utm_campaign</code> no formato nome|id).
                 </p>
               </div>
@@ -237,7 +237,7 @@ export default function SubscriptionsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-[12.5px]">
                 <thead>
-                  <tr className="text-left text-[11.5px] text-[#8b93a7]">
+                  <tr className="text-left text-[11.5px] text-[#8ba4ae]">
                     <th className="px-5 py-3 font-semibold">Campanha</th>
                     <th className="px-3 py-3 font-semibold text-right">Novos</th>
                     <th className="px-3 py-3 font-semibold text-right">Ativos</th>
@@ -250,18 +250,18 @@ export default function SubscriptionsPage() {
                 </thead>
                 <tbody>
                   {m.byCampaign.map((c) => (
-                    <tr key={c.key} className="border-t border-[#1c2438] hover:bg-white/[0.02]">
+                    <tr key={c.key} className="border-t border-[#0f2a33] hover:bg-white/[0.02]">
                       <td className="px-5 py-3 text-[#e6e7ea] max-w-[260px]">
                         <span className="block truncate" title={c.name}>{c.name}</span>
-                        {c.campaignId && <span className="block text-[11.5px] text-[#6b7488] font-mono">{c.campaignId}</span>}
+                        {c.campaignId && <span className="block text-[11.5px] text-[#6b8792] font-mono">{c.campaignId}</span>}
                       </td>
                       <td className="px-3 py-3 text-right tabular-nums text-[#e6e7ea]">{c.newSubscribers}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-[#e6e7ea]">{c.activeSubscribers}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-white">{brl(c.mrr)}</td>
-                      <td className="px-3 py-3 text-right tabular-nums text-[#a3abbd]">{c.spend ? brl(c.spend) : "—"}</td>
-                      <td className="px-3 py-3 text-right tabular-nums text-[#a3abbd]">{brl(c.cac)}</td>
-                      <td className="px-3 py-3 text-right tabular-nums text-[#a3abbd]">{brl(c.avgRealizedLtv)}</td>
-                      <td className="px-5 py-3 text-right tabular-nums text-[#a3abbd]">{months(c.paybackMonths)}</td>
+                      <td className="px-3 py-3 text-right tabular-nums text-[#aac2ca]">{c.spend ? brl(c.spend) : "—"}</td>
+                      <td className="px-3 py-3 text-right tabular-nums text-[#aac2ca]">{brl(c.cac)}</td>
+                      <td className="px-3 py-3 text-right tabular-nums text-[#aac2ca]">{brl(c.avgRealizedLtv)}</td>
+                      <td className="px-5 py-3 text-right tabular-nums text-[#aac2ca]">{months(c.paybackMonths)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -269,7 +269,7 @@ export default function SubscriptionsPage() {
             </div>
           </div>
 
-          <p className="text-[11.5px] text-[#8b93a7] flex items-start gap-1.5">
+          <p className="text-[11.5px] text-[#8ba4ae] flex items-start gap-1.5">
             <Info size={13} className="shrink-0 mt-px" />
             Churn = cancelamentos de assinantes pagos no período ÷ ativos no início. LTV estimado = ticket mensal ÷ churn mensal.
             CAC = gasto da campanha no período ÷ novos assinantes dela. Valores em reais.

@@ -24,9 +24,9 @@ export function DecisionSummaryCard({
 }: DecisionSummaryCardProps) {
   if (loading) {
     return (
-      <div className="bg-[#0d1220] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-2">
-        <div className="h-4 w-48 bg-[#141b2d] rounded" />
-        <div className="h-5 w-3/4 bg-[#141b2d] rounded" />
+      <div className="bg-[#070d14] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-2">
+        <div className="h-4 w-48 bg-[#0a121b] rounded" />
+        <div className="h-5 w-3/4 bg-[#0a121b] rounded" />
       </div>
     );
   }
@@ -64,7 +64,7 @@ export function DecisionSummaryCard({
 
   return (
     <div className={`border rounded-xl p-4 shadow-lg transition-all flex items-start gap-3.5 ${bannerStyle}`}>
-      <div className="p-2 rounded-lg bg-[#070a12] border border-[#1c2438] shrink-0 mt-0.5">
+      <div className="p-2 rounded-lg bg-[#020306] border border-[#0f2a33] shrink-0 mt-0.5">
         <IconComp size={18} />
       </div>
       <div className="space-y-1 min-w-0">

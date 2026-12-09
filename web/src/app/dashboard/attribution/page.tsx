@@ -509,7 +509,7 @@ export default function AttributionDashboardPage() {
         </div>
 
         <div className="flex items-center gap-2.5 text-xs font-semibold flex-wrap">
-          <div className="bg-[#0d1220] border border-[#1c2438] p-0.5 rounded-lg flex items-center gap-0.5">
+          <div className="bg-[#070d14] border border-[#0f2a33] p-0.5 rounded-lg flex items-center gap-0.5">
             <button
               type="button"
               onClick={() => setViewMode("executive")}
@@ -540,7 +540,7 @@ export default function AttributionDashboardPage() {
           <button
             onClick={() => loadData(true)}
             disabled={refreshing || loading}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d1220] hover:bg-[#141b2d] border border-[#1c2438] text-white font-medium transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-white font-medium transition-all disabled:opacity-50 cursor-pointer"
           >
             <RotateCw size={13} className={cn(refreshing && "animate-spin text-purple-400")} />
             <span>{refreshing ? "Atualizando..." : "Atualizar"}</span>
@@ -549,7 +549,7 @@ export default function AttributionDashboardPage() {
       </div>
 
       {/* ── Toolbar de Período Analisado ─────────────────────────────── */}
-      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400 mr-2">
             <Calendar size={14} className="text-zinc-500" />
@@ -574,7 +574,7 @@ export default function AttributionDashboardPage() {
                   "px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer",
                   isSel
                     ? "bg-purple-600 border-purple-500 text-white shadow-[0_0_10px_rgba(147,51,234,0.3)] font-semibold"
-                    : "bg-[#0d1220] border-[#1c2438] text-zinc-400 hover:text-white hover:border-[#1c2438]"
+                    : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white hover:border-[#0f2a33]"
                 )}
               >
                 {labels[preset]}
@@ -589,14 +589,14 @@ export default function AttributionDashboardPage() {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="bg-[#0d1220] border border-[#1c2438] text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
+              className="bg-[#070d14] border border-[#0f2a33] text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
             />
             <span className="text-zinc-500">até</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="bg-[#0d1220] border border-[#1c2438] text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
+              className="bg-[#070d14] border border-[#0f2a33] text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
             />
             <button
               onClick={() => loadData(false)}

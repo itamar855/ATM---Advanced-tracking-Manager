@@ -142,8 +142,8 @@ export async function GET(request: NextRequest) {
   <meta charset="utf-8">
   <title>Facebook Conectado - ATM</title>
 </head>
-<body style="background:#070a12;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;padding:20px;box-sizing:border-box;">
-  <div style="text-align:center;max-width:400px;background:#0d1220;padding:32px;border-radius:20px;border:1px solid #141b2d;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
+<body style="background:#020306;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;padding:20px;box-sizing:border-box;">
+  <div style="text-align:center;max-width:400px;background:#070d14;padding:32px;border-radius:20px;border:1px solid #0a121b;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
     <div style="width:48px;height:48px;border-radius:50%;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:bold;">✓</div>
     <h2 style="color:#ffffff;font-size:18px;margin:0 0 8px;">Perfil Conectado com Sucesso!</h2>
     <p style="color:#94a3b8;font-size:13px;margin:0 0 16px;line-height:1.5;">${profile.name} e suas contas foram sincronizadas com o ATM.</p>

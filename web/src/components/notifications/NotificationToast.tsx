@@ -87,8 +87,8 @@ export function NotificationToast({
       <div
         className={`relative overflow-hidden rounded-xl p-4 shadow-2xl border transition-all ${
           isApproved
-            ? "bg-[#070a12] border-emerald-500/30 shadow-emerald-950/40"
-            : "bg-[#070a12] border-amber-500/30 shadow-amber-950/40"
+            ? "bg-[#020306] border-emerald-500/30 shadow-emerald-950/40"
+            : "bg-[#020306] border-amber-500/30 shadow-amber-950/40"
         }`}
       >
         {/* Glow de fundo */}
@@ -123,7 +123,7 @@ export function NotificationToast({
                 {isApproved ? "Venda Aprovada" : "Pedido Pendente"}
               </span>
 
-              <span className="text-[11.5px] num font-semibold px-1.5 py-0.5 rounded bg-[#141b2d] text-zinc-300">
+              <span className="text-[11.5px] num font-semibold px-1.5 py-0.5 rounded bg-[#0a121b] text-zinc-300">
                 {methodLabel}
               </span>
 
@@ -164,7 +164,7 @@ export function NotificationToast({
         </div>
 
         {/* Barra de progresso de auto-fechamento */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#0d1220] overflow-hidden">
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#070d14] overflow-hidden">
           <div
             className={`h-full transition-all duration-75 ease-linear ${
               isApproved ? "bg-emerald-500" : "bg-amber-500"

@@ -42,23 +42,23 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070a12] flex items-center justify-center px-6 py-12 relative overflow-hidden">
+    <div className="min-h-screen bg-[#020306] flex items-center justify-center px-6 py-12 relative overflow-hidden">
       {/* Background glows */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#4d8eff]/[0.05] blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#3ccf7a]/[0.03] blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#22d3ee]/[0.05] blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#a3e635]/[0.03] blur-[100px] rounded-full pointer-events-none" />
 
       <div className="w-full max-w-[380px] relative">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-[#4d8eff] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#22d3ee] flex items-center justify-center">
               <Zap size={20} className="text-white" />
             </div>
           </Link>
           <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
             Crie sua conta
           </h1>
-          <p className="text-[13.5px] text-[#8b93a7]">
+          <p className="text-[13.5px] text-[#8ba4ae]">
             Comece a rastrear suas conversões em minutos
           </p>
         </div>
@@ -66,24 +66,24 @@ export default function RegisterPage() {
         {/* Register Form */}
         <form
           onSubmit={handleSubmit}
-          className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4 shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
+          className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-4 shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
         >
           {/* Nome */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-[#6b7488]">
+            <label className="block text-[11px] font-semibold text-[#6b8792]">
               Nome Completo
             </label>
             <div className="relative">
               <User
                 size={14}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b8792]"
               />
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Seu nome"
-                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1c2438] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#0f2a33] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 focus:bg-white/[0.06] transition-all"
                 required
               />
             </div>
@@ -91,20 +91,20 @@ export default function RegisterPage() {
 
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-[#6b7488]">
+            <label className="block text-[11px] font-semibold text-[#6b8792]">
               E-mail
             </label>
             <div className="relative">
               <Mail
                 size={14}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b8792]"
               />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="seu@email.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1c2438] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#0f2a33] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 focus:bg-white/[0.06] transition-all"
                 required
               />
             </div>
@@ -112,20 +112,20 @@ export default function RegisterPage() {
 
           {/* Senha */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-[#6b7488]">
+            <label className="block text-[11px] font-semibold text-[#6b8792]">
               Senha
             </label>
             <div className="relative">
               <Lock
                 size={14}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b8792]"
               />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Mínimo 8 caracteres"
-                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1c2438] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#0f2a33] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 focus:bg-white/[0.06] transition-all"
                 minLength={8}
                 required
               />
@@ -136,7 +136,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-[14px] font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-[14px] font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -162,11 +162,11 @@ export default function RegisterPage() {
           ].map((benefit) => (
             <div
               key={benefit}
-              className="flex items-center gap-2 text-[12px] text-[#8b93a7]"
+              className="flex items-center gap-2 text-[12px] text-[#8ba4ae]"
             >
               <CheckCircle2
                 size={14}
-                className="text-[#3ccf7a] shrink-0"
+                className="text-[#a3e635] shrink-0"
               />
               {benefit}
             </div>
@@ -174,11 +174,11 @@ export default function RegisterPage() {
         </div>
 
         {/* Login link */}
-        <p className="text-center text-[13px] text-[#6b7488] mt-6">
+        <p className="text-center text-[13px] text-[#6b8792] mt-6">
           Já tem conta?{" "}
           <Link
             href="/login"
-            className="text-[#4d8eff] hover:text-[#52a8ff] font-semibold transition-colors"
+            className="text-[#22d3ee] hover:text-[#52a8ff] font-semibold transition-colors"
           >
             Fazer login
           </Link>
