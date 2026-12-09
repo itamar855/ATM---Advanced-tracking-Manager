@@ -814,9 +814,9 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6 animate-fade-in font-sans">
       {/* Top Banner de Status */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-xl card border border-[#1f2125] shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-xl card border border-[#1c2438] shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
             <Sparkles size={20} className="animate-pulse" />
           </div>
           <div>
@@ -838,7 +838,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleCopy(installSnippet, "snippet")}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-[#1f2125] transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-[#1c2438] transition-all flex items-center gap-2"
           >
             {copiedSnippet ? <Check size={14} className="text-[#3ccf7a]" /> : <Copy size={14} />}
             {copiedSnippet ? "Copiado!" : "Copiar Pixel Script"}
@@ -847,7 +847,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       </div>
 
       {/* Navegação por Abas Estilo Apple */}
-      <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-[#0f1012]/80 border border-[#1f2125] overflow-x-auto shadow-inner">
+      <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-[#0d1220]/80 border border-[#1c2438] overflow-x-auto shadow-inner">
         {[
           { key: "anuncios", label: "Campanhas", icon: Radio, count: (metaConnected && profiles.length > 0) ? "Ativo" : "Inativo" },
           { key: "webhooks", label: "Webhooks & Checkouts", icon: Plug, count: "2" },
@@ -888,7 +888,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {activeTab === "anuncios" && (
         <div className="space-y-4 animate-fade-in">
           {/* Card Principal: Campanhas (Meta Ads) */}
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl overflow-hidden transition-all">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl overflow-hidden transition-all">
             {/* Header Accordion Meta */}
             <div
               onClick={() => setMetaExpanded(!metaExpanded)}
@@ -909,7 +909,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                         Conectado
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1.5 text-[11.5px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-400 font-semibold border border-[#1f2125]">
+                      <span className="flex items-center gap-1.5 text-[11.5px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-400 font-semibold border border-[#1c2438]">
                         <span className="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
                         Não conectado
                       </span>
@@ -936,7 +936,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
             {/* Conteúdo Expansível Meta */}
             {metaExpanded && (
-              <div className="p-6 border-t border-[#1f2125] space-y-6 bg-transparent">
+              <div className="p-6 border-t border-[#1c2438] space-y-6 bg-transparent">
                 {/* 1. Gestor de Perfis */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -948,7 +948,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       <button
                         type="button"
                         onClick={() => handleRunDiagnosis()}
-                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-[#1f2125] transition-all flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-[#1c2438] transition-all flex items-center gap-1.5"
                       >
                         <FlaskConical size={14} className="text-[#4d8eff]" /> Diagnosticar Conexão
                       </button>
@@ -964,7 +964,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
                   {/* Lista de Perfis Conectados */}
                   {profiles.length === 0 ? (
-                    <div className="p-6 rounded-xl bg-white/[0.02] border border-dashed border-[#1f2125] text-center py-6">
+                    <div className="p-6 rounded-xl bg-white/[0.02] border border-dashed border-[#1c2438] text-center py-6">
                       <Layers size={24} className="mx-auto text-zinc-600 mb-2" />
                       <p className="text-xs text-zinc-400 font-medium">Nenhum perfil conectado ainda.</p>
                       <p className="text-[11px] text-zinc-500 mt-0.5">Clique em "+ Adicionar perfil" para sincronizar suas contas de anúncio.</p>
@@ -974,7 +974,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       {profiles.map((prof) => (
                         <div
                           key={prof.id}
-                          className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125] flex items-center justify-between hover:border-white/[0.12] transition-colors"
+                          className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438] flex items-center justify-between hover:border-white/[0.12] transition-colors"
                         >
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-[#4d8eff] flex items-center justify-center font-semibold text-white text-xs">
@@ -1002,7 +1002,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                 <div className="space-y-3 pt-2">
                   <div
                     onClick={() => setAccountsExpanded(!accountsExpanded)}
-                    className="flex items-center justify-between cursor-pointer p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125] hover:border-white/[0.12] transition-colors"
+                    className="flex items-center justify-between cursor-pointer p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438] hover:border-white/[0.12] transition-colors"
                   >
                     <div className="flex items-center gap-2">
                       <Radio size={15} className="text-[#4d8eff]" />
@@ -1020,7 +1020,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   {accountsExpanded && (
                     <div className="space-y-4 pl-1">
                       {profiles.length === 0 ? (
-                        <div className="p-5 rounded-xl bg-white/[0.02] border border-[#1f2125] text-xs text-zinc-500 text-center">
+                        <div className="p-5 rounded-xl bg-white/[0.02] border border-[#1c2438] text-xs text-zinc-500 text-center">
                           Conecte um perfil acima para visualizar e selecionar suas Business Managers e contas.
                         </div>
                       ) : (
@@ -1036,7 +1036,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                           });
 
                           return (
-                            <div key={prof.id} className="space-y-3 p-4 rounded-xl bg-black/25 border border-[#1f2125]">
+                            <div key={prof.id} className="space-y-3 p-4 rounded-xl bg-black/25 border border-[#1c2438]">
                               {/* Header do Perfil Conectado */}
                               <div className="flex items-center justify-between text-xs font-semibold text-zinc-200 px-1">
                                 <div className="flex items-center gap-2">
@@ -1051,7 +1051,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                               </div>
 
                               {/* Barra de Ferramentas / Busca & Controles Rápidos */}
-                              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-[#1f2125]">
+                              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-[#1c2438]">
                                 <div className="relative flex-1">
                                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
                                   <input
@@ -1059,21 +1059,21 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                                     value={bmSearchTerm}
                                     onChange={(e) => setBmSearchTerm(e.target.value)}
                                     placeholder={`Filtrar entre ${bms.length} Business Managers por nome ou ID...`}
-                                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-black/30 border border-[#1f2125] text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#4d8eff]"
+                                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-black/30 border border-[#1c2438] text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#4d8eff]"
                                   />
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   <button
                                     type="button"
                                     onClick={() => expandAllBms(bms)}
-                                    className="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[11px] font-semibold text-zinc-300 border border-[#1f2125] transition-colors"
+                                    className="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[11px] font-semibold text-zinc-300 border border-[#1c2438] transition-colors"
                                   >
                                     Expandir Todas
                                   </button>
                                   <button
                                     type="button"
                                     onClick={collapseAllBms}
-                                    className="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[11px] font-semibold text-zinc-300 border border-[#1f2125] transition-colors"
+                                    className="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[11px] font-semibold text-zinc-300 border border-[#1c2438] transition-colors"
                                   >
                                     Minimizar Todas
                                   </button>
@@ -1090,7 +1090,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                               {/* Lista de Business Managers (Minimizadas por padrão) */}
                               <div className="space-y-2 pt-1">
                                 {filteredBms.length === 0 ? (
-                                  <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1f2125] text-center text-xs text-zinc-500">
+                                  <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1c2438] text-center text-xs text-zinc-500">
                                     Nenhuma Business Manager encontrada para "{bmSearchTerm}".
                                   </div>
                                 ) : (
@@ -1106,7 +1106,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                                         className={`rounded-xl border transition-all ${
                                           isBmActive
                                             ? "border-[#4d8eff]/40 bg-[#4d8eff]/5 shadow-sm"
-                                            : "border-[#1f2125] bg-white/[0.02] hover:border-white/[0.12]"
+                                            : "border-[#1c2438] bg-white/[0.02] hover:border-white/[0.12]"
                                         }`}
                                       >
                                         {/* Cabeçalho da BM com Toggle e Informações */}
@@ -1132,7 +1132,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                                             </div>
 
                                             {/* Ícone da BM */}
-                                            <div className="w-8 h-8 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98] shrink-0">
+                                            <div className="w-8 h-8 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7] shrink-0">
                                               <Building2 size={16} />
                                             </div>
 
@@ -1150,7 +1150,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                                                     BM Adicionada
                                                   </span>
                                                 ) : (
-                                                  <span className="text-[11.5px] px-2 py-0.2 rounded-full bg-white/[0.04] text-zinc-500 font-medium border border-[#1f2125]">
+                                                  <span className="text-[11.5px] px-2 py-0.2 rounded-full bg-white/[0.04] text-zinc-500 font-medium border border-[#1c2438]">
                                                     Não Adicionada
                                                   </span>
                                                 )}
@@ -1180,7 +1180,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                                                     if (!selectedBms.includes(bm.id)) setSelectedBms((prev) => [...prev, bm.id]);
                                                   }
                                                 }}
-                                                className="text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-[#1f2125] text-zinc-300 font-semibold transition-colors"
+                                                className="text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-[#1c2438] text-zinc-300 font-semibold transition-colors"
                                               >
                                                 {allBmAccountsSelected ? "Desmarcar Todas" : "Selecionar Todas"}
                                               </button>
@@ -1188,7 +1188,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
                                             <button
                                               type="button"
-                                              className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-[#1f2125] text-zinc-300 font-medium transition-colors"
+                                              className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-[#1c2438] text-zinc-300 font-medium transition-colors"
                                             >
                                               <span>{isBmExpanded ? "Recolher" : "Ver Contas"}</span>
                                               {isBmExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
@@ -1198,7 +1198,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
                                         {/* Grid de Contas (Minimizado por padrão, renderiza apenas se expandido) */}
                                         {isBmExpanded && (
-                                          <div className="p-3 border-t border-[#1f2125] bg-black/20 space-y-2">
+                                          <div className="p-3 border-t border-[#1c2438] bg-black/20 space-y-2">
                                             {bm.accounts.length === 0 ? (
                                               <p className="text-xs text-zinc-500 italic py-2 text-center">Nenhuma conta de anúncio encontrada nesta Business Manager.</p>
                                             ) : (
@@ -1212,7 +1212,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                                                       className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                                                         isSelected
                                                           ? "bg-[#4d8eff]/15 border-[#4d8eff]/40 shadow-sm"
-                                                          : "bg-white/[0.02] border-[#1f2125] opacity-70 hover:opacity-100 hover:border-white/[0.12]"
+                                                          : "bg-white/[0.02] border-[#1c2438] opacity-70 hover:opacity-100 hover:border-white/[0.12]"
                                                       }`}
                                                     >
                                                       <div className="flex items-center gap-2.5 min-w-0">
@@ -1258,7 +1258,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                 </div>
 
                 {/* Botão e Barra de Salvar Contas Selecionadas */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#1f2125]">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#1c2438]">
                   <div className="text-xs text-zinc-400">
                     {saveSuccessMsg ? (
                       <span className="font-semibold text-[#3ccf7a] flex items-center gap-1.5">
@@ -1288,7 +1288,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {activeTab === "webhooks" && (
         <div className="space-y-4 animate-fade-in">
           {/* Zedy Gateway Card */}
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-[#3ccf7a] flex items-center justify-center text-black font-semibold text-sm shadow-md">
@@ -1316,7 +1316,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     type="text"
                     readOnly
                     value={zedyWebhookUrl}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono select-all focus:outline-none focus:border-[#3ccf7a]"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono select-all focus:outline-none focus:border-[#3ccf7a]"
                   />
                   <button
                     onClick={() => handleCopy(zedyWebhookUrl, "zedy")}
@@ -1339,7 +1339,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     value={zedyToken}
                     onChange={(e) => setZedyToken(e.target.value)}
                     placeholder="Cole seu Token da Zedy aqui (zdy_...)"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono focus:outline-none focus:border-[#3ccf7a]"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono focus:outline-none focus:border-[#3ccf7a]"
                   />
                   <button
                     onClick={handleSaveZedyToken}
@@ -1353,7 +1353,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     onClick={handleSyncZedy}
                     disabled={syncingZedy}
                     title="Informações sobre sincronização"
-                    className="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-[#1f2125] disabled:opacity-50 text-white text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    className="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-[#1c2438] disabled:opacity-50 text-white text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
                   >
                     {syncingZedy ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
                     Sincronizar
@@ -1387,11 +1387,11 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
           {/* Shopify Official OAuth 2.0 Card */}
           {projectInfo(activeStore).showShopify && (
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             {/* Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5">
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-lg transition-all ${shopifyConnected ? "bg-[#3ccf7a] text-black shadow-md" : "bg-white/[0.06] border border-[#1f2125]"}`}>
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-lg transition-all ${shopifyConnected ? "bg-[#3ccf7a] text-black shadow-md" : "bg-white/[0.06] border border-[#1c2438]"}`}>
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M21.2 16.5c-1.3 4.1-5.1 5.4-8.8 5.4-3.6 0-7.3-1.4-8.7-5.4C3 14 3.7 9.8 4 8c.2-.9.8-1.5 1.7-1.7l5.9-1c.6-.1 1.2.2 1.5.8.4.8.4 1.7 0 2.5l-2.4 4c-.1.2-.2.5-.2.8.2.8 1.4 1.2 2.2 1.3 1.7.2 3.6.4 5.3.6 1.4.2 2.7 1.3 2.9 2.7.2 1.2.1 2.3-.3 3.5zm-5.7-12c-1.5 0-2.8 1.1-3.2 2.5l-1.3 4c-.1.3 0 .6.2.8l2.2 2c.6.6 1.6.6 2.3.1l2.4-2.1c.4-.3.6-.8.6-1.3l-.2-4c-.1-1.1-1.1-2-2.2-2h-.8zM8.8 5.5l5.2-.9c.7-.1 1.3.4 1.4 1.1l.2 3.8-2.1 1.8-1.5-3.3c-.6-1.3-1.8-2.2-3.2-2.5zm11.7 7.7l-3.3-.4c-1.7-.2-3.4-.4-5.1-.6-.5-.1-1-.2-1.3-.6l-2-1.8c-.3-.3-.4-.7-.3-1.1L9 6.2C8.7 4.9 9.6 3.7 11 3.5l5.9-1c1.5-.3 2.9.7 3.2 2.2l.6 6.8c0 .6-.2 1.1-.6 1.5z"/></svg>
                 </div>
                 <div>
@@ -1446,7 +1446,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       onClick={handleCopyShopifyOAuthLink}
                       disabled={generatingOAuthLink}
                       title="Copia o link oficial caso precise autorizar novamente em outro navegador"
-                      className="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-[#1f2125] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-[#1c2438] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       {generatingOAuthLink ? (
                         <Loader2 size={14} className="animate-spin" />
@@ -1485,7 +1485,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       value={shopifyShopDomain}
                       onChange={(e) => setShopifyShopDomain(e.target.value)}
                       placeholder="ex: minhaloja.myshopify.com ou apenas minhaloja"
-                      className="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] hover:border-white/[0.15] focus:border-[#4d8eff] focus:ring-1 focus:ring-[#4d8eff] text-xs text-white placeholder:text-zinc-500 font-mono transition-all"
+                      className="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] hover:border-white/[0.15] focus:border-[#4d8eff] focus:ring-1 focus:ring-[#4d8eff] text-xs text-white placeholder:text-zinc-500 font-mono transition-all"
                     />
                   </div>
                   <p className="text-[11px] text-zinc-500 mt-1">
@@ -1507,7 +1507,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       if (shopifyWebhookSecret.includes("••••")) setShopifyWebhookSecret("");
                     }}
                     placeholder="Cole aqui a chave mostrada no admin da Shopify"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] hover:border-white/[0.15] focus:border-[#4d8eff] focus:ring-1 focus:ring-[#4d8eff] text-xs text-white placeholder:text-zinc-500 font-mono transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] hover:border-white/[0.15] focus:border-[#4d8eff] focus:ring-1 focus:ring-[#4d8eff] text-xs text-white placeholder:text-zinc-500 font-mono transition-all"
                   />
                   <p className="text-[11px] text-zinc-500 mt-1">
                     No admin da Shopify, em Configurações → Notificações → Webhooks, aponte os eventos{" "}
@@ -1551,7 +1551,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                 </div>
 
                 {/* Mini Guia Visual de 3 Passos */}
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1f2125] flex items-center justify-between text-xs text-zinc-400">
+                <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1c2438] flex items-center justify-between text-xs text-zinc-400">
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full bg-[#4d8eff]/20 text-[#4d8eff] font-semibold flex items-center justify-center text-[11.5px]">1</span>
                     <span>Digite sua loja</span>
@@ -1579,7 +1579,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
             )}
 
             {/* Opções Avançadas Colapsadas */}
-            <div className="pt-3 border-t border-[#1f2125]">
+            <div className="pt-3 border-t border-[#1c2438]">
               <button
                 type="button"
                 onClick={() => setShowAdvancedShopify(!showAdvancedShopify)}
@@ -1589,7 +1589,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
               </button>
 
               {showAdvancedShopify && (
-                <div className="mt-3 p-5 rounded-xl bg-black/25 border border-[#1f2125] space-y-3">
+                <div className="mt-3 p-5 rounded-xl bg-black/25 border border-[#1c2438] space-y-3">
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     Por padrão, o ATM utiliza as credenciais seguras oficiais do App da plataforma. Se você criou seu próprio Custom App no Shopify Partners e deseja usar chaves customizadas, edite abaixo:
                   </p>
@@ -1603,7 +1603,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                         value={shopifyClientId}
                         onChange={(e) => setShopifyClientId(e.target.value)}
                         placeholder="58504954bae6d390c53081c82eaf76b1"
-                        className="w-full px-3 py-2 rounded-xl bg-black/30 border border-[#1f2125] text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#4d8eff]"
+                        className="w-full px-3 py-2 rounded-xl bg-black/30 border border-[#1c2438] text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#4d8eff]"
                       />
                     </div>
                     <div>
@@ -1615,12 +1615,12 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                         value={shopifyClientSecret}
                         onChange={(e) => setShopifyClientSecret(e.target.value)}
                         placeholder="shpss_..."
-                        className="w-full px-3 py-2 rounded-xl bg-black/30 border border-[#1f2125] text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#4d8eff]"
+                        className="w-full px-3 py-2 rounded-xl bg-black/30 border border-[#1c2438] text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#4d8eff]"
                       />
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#1f2125]">
+                  <div className="pt-2 border-t border-[#1c2438]">
                     <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
                       Ou Token Admin Manual (shpat_...)
                     </label>
@@ -1630,7 +1630,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                         value={shopifyToken}
                         onChange={(e) => setShopifyToken(e.target.value)}
                         placeholder="shpat_xxxxxxxxxxxxxxxxxxxxxxxx"
-                        className="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-[#1f2125] text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#4d8eff]"
+                        className="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-[#1c2438] text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#4d8eff]"
                       />
                       <button
                         type="button"
@@ -1649,7 +1649,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
           )}
 
           {/* Vega Checkout Card */}
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-4">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm shadow-md shadow-indigo-600/20">
@@ -1666,11 +1666,11 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                 type="text"
                 readOnly
                 value={vegaWebhookUrl}
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono select-all focus:outline-none"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono select-all focus:outline-none"
               />
               <button
                 onClick={() => handleCopy(vegaWebhookUrl, "webhook")}
-                className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-semibold border border-[#1f2125] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-semibold border border-[#1c2438] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 {copiedWebhook ? <Check size={14} className="text-[#3ccf7a]" /> : <Copy size={14} />}
                 {copiedWebhook ? "Copiado!" : "Copiar URL"}
@@ -1679,7 +1679,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
           </div>
 
           {/* Telegram Integration */}
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             <div className="flex items-start gap-4 mb-2">
               <div className="w-10 h-10 rounded-xl bg-[#4d8eff]/15 border border-[#4d8eff]/25 flex items-center justify-center shrink-0 text-[#4d8eff]">
                 <AlertCircle size={20} />
@@ -1699,7 +1699,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     value={telegramBotToken}
                     onChange={(e) => setTelegramBotToken(e.target.value)}
                     placeholder="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11"
-                    className="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono focus:outline-none focus:border-[#4d8eff]"
+                    className="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono focus:outline-none focus:border-[#4d8eff]"
                   />
                 </div>
                 <div>
@@ -1710,7 +1710,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       value={telegramChatId}
                       onChange={(e) => setTelegramChatId(e.target.value)}
                       placeholder="-1001234567890"
-                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono focus:outline-none focus:border-[#4d8eff]"
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono focus:outline-none focus:border-[#4d8eff]"
                     />
                     <button
                       onClick={handleSaveTelegram}
@@ -1723,7 +1723,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     <button
                       onClick={handleTestTelegram}
                       disabled={testingTelegram || !telegramBotToken.trim() || !telegramChatId.trim()}
-                      className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] disabled:opacity-50 text-white text-xs font-semibold border border-[#1f2125] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] disabled:opacity-50 text-white text-xs font-semibold border border-[#1c2438] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
                     >
                       {testingTelegram ? <Loader2 size={14} className="animate-spin" /> : <Zap size={14} />}
                       Testar
@@ -1780,7 +1780,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {/* ── ABA 2.8: TESTES CAPI ───────────────────────────────────────── */}
       {activeTab === "testes" && (
         <div className="animate-fade-in pt-4 space-y-6">
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center shrink-0 text-purple-400">
                 <FlaskConical size={20} />
@@ -1800,7 +1800,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     value={testEventCode}
                     onChange={(e) => setTestEventCode(e.target.value.toUpperCase())}
                     placeholder="Ex: TEST12345"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono focus:outline-none focus:border-purple-400"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono focus:outline-none focus:border-purple-400"
                   />
                   <button
                     type="button"
@@ -1873,7 +1873,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {/* ── ABA 2.9: WHATSAPP ───────────────────────────────────────── */}
       {activeTab === "whatsapp" && (
         <div className="space-y-6 animate-fade-in">
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-[#3ccf7a]/20 border border-[#3ccf7a]/30 flex items-center justify-center text-[#3ccf7a] shadow-md">
@@ -1893,7 +1893,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-[#1f2125] space-y-3">
+            <div className="p-5 rounded-xl bg-white/[0.02] border border-[#1c2438] space-y-3">
               <p className="text-xs text-zinc-300 leading-relaxed">
                 As notificações instantâneas de pedidos no seu celular podem ser configuradas via <b>Telegram</b> (gratuito e instantâneo na aba de Webhooks) ou você pode automatizar fluxos de recuperação de abandono.
               </p>
@@ -1915,7 +1915,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {activeTab === "pixel" && (
         <div className="space-y-6 animate-fade-in">
           {/* Card 1: Configurações do Pixel & CAPI */}
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             <div>
               <h3 className="text-sm font-semibold text-white tracking-tight flex items-center gap-2">
                 <Code2 size={16} className="text-[#4d8eff]" />
@@ -1937,7 +1937,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   value={pixelId}
                   onChange={(e) => setPixelId(e.target.value)}
                   placeholder="Ex: 1104875232197441"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-white font-mono focus:border-[#4d8eff] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-white font-mono focus:border-[#4d8eff] focus:outline-none"
                 />
               </div>
 
@@ -1961,12 +1961,12 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   value={accessToken}
                   onChange={(e) => setAccessToken(e.target.value)}
                   placeholder={hasSavedTokenInDb ? "•••••••••••••••••••••••••••••••••••• (Salvo no Banco)" : "Cole seu token EAAB..."}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-white font-mono focus:border-[#4d8eff] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-white font-mono focus:border-[#4d8eff] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#1f2125]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#1c2438]">
               <div className="text-xs">
                 {saveSuccessMsg && (
                   <span className="font-semibold text-[#3ccf7a] flex items-center gap-1.5">
@@ -1987,7 +1987,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
           {/* Card 2: Script Universal */}
           {projectInfo(activeStore).showShopify && (
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white tracking-tight">Script Universal de Rastreamento ATM</h3>
@@ -2004,14 +2004,14 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
               </button>
             </div>
 
-            <pre className="p-5 rounded-xl bg-black/40 border border-[#1f2125] text-zinc-300 font-mono text-[11px] overflow-x-auto leading-relaxed max-h-72 select-all">
+            <pre className="p-5 rounded-xl bg-black/40 border border-[#1c2438] text-zinc-300 font-mono text-[11px] overflow-x-auto leading-relaxed max-h-72 select-all">
               {installSnippet}
             </pre>
           </div>
           )}
 
           {/* Card 3: Página própria (infoproduto / web app) + API de conversões */}
-          <div className="rounded-xl border border-[#1f2125] card shadow-2xl p-6 space-y-5">
+          <div className="rounded-xl border border-[#1c2438] card shadow-2xl p-6 space-y-5">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h3 className="text-sm font-semibold text-white tracking-tight">Página própria: infoproduto e web app</h3>
@@ -2028,7 +2028,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                 {copiedKey === "ownPage" ? "Copiado!" : "Copiar script"}
               </button>
             </div>
-            <pre className="p-5 rounded-xl bg-black/40 border border-[#1f2125] text-zinc-300 font-mono text-[11px] overflow-x-auto leading-relaxed select-all">
+            <pre className="p-5 rounded-xl bg-black/40 border border-[#1c2438] text-zinc-300 font-mono text-[11px] overflow-x-auto leading-relaxed select-all">
               {ownPageSnippet}
             </pre>
 
@@ -2043,7 +2043,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   {copiedKey === "ownUsage" ? "Copiado!" : "Copiar exemplos"}
                 </button>
               </div>
-              <pre className="p-4 rounded-xl bg-black/40 border border-[#1f2125] text-zinc-400 font-mono text-[11px] overflow-x-auto leading-relaxed">
+              <pre className="p-4 rounded-xl bg-black/40 border border-[#1c2438] text-zinc-400 font-mono text-[11px] overflow-x-auto leading-relaxed">
                 {ownPageUsage}
               </pre>
             </div>
@@ -2064,12 +2064,12 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     type="text"
                     readOnly
                     value={row.value}
-                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-zinc-300 font-mono select-all focus:outline-none"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-zinc-300 font-mono select-all focus:outline-none"
                   />
                   <button
                     onClick={() => copyWithKey(row.value, row.key)}
                     disabled={row.key === "apiAuth" && !webhookToken}
-                    className="px-3 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-semibold border border-[#1f2125] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-40"
+                    className="px-3 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-semibold border border-[#1c2438] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-40"
                   >
                     {copiedKey === row.key ? <Check size={14} className="text-[#3ccf7a]" /> : <Copy size={14} />}
                   </button>
@@ -2083,7 +2083,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {/* ── MODAL: ADICIONAR PERFIL META (OAuth / Token) ───────────────── */}
       {isAddProfileModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6 text-white relative animate-scale-in">
+          <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6 text-white relative animate-scale-in">
             {/* Header com Ícone e Fechar */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -2107,7 +2107,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
             </div>
 
             {/* Alternador de Modo: OAuth vs Token */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs font-semibold">
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setModalTab("oauth")}
@@ -2135,7 +2135,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   Clique no botão abaixo para abrir a janela de autorização oficial da Meta. Você poderá escolher quais contas de anúncio deseja sincronizar com o ATM.
                 </p>
 
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1f2125] text-left space-y-2">
+                <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1c2438] text-left space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#4d8eff]">
                     <ShieldCheck size={16} className="text-[#3ccf7a]" />
                     Permissões Seguras Solicitadas:
@@ -2168,7 +2168,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     value={newProfileName}
                     onChange={(e) => setNewProfileName(e.target.value)}
                     placeholder="Ex: Naome Tavares - Contingência 02"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-white focus:border-[#4d8eff] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-white focus:border-[#4d8eff] focus:outline-none"
                   />
                 </div>
 
@@ -2180,7 +2180,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                     value={newProfileToken}
                     onChange={(e) => setNewProfileToken(e.target.value)}
                     placeholder="Cole seu token de longa duração gerado no Graph API Explorer ou BM..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs text-white font-mono focus:border-[#4d8eff] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs text-white font-mono focus:border-[#4d8eff] focus:outline-none"
                   />
                 </div>
 
@@ -2208,10 +2208,10 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
       {/* Modal de Diagnóstico Meta em Tempo Real */}
       {isDiagnosisModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fade-in">
-          <div className="w-full max-w-2xl bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#1f2125] pb-4">
+          <div className="w-full max-w-2xl bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#1c2438] pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+                <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
                   <FlaskConical size={18} />
                 </div>
                 <div>
@@ -2238,25 +2238,25 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
               <div className="space-y-4">
                 {/* Resumo do Status */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125]">
+                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438]">
                     <span className="text-[11.5px] text-zinc-400 font-semibold uppercase">Token Banco</span>
                     <p className="text-xs font-semibold text-white mt-1">
                       {diagnosisData.database?.found_in_store ? "Loja Atual" : (diagnosisData.database?.found_in_fallback ? "Fallback Ativo" : "Não Encontrado")}
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125]">
+                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438]">
                     <span className="text-[11.5px] text-zinc-400 font-semibold uppercase">Validade Meta</span>
                     <p className={`text-xs font-semibold mt-1 ${diagnosisData.diagnosis_summary?.token_valid ? "text-[#3ccf7a]" : "text-red-400"}`}>
                       {diagnosisData.diagnosis_summary?.token_valid ? "Válido (Ativo)" : "Inválido / Expirado"}
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125]">
+                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438]">
                     <span className="text-[11.5px] text-zinc-400 font-semibold uppercase">Contas Descobertas</span>
                     <p className="text-xs font-semibold text-[#4d8eff] mt-1">
                       {diagnosisData.diagnosis_summary?.total_accounts_found || 0} conta(s)
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125]">
+                  <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438]">
                     <span className="text-[11.5px] text-zinc-400 font-semibold uppercase">BMs Encontradas</span>
                     <p className="text-xs font-semibold text-indigo-400 mt-1">
                       {diagnosisData.diagnosis_summary?.total_bms_found || 0} BM(s)
@@ -2266,7 +2266,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
 
                 {/* Recomendações e Diagnóstico */}
                 {diagnosisData.diagnosis_summary?.recommendations?.length > 0 && (
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1f2125] space-y-1.5">
+                  <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1c2438] space-y-1.5">
                     <span className="text-xs font-semibold text-[#4d8eff] flex items-center gap-1.5">
                       <Sparkles size={14} className="text-[#4d8eff]" /> Diagnóstico do Sistema:
                     </span>
@@ -2290,14 +2290,14 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       <Copy size={11} /> Copiar JSON
                     </button>
                   </div>
-                  <pre className="p-4 rounded-xl bg-black/40 border border-[#1f2125] text-[11.5px] text-zinc-300 font-mono overflow-x-auto max-h-60">
+                  <pre className="p-4 rounded-xl bg-black/40 border border-[#1c2438] text-[11.5px] text-zinc-300 font-mono overflow-x-auto max-h-60">
                     {JSON.stringify(diagnosisData, null, 2)}
                   </pre>
                 </div>
               </div>
             ) : null}
 
-            <div className="flex items-center justify-between border-t border-[#1f2125] pt-4">
+            <div className="flex items-center justify-between border-t border-[#1c2438] pt-4">
               <button
                 type="button"
                 onClick={() => handleRunDiagnosis()}
@@ -2310,7 +2310,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
               <button
                 type="button"
                 onClick={() => setIsDiagnosisModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-[#1f2125] transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-[#1c2438] transition-all cursor-pointer"
               >
                 Fechar
               </button>

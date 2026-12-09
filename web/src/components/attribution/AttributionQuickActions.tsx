@@ -55,7 +55,7 @@ export function AttributionQuickActions({
   ];
 
   return (
-    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <Rocket size={15} className="text-purple-400" />
@@ -73,7 +73,7 @@ export function AttributionQuickActions({
             <div
               key={act.id}
               onClick={act.onClick}
-              className="bg-[#0f1012] border border-[#1f2125] hover:border-purple-500/40 rounded-xl p-3.5 flex flex-col justify-between space-y-3 transition-all cursor-pointer hover:shadow-md group"
+              className="bg-[#0d1220] border border-[#1c2438] hover:border-purple-500/40 rounded-xl p-3.5 flex flex-col justify-between space-y-3 transition-all cursor-pointer hover:shadow-md group"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
@@ -89,7 +89,7 @@ export function AttributionQuickActions({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#1f2125] flex items-center justify-between text-[11px] font-semibold text-purple-400 group-hover:text-purple-300">
+              <div className="pt-2 border-t border-[#1c2438] flex items-center justify-between text-[11px] font-semibold text-purple-400 group-hover:text-purple-300">
                 <span>{act.actionLabel}</span>
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
               </div>

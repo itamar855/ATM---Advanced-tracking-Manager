@@ -55,7 +55,7 @@ const DEFAULT_STATS: DecisionTypeStats[] = [
 
 export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: RecommendationPerformanceCardProps) {
   return (
-    <div className="bg-[#0f1012]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl space-y-4">
+    <div className="bg-[#0d1220]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <div className="p-2 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400">
@@ -79,7 +79,7 @@ export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: Recomme
         {stats.map((item, idx) => (
           <div
             key={idx}
-            className="bg-[#08090a]/90 border border-[#23252a] rounded-xl p-4 flex flex-col justify-between hover:border-purple-500/40 transition-all space-y-3"
+            className="bg-[#070a12]/90 border border-[#23252a] rounded-xl p-4 flex flex-col justify-between hover:border-purple-500/40 transition-all space-y-3"
           >
             <div>
               <span className="text-[11px] font-semibold text-purple-300 block mb-1">
@@ -91,14 +91,14 @@ export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: Recomme
                 <span className="text-lg font-semibold num text-emerald-400">{item.successRate}%</span>
               </div>
 
-              <div className="w-full bg-[#0f1012] rounded-full h-1.5 overflow-hidden my-2 border border-[#23252a]">
+              <div className="w-full bg-[#0d1220] rounded-full h-1.5 overflow-hidden my-2 border border-[#23252a]">
                 <div
                   className="h-full bg-emerald-500 rounded-full transition-all duration-500"
                   style={{ width: `${item.successRate}%` }}
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-1 text-center text-[11.5px] text-slate-400 bg-[#0f1012] p-2 rounded border border-[#23252a]/60">
+              <div className="grid grid-cols-3 gap-1 text-center text-[11.5px] text-slate-400 bg-[#0d1220] p-2 rounded border border-[#23252a]/60">
                 <div>
                   <span className="block text-slate-500">Aplicadas</span>
                   <strong className="text-white font-mono">{item.appliedCount}</strong>

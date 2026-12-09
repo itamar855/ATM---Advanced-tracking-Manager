@@ -50,7 +50,7 @@ export function CampaignHealthScore({ spend, revenue, conversions, roas, compact
       </span>
 
       {/* Tooltip explicativo */}
-      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-[#08090a] border border-[#23252a] text-xs text-slate-200 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-30">
+      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-[#070a12] border border-[#23252a] text-xs text-slate-200 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-30">
         <p className="font-semibold text-white mb-1">Saúde da campanha: {label}</p>
         <p className="text-slate-300 text-[11px] leading-snug">{tooltipReason}</p>
         <div className="mt-1.5 pt-1.5 border-t border-[#23252a] text-[11.5px] text-slate-400">

@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
     }
   </script>
 </head>
-<body style="background:#08090a;color:#E4E4E7;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;">
+<body style="background:#070a12;color:#E4E4E7;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;">
   <div style="text-align:center;padding:24px;">
     <p style="font-size:15px;font-weight:600;margin-bottom:12px;">Conectando com a Shopify...</p>
     <a href="${authorizationUrl}" target="_top" style="color:#10B981;font-size:13px;text-decoration:underline;">Clique aqui se você não for redirecionado automaticamente</a>

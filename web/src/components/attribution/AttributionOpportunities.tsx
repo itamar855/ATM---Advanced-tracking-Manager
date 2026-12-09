@@ -145,7 +145,7 @@ export function AttributionOpportunities({
   };
 
   return (
-    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <Target size={15} className="text-purple-400" />
@@ -162,11 +162,11 @@ export function AttributionOpportunities({
           return (
             <div
               key={opp.id}
-              className="bg-[#0f1012] border border-[#1f2125] hover:border-[#1f2125] rounded-xl p-3.5 flex flex-col justify-between space-y-2.5 transition-all shadow-md group"
+              className="bg-[#0d1220] border border-[#1c2438] hover:border-[#1c2438] rounded-xl p-3.5 flex flex-col justify-between space-y-2.5 transition-all shadow-md group"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-[#0f1012] border border-[#1f2125] shrink-0">
+                  <div className="p-1.5 rounded-lg bg-[#0d1220] border border-[#1c2438] shrink-0">
                     <Icon size={15} className={opp.iconColor} />
                   </div>
                   <h4 className="text-xs font-semibold text-white truncate" title={opp.title}>
@@ -189,7 +189,7 @@ export function AttributionOpportunities({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#1f2125] flex items-center justify-between">
+              <div className="pt-2 border-t border-[#1c2438] flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => handleAction(opp)}

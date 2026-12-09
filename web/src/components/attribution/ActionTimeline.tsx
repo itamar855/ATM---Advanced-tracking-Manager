@@ -140,7 +140,7 @@ export function ActionTimeline({
   }
 
   return (
-    <div className="bg-[#08090a]/90 border border-[#23252a] rounded-xl p-4 space-y-3">
+    <div className="bg-[#070a12]/90 border border-[#23252a] rounded-xl p-4 space-y-3">
       <div className="flex items-center justify-between border-b border-[#23252a] pb-2">
         <span className="text-xs font-semibold text-white flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5 text-indigo-400" />
@@ -169,7 +169,7 @@ export function ActionTimeline({
             <div key={idx} className="relative group">
               {/* Dot */}
               <div
-                className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${dotColor} border-2 border-[#08090a]`}
+                className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${dotColor} border-2 border-[#070a12]`}
               />
 
               <div className="flex items-baseline justify-between gap-2">

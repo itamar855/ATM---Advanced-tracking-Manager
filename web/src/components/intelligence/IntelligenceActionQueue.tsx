@@ -117,9 +117,9 @@ export function IntelligenceActionQueue({
   };
 
   return (
-    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 shadow-lg space-y-4">
+    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 shadow-lg space-y-4">
       {/* Cabeçalho da Fila */}
-      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#1f2125]">
+      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#1c2438]">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
             <Zap size={16} />
@@ -137,7 +137,7 @@ export function IntelligenceActionQueue({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-zinc-400 bg-[#0f1012] px-2.5 py-1 rounded-lg border border-[#1f2125]">
+        <div className="flex items-center gap-2 text-[11px] text-zinc-400 bg-[#0d1220] px-2.5 py-1 rounded-lg border border-[#1c2438]">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Modo Assistido Ativo • Autopilot Travado</span>
         </div>
@@ -165,7 +165,7 @@ export function IntelligenceActionQueue({
           <span>Carregando fila de ações recomendadas...</span>
         </div>
       ) : pendingActions.length === 0 ? (
-        <div className="py-8 text-center text-zinc-400 text-xs bg-[#0f1012]/40 border border-[#1f2125] rounded-xl space-y-1">
+        <div className="py-8 text-center text-zinc-400 text-xs bg-[#0d1220]/40 border border-[#1c2438] rounded-xl space-y-1">
           <CheckCircle2 size={22} className="mx-auto text-emerald-400/80 mb-1" />
           <p className="font-semibold text-zinc-300">Fila de ações 100% em dia!</p>
           <p className="text-[11px] text-zinc-500 max-w-md mx-auto">
@@ -183,7 +183,7 @@ export function IntelligenceActionQueue({
             return (
               <div
                 key={action.id || action.campaignId}
-                className="bg-[#0f1012] border border-[#1f2125] hover:border-[#1f2125] rounded-xl p-3.5 transition-all space-y-3"
+                className="bg-[#0d1220] border border-[#1c2438] hover:border-[#1c2438] rounded-xl p-3.5 transition-all space-y-3"
               >
                 <div className="flex items-start justify-between flex-wrap gap-2">
                   <div className="space-y-1 max-w-xl">
@@ -202,7 +202,7 @@ export function IntelligenceActionQueue({
                   </div>
 
                   {/* Comparativo de Valores */}
-                  <div className="bg-[#0f1012] px-3 py-1.5 rounded-lg border border-[#1f2125] text-right shrink-0">
+                  <div className="bg-[#0d1220] px-3 py-1.5 rounded-lg border border-[#1c2438] text-right shrink-0">
                     <div className="text-[11.5px] uppercase font-semibold tracking-wider text-zinc-500">
                       Orçamento Diário
                     </div>
@@ -239,7 +239,7 @@ export function IntelligenceActionQueue({
                 </div>
 
                 {/* Barra de Ações do Card */}
-                <div className="pt-2 border-t border-[#1f2125] flex items-center justify-between flex-wrap gap-2">
+                <div className="pt-2 border-t border-[#1c2438] flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-3 text-[11px] text-zinc-500">
                     <span className="flex items-center gap-1">
                       <Clock size={12} />
@@ -253,7 +253,7 @@ export function IntelligenceActionQueue({
                       type="button"
                       disabled={isProcessing}
                       onClick={() => handleDecision(action, "reject")}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-[#16171a] hover:bg-[#16171a] border border-[#1f2125] transition-all cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-[#141b2d] hover:bg-[#141b2d] border border-[#1c2438] transition-all cursor-pointer disabled:opacity-50"
                     >
                       <span className="flex items-center gap-1.5">
                         <XCircle size={13} className="text-zinc-400" />

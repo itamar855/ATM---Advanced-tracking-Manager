@@ -26,7 +26,7 @@ export function ATMAccuracyScore({
 
   if (totalAnalyzed === 0) {
     return (
-      <div className="bg-[#08090a]/70 border border-[#23252a] rounded-xl p-4 text-xs text-slate-400">
+      <div className="bg-[#070a12]/70 border border-[#23252a] rounded-xl p-4 text-xs text-slate-400">
         <p className="font-semibold text-white mb-1">Confiança Histórica ATM em formação</p>
         <p className="text-[11px] text-slate-400">
           A ATM precisa de mais decisões executadas e monitoradas após 7 dias para calcular o score de confiança histórico.
@@ -36,7 +36,7 @@ export function ATMAccuracyScore({
   }
 
   return (
-    <div className="bg-[#08090a]/90 border border-purple-500/30 rounded-xl p-4 space-y-3 relative overflow-hidden">
+    <div className="bg-[#070a12]/90 border border-purple-500/30 rounded-xl p-4 space-y-3 relative overflow-hidden">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400">
@@ -55,21 +55,21 @@ export function ATMAccuracyScore({
       </div>
 
       <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#23252a] text-center">
-        <div className="bg-[#0f1012] p-2 rounded border border-[#23252a]">
+        <div className="bg-[#0d1220] p-2 rounded border border-[#23252a]">
           <span className="text-[11.5px] text-emerald-400 font-semibold block flex items-center justify-center gap-1">
             <CheckCircle2 className="w-3 h-3" /> Positivas
           </span>
           <span className="text-xs num font-semibold text-white">{positiveCount}</span>
         </div>
 
-        <div className="bg-[#0f1012] p-2 rounded border border-[#23252a]">
+        <div className="bg-[#0d1220] p-2 rounded border border-[#23252a]">
           <span className="text-[11.5px] text-amber-400 font-semibold block flex items-center justify-center gap-1">
             <MinusCircle className="w-3 h-3" /> Neutras
           </span>
           <span className="text-xs num font-semibold text-white">{neutralCount}</span>
         </div>
 
-        <div className="bg-[#0f1012] p-2 rounded border border-[#23252a]">
+        <div className="bg-[#0d1220] p-2 rounded border border-[#23252a]">
           <span className="text-[11.5px] text-rose-400 font-semibold block flex items-center justify-center gap-1">
             <AlertTriangle className="w-3 h-3" /> Negativas
           </span>

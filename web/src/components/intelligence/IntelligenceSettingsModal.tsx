@@ -115,9 +115,9 @@ export function IntelligenceSettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header do Modal */}
-        <div className="p-4 border-b border-[#1f2125] flex items-center justify-between bg-[#0f1012]/60">
+        <div className="p-4 border-b border-[#1c2438] flex items-center justify-between bg-[#0d1220]/60">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
               <Sliders size={18} />
@@ -134,7 +134,7 @@ export function IntelligenceSettingsModal({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#16171a] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#141b2d] transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -169,7 +169,7 @@ export function IntelligenceSettingsModal({
                   "p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3",
                   killSwitch
                     ? "bg-red-950/40 border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.2)]"
-                    : "bg-[#0f1012] border-[#1f2125]"
+                    : "bg-[#0d1220] border-[#1c2438]"
                 )}
               >
                 <div className="space-y-0.5">
@@ -201,7 +201,7 @@ export function IntelligenceSettingsModal({
               </div>
 
               {/* Status do Autopilot (Travado em False) */}
-              <div className="p-3 rounded-xl bg-[#0f1012] border border-[#1f2125] flex items-center justify-between text-zinc-400">
+              <div className="p-3 rounded-xl bg-[#0d1220] border border-[#1c2438] flex items-center justify-between text-zinc-400">
                 <div className="flex items-center gap-2">
                   <Lock size={14} className="text-amber-400" />
                   <div>
@@ -211,7 +211,7 @@ export function IntelligenceSettingsModal({
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#16171a] text-zinc-400 border border-[#1f2125]">
+                <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#141b2d] text-zinc-400 border border-[#1c2438]">
                   DESATIVADO
                 </span>
               </div>
@@ -229,7 +229,7 @@ export function IntelligenceSettingsModal({
                       step="10"
                       value={maxDailyBudgetChange}
                       onChange={(e) => setMaxDailyBudgetChange(Number(e.target.value))}
-                      className="w-full bg-[#0f1012] border border-[#1f2125] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-amber-500"
+                      className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-amber-500"
                     />
                     <span className="text-[11.5px] text-zinc-500">Limite máx. de delta em R$</span>
                   </div>
@@ -244,7 +244,7 @@ export function IntelligenceSettingsModal({
                       max="168"
                       value={cooldownHours}
                       onChange={(e) => setCooldownHours(Number(e.target.value))}
-                      className="w-full bg-[#0f1012] border border-[#1f2125] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-amber-500"
+                      className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-amber-500"
                     />
                     <span className="text-[11.5px] text-zinc-500">Repouso entre alterações</span>
                   </div>
@@ -261,7 +261,7 @@ export function IntelligenceSettingsModal({
                       max="100"
                       value={maxBudgetIncreasePercent}
                       onChange={(e) => setMaxBudgetIncreasePercent(Number(e.target.value))}
-                      className="w-full bg-[#0f1012] border border-[#1f2125] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
                     />
                     <span className="text-[11.5px] text-zinc-500">Ex: +20% por ciclo de escala</span>
                   </div>
@@ -276,7 +276,7 @@ export function IntelligenceSettingsModal({
                       max="80"
                       value={maxBudgetDecreasePercent}
                       onChange={(e) => setMaxBudgetDecreasePercent(Number(e.target.value))}
-                      className="w-full bg-[#0f1012] border border-[#1f2125] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-red-500"
+                      className="w-full bg-[#0d1220] border border-[#1c2438] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-red-500"
                     />
                     <span className="text-[11.5px] text-zinc-500">Ex: -30% por corte preventivo</span>
                   </div>
@@ -284,11 +284,11 @@ export function IntelligenceSettingsModal({
               </div>
 
               {/* Botões do Rodapé */}
-              <div className="pt-4 border-t border-[#1f2125] flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-[#1c2438] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-white bg-[#16171a] hover:bg-[#16171a] border border-[#1f2125] transition-all cursor-pointer font-medium"
+                  className="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-white bg-[#141b2d] hover:bg-[#141b2d] border border-[#1c2438] transition-all cursor-pointer font-medium"
                 >
                   Cancelar
                 </button>

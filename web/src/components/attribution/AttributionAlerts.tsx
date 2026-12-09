@@ -104,7 +104,7 @@ export function AttributionAlerts({
   }
 
   return (
-    <div className="bg-[#0f1012]/50 border border-[#23252a] rounded-xl p-5 mb-5">
+    <div className="bg-[#0d1220]/50 border border-[#23252a] rounded-xl p-5 mb-5">
       <div className="flex items-center gap-2 mb-4">
         <Bell className="w-5 h-5 text-indigo-400" />
         <h3 className="text-base font-semibold text-white">Alertas Importantes</h3>
@@ -119,7 +119,7 @@ export function AttributionAlerts({
           return (
             <div
               key={alert.id}
-              className="bg-[#08090a]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
+              className="bg-[#070a12]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
             >
               <div>
                 <div className="flex items-center gap-1.5 mb-2">

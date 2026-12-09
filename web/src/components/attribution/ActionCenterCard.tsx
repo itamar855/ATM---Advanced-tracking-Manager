@@ -38,7 +38,7 @@ export function ActionCenterCard({
   const list = getActiveList();
 
   return (
-    <div className="bg-[#0f1012]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl">
+    <div className="bg-[#0d1220]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl">
       {/* Header do Action Center */}
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
         <div className="flex items-center gap-2">
@@ -57,7 +57,7 @@ export function ActionCenterCard({
         </div>
 
         {/* 4 Abas de Navegação (incluindo Aprendizado) */}
-        <div className="bg-[#08090a] border border-[#23252a] p-1 rounded-lg flex items-center gap-1 text-xs font-semibold flex-wrap">
+        <div className="bg-[#070a12] border border-[#23252a] p-1 rounded-lg flex items-center gap-1 text-xs font-semibold flex-wrap">
           <button
             type="button"
             onClick={() => setActiveTab('pending')}
@@ -119,7 +119,7 @@ export function ActionCenterCard({
           <RecommendationPerformanceCard />
         </div>
       ) : list.length === 0 ? (
-        <div className="bg-[#08090a]/60 border border-[#23252a] rounded-lg p-6 text-center text-xs text-slate-400 space-y-1">
+        <div className="bg-[#070a12]/60 border border-[#23252a] rounded-lg p-6 text-center text-xs text-slate-400 space-y-1">
           <p className="font-semibold text-slate-300">
             Nenhuma decisão {activeTab === 'pending' ? 'pendente' : activeTab === 'executed' ? 'executada' : 'revertida'} no momento.
           </p>
@@ -134,7 +134,7 @@ export function ActionCenterCard({
             return (
               <div
                 key={act.id || idx}
-                className="bg-[#08090a]/90 border border-[#23252a] hover:border-purple-500/40 rounded-lg p-4 flex items-center justify-between flex-wrap gap-3 transition-all"
+                className="bg-[#070a12]/90 border border-[#23252a] hover:border-purple-500/40 rounded-lg p-4 flex items-center justify-between flex-wrap gap-3 transition-all"
               >
                 <div className="space-y-1 max-w-xl">
                   <div className="flex items-center gap-2">

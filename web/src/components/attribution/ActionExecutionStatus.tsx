@@ -73,7 +73,7 @@ export function ActionExecutionStatus({
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-xs bg-[#08090a]/80 p-2 rounded border border-emerald-500/20">
+        <div className="flex items-center gap-3 text-xs bg-[#070a12]/80 p-2 rounded border border-emerald-500/20">
           <div>
             <span className="text-[11.5px] text-slate-400 block">De (Anterior):</span>
             <span className="font-mono text-slate-300">{formatVal(previousValue)}</span>

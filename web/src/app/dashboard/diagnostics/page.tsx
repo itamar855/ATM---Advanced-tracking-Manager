@@ -55,19 +55,19 @@ export default function DiagnosticsPage() {
         <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
           Alertas & Diagnósticos
         </h1>
-        <p className="text-[13px] text-[#8a8f98] mt-1">
+        <p className="text-[13px] text-[#8b93a7] mt-1">
           Monitoramento ativo do sinal de dados e detecção de duplicidades server-side
         </p>
       </div>
 
       {/* Seção de Recuperação de Conversões (Contingência) */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
             <CheckCircle2 size={16} className="text-[#4d8eff]" />
             Recuperação de Conversões (Contingência)
           </h2>
-          <p className="text-[12.5px] text-[#8a8f98] mt-1 leading-relaxed">
+          <p className="text-[12.5px] text-[#8b93a7] mt-1 leading-relaxed">
             Se a Meta perdeu eventos por conta de um pixel quebrado, você pode forçar o reenvio (somente eventos com menos de 7 dias serão deduplicados com segurança).
           </p>
         </div>
@@ -75,12 +75,12 @@ export default function DiagnosticsPage() {
         <div className="flex flex-col gap-3">
           <div className="flex items-end gap-3 flex-wrap">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-[#8a8f98] block">Data Base do Resgate</label>
+              <label className="text-[11px] font-semibold text-[#8b93a7] block">Data Base do Resgate</label>
               <input 
                 type="date" 
                 id="recoveryDate"
                 defaultValue={new Date(Date.now() - 86400000).toISOString().split('T')[0]} 
-                className="bg-white/[0.04] border border-[#1f2125] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 transition-colors" 
+                className="bg-white/[0.04] border border-[#1c2438] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 transition-colors" 
                 disabled={isRecovering}
               />
             </div>
@@ -142,7 +142,7 @@ export default function DiagnosticsPage() {
         {list.map((d) => (
           <div
             key={d.id}
-            className={`bg-[#0f1012] border border-[#1f2125] rounded-xl p-5 flex items-start gap-4 border-l-4 ${
+            className={`bg-[#0d1220] border border-[#1c2438] rounded-xl p-5 flex items-start gap-4 border-l-4 ${
               d.severity === "critical"
                 ? "border-l-[#f2555a]"
                 : d.severity === "warning"
@@ -165,15 +165,15 @@ export default function DiagnosticsPage() {
                 <h4 className="text-sm font-semibold text-[#e6e7ea]">
                   {d.title}
                 </h4>
-                <span className="text-[11px] text-[#6b6f76]">
+                <span className="text-[11px] text-[#6b7488]">
                   {formatRelativeTime(d.created_at)}
                 </span>
               </div>
-              <p className="text-[12.5px] text-[#8a8f98] mt-1 leading-relaxed">
+              <p className="text-[12.5px] text-[#8b93a7] mt-1 leading-relaxed">
                 {d.description}
               </p>
               {d.evidence && Object.keys(d.evidence).length > 0 && (
-                <pre className="mt-3 text-[11px] bg-white/[0.03] p-3 rounded-xl border border-[#1f2125] text-[#a0a4ab] overflow-x-auto font-mono">
+                <pre className="mt-3 text-[11px] bg-white/[0.03] p-3 rounded-xl border border-[#1c2438] text-[#a3abbd] overflow-x-auto font-mono">
                   {JSON.stringify(d.evidence, null, 2)}
                 </pre>
               )}

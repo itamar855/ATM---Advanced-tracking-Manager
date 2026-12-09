@@ -114,7 +114,7 @@ export default function EventsPage() {
               META CAPI v23.0
             </span>
           </div>
-          <p className="text-[13px] text-[#8a8f98] mt-1">
+          <p className="text-[13px] text-[#8b93a7] mt-1">
             Rastreabilidade e monitoramento em tempo real de clientes e conversões despachadas para o ecossistema Meta
           </p>
         </div>
@@ -123,10 +123,10 @@ export default function EventsPage() {
           <button
             onClick={handleFlushQueue}
             disabled={flushingQueue}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1f2125] text-[#e6e7ea] transition-all flex items-center gap-2 disabled:opacity-50"
+            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1c2438] text-[#e6e7ea] transition-all flex items-center gap-2 disabled:opacity-50"
             title="Reprocessar eventos pendentes ou falhos na fila de envio da Meta"
           >
-            <RefreshCw size={12} className={flushingQueue ? "animate-spin text-[#4d8eff]" : "text-[#8a8f98]"} />
+            <RefreshCw size={12} className={flushingQueue ? "animate-spin text-[#4d8eff]" : "text-[#8b93a7]"} />
             <span>{flushingQueue ? "Processando Fila..." : "Reprocessar Fila"}</span>
           </button>
 
@@ -149,9 +149,9 @@ export default function EventsPage() {
 
       {/* ── Live Stats Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-xl border border-[#1f2125] bg-[#0f1012] p-5 flex items-center justify-between">
+        <div className="rounded-xl border border-[#1c2438] bg-[#0d1220] p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-[#8a8f98] block">
+            <span className="text-[11px] font-semibold text-[#8b93a7] block">
               Clientes Online Agora
             </span>
             <span className="text-2xl font-semibold text-white tracking-tight">
@@ -161,14 +161,14 @@ export default function EventsPage() {
               ✓ Navegando na loja ao vivo
             </span>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
             <Users size={19} />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1f2125] bg-[#0f1012] p-5 flex items-center justify-between">
+        <div className="rounded-xl border border-[#1c2438] bg-[#0d1220] p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-[#8a8f98] block">
+            <span className="text-[11px] font-semibold text-[#8b93a7] block">
               Clientes no Checkout
             </span>
             <span className="text-2xl font-semibold text-white tracking-tight">
@@ -178,41 +178,41 @@ export default function EventsPage() {
               ✓ AddToCart / Checkout
             </span>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
             <ShoppingCart size={19} />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1f2125] bg-[#0f1012] p-5 flex items-center justify-between">
+        <div className="rounded-xl border border-[#1c2438] bg-[#0d1220] p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-[#8a8f98] block">
+            <span className="text-[11px] font-semibold text-[#8b93a7] block">
               Saúde da Fila CAPI
             </span>
             <span className="text-2xl font-semibold text-white tracking-tight">
               {capiDeliveryRate}%
             </span>
-            <span className="text-[11px] text-[#8a8f98] font-medium block">
+            <span className="text-[11px] text-[#8b93a7] font-medium block">
               ✓ Entrega em tempo real
             </span>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-white/[0.06] border border-[#1f2125] flex items-center justify-center text-[#a0a4ab]">
+          <div className="w-11 h-11 rounded-xl bg-white/[0.06] border border-[#1c2438] flex items-center justify-center text-[#a3abbd]">
             <Database size={19} />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1f2125] bg-[#0f1012] p-5 flex items-center justify-between">
+        <div className="rounded-xl border border-[#1c2438] bg-[#0d1220] p-5 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-[#8a8f98] block">
+            <span className="text-[11px] font-semibold text-[#8b93a7] block">
               Qualidade do Rastreamento
             </span>
             <span className="text-2xl font-semibold text-white tracking-tight">
-              {emqScore} <span className="text-xs text-[#6b6f76] font-normal">/ 100</span>
+              {emqScore} <span className="text-xs text-[#6b7488] font-normal">/ 100</span>
             </span>
             <span className="text-[11px] text-[#3ccf7a] font-medium block">
               ✓ 100% com SHA-256 + PII
             </span>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
             <ShieldCheck size={19} />
           </div>
         </div>

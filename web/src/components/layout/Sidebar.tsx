@@ -146,7 +146,7 @@ export default function Sidebar() {
       <aside
         className={cn(
           "fixed left-0 top-0 h-screen flex flex-col z-50 transition-all duration-300 select-none",
-          "border-r border-[#1f2125] bg-[#08090a]",
+          "border-r border-[#1c2438] bg-[#070a12]",
           collapsed ? "md:w-[64px]" : "md:w-[232px]",
           mobileOpen
             ? "translate-x-0 w-[232px]"
@@ -169,7 +169,7 @@ export default function Sidebar() {
                 <span className="text-[14px] font-semibold tracking-tight text-white leading-none">
                   ATM
                 </span>
-                <span className="text-[11px] text-[#6b6f76] leading-none mt-1">
+                <span className="text-[11px] text-[#6b7488] leading-none mt-1">
                   Tracking Manager
                 </span>
               </div>
@@ -180,14 +180,14 @@ export default function Sidebar() {
             <button
               onClick={() => setMobileOpen(false)}
               aria-label="Fechar menu"
-              className="p-2 rounded-md text-[#6b6f76] hover:text-white hover:bg-white/[0.06] md:hidden transition-colors"
+              className="p-2 rounded-md text-[#6b7488] hover:text-white hover:bg-white/[0.06] md:hidden transition-colors"
             >
               <ChevronLeft size={15} />
             </button>
             <button
               onClick={() => setCollapsed(!collapsed)}
               aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
-              className="p-1.5 rounded-md text-[#6b6f76] hover:text-white hover:bg-white/[0.06] transition-colors hidden md:flex"
+              className="p-1.5 rounded-md text-[#6b7488] hover:text-white hover:bg-white/[0.06] transition-colors hidden md:flex"
             >
               {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
             </button>
@@ -199,7 +199,7 @@ export default function Sidebar() {
           <div className="px-3 pt-3 pb-1 relative">
             <button
               onClick={() => setStoreMenuOpen(!storeMenuOpen)}
-              className="w-full h-9 bg-[#0f1012] border border-[#1f2125] rounded-md px-2.5 flex items-center justify-between cursor-pointer hover:border-[#2c2e33] transition-colors"
+              className="w-full h-9 bg-[#0d1220] border border-[#1c2438] rounded-md px-2.5 flex items-center justify-between cursor-pointer hover:border-[#28324b] transition-colors"
             >
               <div className="flex items-center gap-2 truncate">
                 <FolderTree size={13} className="text-[#4d8eff] shrink-0" />
@@ -212,16 +212,16 @@ export default function Sidebar() {
               <ChevronDown
                 size={11}
                 className={cn(
-                  "text-[#6b6f76] shrink-0 transition-transform",
+                  "text-[#6b7488] shrink-0 transition-transform",
                   storeMenuOpen && "rotate-180"
                 )}
               />
             </button>
 
             {storeMenuOpen && (
-              <div className="absolute left-3 right-3 top-full mt-1 bg-[#0f1012] border border-[#1f2125] rounded-lg shadow-[0_16px_48px_rgba(0,0,0,0.6)] z-50 py-1.5 overflow-hidden">
-                <div className="px-3 pb-1.5 pt-1 border-b border-[#1f2125]">
-                  <p className="text-[11px] font-medium text-[#6b6f76]">
+              <div className="absolute left-3 right-3 top-full mt-1 bg-[#0d1220] border border-[#1c2438] rounded-lg shadow-[0_16px_48px_rgba(0,0,0,0.6)] z-50 py-1.5 overflow-hidden">
+                <div className="px-3 pb-1.5 pt-1 border-b border-[#1c2438]">
+                  <p className="text-[11px] font-medium text-[#6b7488]">
                     Projetos
                   </p>
                 </div>
@@ -257,21 +257,21 @@ export default function Sidebar() {
                             "text-[13px] truncate font-medium",
                             activeStore?.id === store.id
                               ? "text-white"
-                              : "text-[#a0a4ab]"
+                              : "text-[#a3abbd]"
                           )}
                         >
                           {store.name || store.shop_domain}
                         </span>
-                        <span className="text-[11px] text-[#6b6f76] truncate">{projectInfo(store).short}</span>
+                        <span className="text-[11px] text-[#6b7488] truncate">{projectInfo(store).short}</span>
                       </span>
                     </button>
                   ))}
                 </div>
-                <div className="border-t border-[#1f2125] mt-1 p-1">
+                <div className="border-t border-[#1c2438] mt-1 p-1">
                   <Link
                     href="/dashboard/settings/store?new=true"
                     onClick={() => setStoreMenuOpen(false)}
-                    className="w-full flex items-center gap-2 px-2 py-1.5 text-[13px] text-[#a0a4ab] hover:text-white hover:bg-[#4d8eff]/[0.08] rounded-lg transition-colors"
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-[13px] text-[#a3abbd] hover:text-white hover:bg-[#4d8eff]/[0.08] rounded-lg transition-colors"
                   >
                     <Plus size={12} className="shrink-0" />
                     <span className="font-medium">Novo projeto</span>
@@ -287,7 +287,7 @@ export default function Sidebar() {
           {navigation.map((group) => (
             <div key={group.section}>
               {!collapsed && (
-                <p className="px-2.5 mb-1 text-[11px] font-medium text-[#6b6f76]">
+                <p className="px-2.5 mb-1 text-[11px] font-medium text-[#6b7488]">
                   {group.section}
                 </p>
               )}
@@ -306,15 +306,15 @@ export default function Sidebar() {
                       className={cn(
                         "flex items-center gap-2.5 px-2.5 h-8 rounded-md text-[13px] font-medium transition-colors",
                         isActive
-                          ? "bg-[#1c1d21] text-white"
-                          : "text-[#a0a4ab] hover:text-white hover:bg-[#141518]"
+                          ? "bg-[#1a2238] text-white"
+                          : "text-[#a3abbd] hover:text-white hover:bg-[#121829]"
                       )}
                     >
                       <Icon
                         size={15}
                         className={cn(
                           "shrink-0 transition-colors",
-                          isActive ? "text-[#4d8eff]" : "text-[#6b6f76]"
+                          isActive ? "text-[#4d8eff]" : "text-[#6b7488]"
                         )}
                       />
                       {!collapsed && (
@@ -329,10 +329,10 @@ export default function Sidebar() {
         </div>
 
         {/* ── User / Logout ── */}
-        <div className="p-3 border-t border-[#1f2125]">
+        <div className="p-3 border-t border-[#1c2438]">
           <div className="flex items-center justify-between gap-2 px-1.5 py-1">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-[#1c1d21] border border-[#2c2e33] flex items-center justify-center font-semibold text-[#f2f3f5] text-[11px] shrink-0">
+              <div className="w-7 h-7 rounded-full bg-[#1a2238] border border-[#28324b] flex items-center justify-center font-semibold text-[#f2f3f5] text-[11px] shrink-0">
                 {initials}
               </div>
               {!collapsed && (
@@ -340,7 +340,7 @@ export default function Sidebar() {
                   <span className="text-[13px] font-medium text-[#f2f3f5] truncate">
                     {userName || "Minha conta"}
                   </span>
-                  <span className="text-[11px] text-[#6b6f76] flex items-center gap-1.5 leading-none mt-1">
+                  <span className="text-[11px] text-[#6b7488] flex items-center gap-1.5 leading-none mt-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#3ccf7a]" />
                     PRO Ativo
                   </span>
@@ -349,7 +349,7 @@ export default function Sidebar() {
             </div>
             <button
               onClick={handleLogout}
-              className="p-2 rounded-md text-[#6b6f76] hover:text-white hover:bg-[#1c1d21] transition-colors shrink-0"
+              className="p-2 rounded-md text-[#6b7488] hover:text-white hover:bg-[#1a2238] transition-colors shrink-0"
               title="Sair"
               aria-label="Sair"
             >

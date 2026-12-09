@@ -35,7 +35,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090a] flex items-center justify-center px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#070a12] flex items-center justify-center px-6 relative overflow-hidden">
       {/* Background glows */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#4d8eff]/[0.05] blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#3ccf7a]/[0.03] blur-[100px] rounded-full pointer-events-none" />
@@ -51,7 +51,7 @@ export default function LoginPage() {
           <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
             Bem-vindo de volta
           </h1>
-          <p className="text-[13.5px] text-[#8a8f98]">
+          <p className="text-[13.5px] text-[#8b93a7]">
             Entre para acessar seu dashboard
           </p>
         </div>
@@ -59,21 +59,21 @@ export default function LoginPage() {
         {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4 shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
+          className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4 shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
         >
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-[#6b6f76]">
+            <label className="block text-[11px] font-semibold text-[#6b7488]">
               E-mail
             </label>
             <div className="relative">
-              <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b6f76]" />
+              <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488]" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="seu@email.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1f2125] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1c2438] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
                 required
               />
             </div>
@@ -82,7 +82,7 @@ export default function LoginPage() {
           {/* Password */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="block text-[11px] font-semibold text-[#6b6f76]">
+              <label className="block text-[11px] font-semibold text-[#6b7488]">
                 Senha
               </label>
               <Link
@@ -93,13 +93,13 @@ export default function LoginPage() {
               </Link>
             </div>
             <div className="relative">
-              <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b6f76]" />
+              <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488]" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1f2125] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-[#1c2438] rounded-xl text-[13.5px] text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 focus:bg-white/[0.06] transition-all"
                 required
               />
             </div>
@@ -126,7 +126,7 @@ export default function LoginPage() {
         </form>
 
         {/* Register link */}
-        <p className="text-center text-[13px] text-[#6b6f76] mt-6">
+        <p className="text-center text-[13px] text-[#6b7488] mt-6">
           Não tem conta?{" "}
           <Link
             href="/register"

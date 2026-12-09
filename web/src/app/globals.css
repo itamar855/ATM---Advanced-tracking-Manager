@@ -7,22 +7,22 @@
 
 @theme inline {
   /* ── Surfaces (Linear-style neutral black) ── */
-  --color-bg-primary:   #08090a;
-  --color-bg-secondary: #0b0c0e;
-  --color-bg-card:      #0f1012;
-  --color-bg-card-hover:#141518;
-  --color-bg-surface:   #16171a;
-  --color-bg-elevated:  #1c1d21;
+  --color-bg-primary:   #070a12;
+  --color-bg-secondary: #0a0e18;
+  --color-bg-card:      #0d1220;
+  --color-bg-card-hover:#121829;
+  --color-bg-surface:   #141b2d;
+  --color-bg-elevated:  #1a2238;
 
   /* ── Borders ── */
-  --color-border-default: #1f2125;
-  --color-border-subtle:  #17181b;
-  --color-border-accent:  #2c2e33;
+  --color-border-default: #1c2438;
+  --color-border-subtle:  #141a2a;
+  --color-border-accent:  #28324b;
 
   /* ── Text ── */
   --color-text-primary:   #f2f3f5;
-  --color-text-secondary: #a0a4ab;
-  --color-text-muted:     #6b6f76;
+  --color-text-secondary: #a3abbd;
+  --color-text-muted:     #6b7488;
 
   /* ── Brand — one blue ── */
   --color-brand-50:  #eaf1ff;
@@ -61,7 +61,7 @@
   --gradient-glass: none;
 
   --shadow-card:     none;
-  --shadow-elevated: 0 0 0 1px #2c2e33;
+  --shadow-elevated: 0 0 0 1px #28324b;
   --shadow-glow:     none;
   --shadow-modal:    0 16px 48px rgba(0,0,0,0.6);
 
@@ -94,6 +94,8 @@
 
   body {
     background-color: var(--color-bg-primary);
+    background-image: radial-gradient(1100px 520px at 60% -12%, rgba(37,99,235,0.13), transparent 70%);
+    background-attachment: fixed;
     color: var(--color-text-primary);
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     font-feature-settings: "cv11", "ss01";

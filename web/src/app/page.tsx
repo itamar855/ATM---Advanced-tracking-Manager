@@ -11,9 +11,9 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#08090a]">
+    <div className="min-h-screen bg-[#070a12]">
       {/* ── Navbar ──────────────────────────────────────────── */}
-      <nav className="fixed top-0 w-full z-50 bg-[#08090a]/70 border-b border-[#1f2125]">
+      <nav className="fixed top-0 w-full z-50 bg-[#070a12]/70 border-b border-[#1c2438]">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-[#4d8eff] flex items-center justify-center shadow-lg">
@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="text-[13px] font-medium text-[#8a8f98] hover:text-[#e6e7ea] transition-colors"
+              className="text-[13px] font-medium text-[#8b93a7] hover:text-[#e6e7ea] transition-colors"
             >
               Entrar
             </Link>
@@ -61,7 +61,7 @@ export default function HomePage() {
             <span className="text-gradient">Maximize seu ROAS.</span>
           </h1>
 
-          <p className="text-[17px] text-[#8a8f98] max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-[17px] text-[#8b93a7] max-w-2xl mx-auto mb-10 leading-relaxed">
             Conecte sua Shopify, rastreie cada conversão server-side e veja
             o lucro real de cada campanha Meta Ads — em tempo real.
           </p>
@@ -76,14 +76,14 @@ export default function HomePage() {
             </Link>
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 text-[14px] font-semibold px-6 py-3 bg-white/[0.06] hover:bg-white/[0.09] text-[#e6e7ea] border border-[#1f2125] rounded-xl transition-all"
+              className="flex items-center gap-2 text-[14px] font-semibold px-6 py-3 bg-white/[0.06] hover:bg-white/[0.09] text-[#e6e7ea] border border-[#1c2438] rounded-xl transition-all"
             >
               Ver Demo
             </Link>
           </div>
 
           {/* Trust badges */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-[12px] text-[#6b6f76]">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-[12px] text-[#6b7488]">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={13} className="text-[#3ccf7a]" />
               Tracking CAPI Validado
@@ -101,13 +101,13 @@ export default function HomePage() {
       </section>
 
       {/* ── Features ─────────────────────────────────────────── */}
-      <section className="py-24 px-6 border-t border-[#1f2125]">
+      <section className="py-24 px-6 border-t border-[#1c2438]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-semibold text-white tracking-tight mb-3">
               Por que o ATM é diferente?
             </h2>
-            <p className="text-[15px] text-[#8a8f98] max-w-xl mx-auto leading-relaxed">
+            <p className="text-[15px] text-[#8b93a7] max-w-xl mx-auto leading-relaxed">
               Não somos apenas um tracker. Somos sua infraestrutura de sinais completa.
             </p>
           </div>
@@ -154,12 +154,12 @@ export default function HomePage() {
       </section>
 
       {/* ── CTA ─────────────────────────────────────────────── */}
-      <section className="py-24 px-6 border-t border-[#1f2125]">
+      <section className="py-24 px-6 border-t border-[#1c2438]">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-semibold text-white tracking-tight mb-4">
             Pronto para rastrear cada conversão?
           </h2>
-          <p className="text-[15px] text-[#8a8f98] mb-8 leading-relaxed">
+          <p className="text-[15px] text-[#8b93a7] mb-8 leading-relaxed">
             Configure em 5 minutos. Sem código. Sem complicação.
           </p>
           <Link
@@ -173,15 +173,15 @@ export default function HomePage() {
       </section>
 
       {/* ── Footer ──────────────────────────────────────────── */}
-      <footer className="border-t border-[#1f2125] py-8 px-6">
+      <footer className="border-t border-[#1c2438] py-8 px-6">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-md bg-[#4d8eff] flex items-center justify-center">
               <Zap size={11} className="text-white" />
             </div>
-            <span className="text-[13px] font-semibold text-[#a0a4ab]">ATM</span>
+            <span className="text-[13px] font-semibold text-[#a3abbd]">ATM</span>
           </div>
-          <p className="text-[11.5px] text-[#6b6f76]">
+          <p className="text-[11.5px] text-[#6b7488]">
             © 2026 ATM — Advanced Tracking Manager. Todos os direitos reservados.
           </p>
         </div>
@@ -202,7 +202,7 @@ function FeatureCard({
   accent: string;
 }) {
   return (
-    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 hover:border-white/[0.10] hover:bg-[#16171a] transition-all group relative overflow-hidden">
+    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 hover:border-white/[0.10] hover:bg-[#141b2d] transition-all group relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-px from-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
       <div
         className="w-9 h-9 rounded-xl flex items-center justify-center mb-5 transition-transform group-hover:scale-105"
@@ -211,7 +211,7 @@ function FeatureCard({
         <Icon size={17} style={{ color: accent }} />
       </div>
       <h3 className="text-[14px] font-semibold text-[#e6e7ea] mb-2 tracking-tight">{title}</h3>
-      <p className="text-[12.5px] text-[#8a8f98] leading-relaxed">{description}</p>
+      <p className="text-[12.5px] text-[#8b93a7] leading-relaxed">{description}</p>
     </div>
   );
 }

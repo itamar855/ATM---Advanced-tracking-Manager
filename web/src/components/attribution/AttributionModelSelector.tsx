@@ -68,7 +68,7 @@ export function AttributionModelSelector({
   onOpenExplanation,
 }: AttributionModelSelectorProps) {
   return (
-    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-3.5 space-y-2.5 shadow-lg">
+    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-3.5 space-y-2.5 shadow-lg">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <SlidersHorizontal size={14} className="text-purple-400" />
@@ -103,7 +103,7 @@ export function AttributionModelSelector({
                 "relative text-left p-3 rounded-lg border transition-all duration-150 flex flex-col justify-between cursor-pointer group",
                 isSelected
                   ? "bg-purple-950/20 border-purple-500/60 shadow-[0_0_15px_rgba(168,85,247,0.15)] ring-1 ring-purple-500/30"
-                  : "bg-[#0f1012] border-[#1f2125] hover:border-[#1f2125] hover:bg-[#1A202C]",
+                  : "bg-[#0d1220] border-[#1c2438] hover:border-[#1c2438] hover:bg-[#1A202C]",
                 disabled && "opacity-50 cursor-not-allowed"
               )}
             >
@@ -122,14 +122,14 @@ export function AttributionModelSelector({
                       "text-[11px] px-1.5 py-0.5 rounded font-semibold border",
                       isSelected
                         ? "bg-purple-500/20 text-purple-300 border-purple-500/40"
-                        : "bg-[#16171a] text-zinc-400 border-[#1f2125]"
+                        : "bg-[#141b2d] text-zinc-400 border-[#1c2438]"
                     )}
                   >
                     {showTechnicalDetails ? m.technicalName : m.badge}
                   </span>
                 </div>
 
-                <div className="mb-2 p-1.5 rounded bg-[#0f1012] border border-[#1f2125]">
+                <div className="mb-2 p-1.5 rounded bg-[#0d1220] border border-[#1c2438]">
                   <p className="text-[11px] font-semibold text-purple-300 flex items-center gap-1">
                     <HelpCircle size={11} className="shrink-0 text-purple-400" />
                     <span>"{m.practicalExample}"</span>
@@ -142,7 +142,7 @@ export function AttributionModelSelector({
               </div>
 
               {showTechnicalDetails && (
-                <div className="text-[11.5px] font-mono text-zinc-500 pt-1 border-t border-[#1f2125] flex items-center justify-between mt-1">
+                <div className="text-[11.5px] font-mono text-zinc-500 pt-1 border-t border-[#1c2438] flex items-center justify-between mt-1">
                   <span>Pesos contábeis:</span>
                   <span
                     className={cn(

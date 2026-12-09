@@ -53,7 +53,7 @@ export function DecisionOutcomeBadge({
       </span>
 
       {/* Tooltip de Transparência */}
-      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#08090a] border border-[#23252a] text-xs text-slate-200 rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-30 space-y-1">
+      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#070a12] border border-[#23252a] text-xs text-slate-200 rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-30 space-y-1">
         <div className="flex items-center gap-1.5 font-semibold text-white border-b border-[#23252a] pb-1">
           <Icon className="w-4 h-4 text-indigo-400" />
           <span>Avaliação da Decisão</span>

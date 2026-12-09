@@ -358,10 +358,10 @@ export default function NotificationSettingsPage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12 fade-in select-none">
       {/* Cabeçalho */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1f2125] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1c2438] pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+            <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
               <Bell size={19} />
             </div>
             <div>
@@ -371,7 +371,7 @@ export default function NotificationSettingsPage() {
                   iOS 16.4+ & Android
                 </span>
               </h1>
-              <p className="text-[13px] text-[#8a8f98] mt-0.5">
+              <p className="text-[13px] text-[#8b93a7] mt-0.5">
                 Receba alertas em tempo real no seu iPhone com som de venda e personalize todos os textos.
               </p>
             </div>
@@ -382,7 +382,7 @@ export default function NotificationSettingsPage() {
           <button
             onClick={handleSendTest}
             disabled={testing || connectedDevicesCount === 0}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1f2125] text-[#e6e7ea] transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1c2438] text-[#e6e7ea] transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             title="Dispara um push de teste imediato para o seu iPhone"
           >
             <Send size={13} className={testing ? "animate-spin text-[#4d8eff]" : "text-[#ffd60a]"} />
@@ -413,15 +413,15 @@ export default function NotificationSettingsPage() {
             {feedbackMsg.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
             <span>{feedbackMsg.text}</span>
           </div>
-          <button onClick={() => setFeedbackMsg(null)} className="text-[#8a8f98] hover:text-white">✕</button>
+          <button onClick={() => setFeedbackMsg(null)} className="text-[#8b93a7] hover:text-white">✕</button>
         </div>
       )}
 
       {/* CARD 1: Status de Conexão do Aparelho (iPhone / Android / PC) */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7] shrink-0">
               <Smartphone size={19} />
             </div>
             <div>
@@ -433,12 +433,12 @@ export default function NotificationSettingsPage() {
                     Conectado para Notificações
                   </span>
                 ) : (
-                  <span className="text-[11.5px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-[#8a8f98] border border-[#1f2125] font-semibold">
+                  <span className="text-[11.5px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-[#8b93a7] border border-[#1c2438] font-semibold">
                     Não conectado neste aparelho
                   </span>
                 )}
               </div>
-              <p className="text-[12.5px] text-[#8a8f98] mt-1">
+              <p className="text-[12.5px] text-[#8b93a7] mt-1">
                 {isSubscribedOnThisDevice
                   ? `Seu aparelho está autorizado. Você tem ${connectedDevicesCount} dispositivo(s) cadastrado(s) para receber notificações desta loja.`
                   : "Clique ao lado para autorizar este iPhone ou computador a apitar vendas em segundo plano."}
@@ -451,7 +451,7 @@ export default function NotificationSettingsPage() {
               <button
                 onClick={handleSendTest}
                 disabled={testing}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1f2125] text-[#e6e7ea] transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1c2438] text-[#e6e7ea] transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Sparkles size={13} className="text-[#ffd60a]" />
                 <span>Ouvir Som de Teste</span>
@@ -471,10 +471,10 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* CARD 2: Gatilhos de Notificação (Quais eventos avisar) */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
         <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
           <span>Gatilhos de Eventos</span>
-          <span className="text-xs font-normal text-[#8a8f98]">(Escolha quando seu iPhone deve apitar)</span>
+          <span className="text-xs font-normal text-[#8b93a7]">(Escolha quando seu iPhone deve apitar)</span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -484,12 +484,12 @@ export default function NotificationSettingsPage() {
             className={`p-4 rounded-xl border cursor-pointer transition-all ${
               config.notify_approved
                 ? "bg-[#3ccf7a]/10 border-[#3ccf7a]/30 text-white"
-                : "bg-white/[0.02] border-[#1f2125] text-[#8a8f98] opacity-60"
+                : "bg-white/[0.02] border-[#1c2438] text-[#8b93a7] opacity-60"
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={16} className={config.notify_approved ? "text-[#3ccf7a]" : "text-[#6b6f76]"} />
+                <CheckCircle2 size={16} className={config.notify_approved ? "text-[#3ccf7a]" : "text-[#6b7488]"} />
                 <span className="text-xs font-semibold">Vendas Aprovadas</span>
               </div>
               <input
@@ -499,7 +499,7 @@ export default function NotificationSettingsPage() {
                 className="rounded accent-[#3ccf7a] cursor-pointer"
               />
             </div>
-            <p className="text-[11.5px] text-[#8a8f98] mt-2 leading-relaxed">
+            <p className="text-[11.5px] text-[#8b93a7] mt-2 leading-relaxed">
               PIX pago, cartão aprovado e boletos compensados.
             </p>
           </div>
@@ -510,12 +510,12 @@ export default function NotificationSettingsPage() {
             className={`p-4 rounded-xl border cursor-pointer transition-all ${
               config.notify_pending
                 ? "bg-[#ffd60a]/10 border-[#ffd60a]/30 text-white"
-                : "bg-white/[0.02] border-[#1f2125] text-[#8a8f98] opacity-60"
+                : "bg-white/[0.02] border-[#1c2438] text-[#8b93a7] opacity-60"
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Clock size={16} className={config.notify_pending ? "text-[#ffd60a]" : "text-[#6b6f76]"} />
+                <Clock size={16} className={config.notify_pending ? "text-[#ffd60a]" : "text-[#6b7488]"} />
                 <span className="text-xs font-semibold">Pedidos Pendentes</span>
               </div>
               <input
@@ -525,7 +525,7 @@ export default function NotificationSettingsPage() {
                 className="rounded accent-[#ffd60a] cursor-pointer"
               />
             </div>
-            <p className="text-[11.5px] text-[#8a8f98] mt-2 leading-relaxed">
+            <p className="text-[11.5px] text-[#8b93a7] mt-2 leading-relaxed">
               PIX gerado aguardando cópia e boletos impressos.
             </p>
           </div>
@@ -536,12 +536,12 @@ export default function NotificationSettingsPage() {
             className={`p-4 rounded-xl border cursor-pointer transition-all ${
               config.notify_abandoned
                 ? "bg-[#bf5af2]/10 border-[#bf5af2]/30 text-white"
-                : "bg-white/[0.02] border-[#1f2125] text-[#8a8f98] opacity-60"
+                : "bg-white/[0.02] border-[#1c2438] text-[#8b93a7] opacity-60"
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShoppingCart size={16} className={config.notify_abandoned ? "text-[#bf5af2]" : "text-[#6b6f76]"} />
+                <ShoppingCart size={16} className={config.notify_abandoned ? "text-[#bf5af2]" : "text-[#6b7488]"} />
                 <span className="text-xs font-semibold">Checkout / Lead</span>
               </div>
               <input
@@ -551,7 +551,7 @@ export default function NotificationSettingsPage() {
                 className="rounded accent-[#bf5af2] cursor-pointer"
               />
             </div>
-            <p className="text-[11.5px] text-[#8a8f98] mt-2 leading-relaxed">
+            <p className="text-[11.5px] text-[#8b93a7] mt-2 leading-relaxed">
               Cliente que iniciou o checkout mas não finalizou a compra.
             </p>
           </div>
@@ -561,19 +561,19 @@ export default function NotificationSettingsPage() {
       {/* CARD 3: Personalizador de Templates + Mockup do iPhone */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Editor de Mensagem (7 colunas) */}
-        <div className="lg:col-span-7 bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#1f2125] pb-3">
+        <div className="lg:col-span-7 bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#1c2438] pb-3">
             <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
               <Sparkles size={16} className="text-[#4d8eff]" />
               <span>Personalizar Textos</span>
             </h3>
 
             {/* Abas dos tipos de evento */}
-            <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-[#1f2125]">
+            <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-[#1c2438]">
               <button
                 onClick={() => setActiveTab("approved")}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                  activeTab === "approved" ? "bg-[#2563eb] text-white shadow-sm" : "text-[#8a8f98] hover:text-white"
+                  activeTab === "approved" ? "bg-[#2563eb] text-white shadow-sm" : "text-[#8b93a7] hover:text-white"
                 }`}
               >
                 Aprovada
@@ -581,7 +581,7 @@ export default function NotificationSettingsPage() {
               <button
                 onClick={() => setActiveTab("pending")}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                  activeTab === "pending" ? "bg-[#2563eb] text-white shadow-sm" : "text-[#8a8f98] hover:text-white"
+                  activeTab === "pending" ? "bg-[#2563eb] text-white shadow-sm" : "text-[#8b93a7] hover:text-white"
                 }`}
               >
                 Pendente
@@ -589,7 +589,7 @@ export default function NotificationSettingsPage() {
               <button
                 onClick={() => setActiveTab("abandoned")}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                  activeTab === "abandoned" ? "bg-[#2563eb] text-white shadow-sm" : "text-[#8a8f98] hover:text-white"
+                  activeTab === "abandoned" ? "bg-[#2563eb] text-white shadow-sm" : "text-[#8b93a7] hover:text-white"
                 }`}
               >
                 Abandono
@@ -599,7 +599,7 @@ export default function NotificationSettingsPage() {
 
           {/* Campo Título */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-[#8a8f98]">Título da Notificação</label>
+            <label className="text-[11px] font-semibold text-[#8b93a7]">Título da Notificação</label>
             <input
               ref={titleInputRef}
               type="text"
@@ -611,14 +611,14 @@ export default function NotificationSettingsPage() {
                   [titleKeyForTab(activeTab)]: e.target.value,
                 }))
               }
-              className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
+              className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
               placeholder="Ex: 💰 Venda Aprovada! ({loja})"
             />
           </div>
 
           {/* Campo Corpo / Mensagem */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-[#8a8f98]">Corpo da Notificação</label>
+            <label className="text-[11px] font-semibold text-[#8b93a7]">Corpo da Notificação</label>
             <textarea
               ref={bodyInputRef}
               rows={3}
@@ -630,18 +630,18 @@ export default function NotificationSettingsPage() {
                   [bodyKeyForTab(activeTab)]: e.target.value,
                 }))
               }
-              className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 resize-none"
+              className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 resize-none"
               placeholder="Ex: {cliente_nome} comprou {valor} via {metodo_pagamento}"
             />
           </div>
 
           {/* Variáveis Dinâmicas Disponíveis (Clique para inserir) */}
-          <div className="space-y-2 pt-1 border-t border-[#1f2125]">
+          <div className="space-y-2 pt-1 border-t border-[#1c2438]">
             <div className="flex items-center justify-between">
-              <span className="text-[11.5px] font-semibold text-[#8a8f98]">
+              <span className="text-[11.5px] font-semibold text-[#8b93a7]">
                 Clique para inserir:
               </span>
-              <span className="text-[11.5px] text-[#8a8f98]">
+              <span className="text-[11.5px] text-[#8b93a7]">
                 Campo: <strong className="text-[#4d8eff]">{lastFocusedField === "title" ? "Título" : "Mensagem"}</strong>
               </span>
             </div>
@@ -652,11 +652,11 @@ export default function NotificationSettingsPage() {
                   key={t.tag}
                   type="button"
                   onClick={() => insertTag(t.tag)}
-                  className="text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#4d8eff]/20 border border-[#1f2125] hover:border-[#4d8eff]/40 text-[#4d8eff] font-mono transition-all flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#4d8eff]/20 border border-[#1c2438] hover:border-[#4d8eff]/40 text-[#4d8eff] font-mono transition-all flex items-center gap-1 cursor-pointer"
                   title={t.desc}
                 >
                   <span>{t.tag}</span>
-                  <span className="text-[11px] text-[#6b6f76] hidden sm:inline">({t.label})</span>
+                  <span className="text-[11px] text-[#6b7488] hidden sm:inline">({t.label})</span>
                 </button>
               ))}
             </div>
@@ -664,17 +664,17 @@ export default function NotificationSettingsPage() {
         </div>
 
         {/* Mockup do iPhone: Prévia ao Vivo da Notificação (5 colunas) */}
-        <div className="lg:col-span-5 bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 flex flex-col items-center justify-center">
-          <span className="text-xs font-semibold text-[#8a8f98] mb-4 flex items-center gap-1.5">
+        <div className="lg:col-span-5 bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 flex flex-col items-center justify-center">
+          <span className="text-xs font-semibold text-[#8b93a7] mb-4 flex items-center gap-1.5">
             <Smartphone size={13} className="text-[#4d8eff]" />
             Prévia na Tela do seu iPhone
           </span>
 
           {/* Carcaça simulada do iPhone */}
-          <div className="w-[280px] bg-[#08090a] to-black rounded-[40px] p-3.5 border-4 border-white/[0.12] shadow-2xl relative">
+          <div className="w-[280px] bg-[#070a12] to-black rounded-[40px] p-3.5 border-4 border-white/[0.12] shadow-2xl relative">
             {/* Ilha Dinâmica */}
-            <div className="w-20 h-4 bg-black rounded-full mx-auto mb-4 border border-[#1f2125] flex items-center justify-center">
-              <div className="w-2 h-2 rounded-full bg-[#0f1012] ml-auto mr-1.5"></div>
+            <div className="w-20 h-4 bg-black rounded-full mx-auto mb-4 border border-[#1c2438] flex items-center justify-center">
+              <div className="w-2 h-2 rounded-full bg-[#0d1220] ml-auto mr-1.5"></div>
             </div>
 
             {/* Hora da tela bloqueada */}
@@ -683,22 +683,22 @@ export default function NotificationSettingsPage() {
             </div>
 
             {/* Banner da Notificação iOS estilo Frosted Glass */}
-            <div className="bg-[#16171a]/90 border border-white/[0.12] rounded-xl p-3.5 shadow-2xl space-y-1.5 animate-in fade-in zoom-in-95">
+            <div className="bg-[#141b2d]/90 border border-white/[0.12] rounded-xl p-3.5 shadow-2xl space-y-1.5 animate-in fade-in zoom-in-95">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <div className="w-4 h-4 rounded-md bg-[#2563eb] flex items-center justify-center text-white text-[11px] font-semibold">
                     ⚡
                   </div>
-                  <span className="text-[11.5px] font-semibold text-[#a0a4ab] uppercase tracking-tight">ATM PRO</span>
+                  <span className="text-[11.5px] font-semibold text-[#a3abbd] uppercase tracking-tight">ATM PRO</span>
                 </div>
-                <span className="text-[11px] text-[#8a8f98]">Agora</span>
+                <span className="text-[11px] text-[#8b93a7]">Agora</span>
               </div>
 
               <div className="text-xs font-semibold text-white tracking-tight leading-snug">
                 {simulatedTitle}
               </div>
 
-              <div className="text-[11px] text-[#a0a4ab] leading-tight">
+              <div className="text-[11px] text-[#a3abbd] leading-tight">
                 {simulatedBody}
               </div>
             </div>
@@ -711,16 +711,16 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* CARD 4: Seletor de Sons, Upload Customizado & Feedback */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1f2125] pb-3 gap-2">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1c2438] pb-3 gap-2">
           <div>
             <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
               <Volume2 size={16} className="text-[#ffd60a]" />
               <span>Som da Notificação de Venda</span>
             </h3>
-            <p className="text-xs text-[#8a8f98] mt-0.5">Escolha um dos sons premium ou faça upload do seu próprio áudio</p>
+            <p className="text-xs text-[#8b93a7] mt-0.5">Escolha um dos sons premium ou faça upload do seu próprio áudio</p>
           </div>
-          <span className="text-xs text-[#6b6f76]">Toque em "Ouvir" para testar no seu aparelho</span>
+          <span className="text-xs text-[#6b7488]">Toque em "Ouvir" para testar no seu aparelho</span>
         </div>
 
         {/* Grade de Opções de Som */}
@@ -745,7 +745,7 @@ export default function NotificationSettingsPage() {
               className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                 config.sound === s.id
                   ? "bg-[#4d8eff]/15 border-[#4d8eff]/40 text-white shadow-lg"
-                  : "bg-white/[0.02] border-[#1f2125] text-[#a0a4ab] hover:border-white/[0.12]"
+                  : "bg-white/[0.02] border-[#1c2438] text-[#a3abbd] hover:border-white/[0.12]"
               }`}
             >
               <div>
@@ -754,7 +754,7 @@ export default function NotificationSettingsPage() {
                   {config.sound === s.id && <Check size={16} className="text-[#4d8eff]" />}
                 </div>
                 <div className="text-xs font-semibold truncate">{s.label}</div>
-                <div className="text-[11.5px] text-[#8a8f98] mt-1 leading-tight">{s.desc}</div>
+                <div className="text-[11.5px] text-[#8b93a7] mt-1 leading-tight">{s.desc}</div>
               </div>
 
               <div className="mt-3 flex items-center gap-1.5">
@@ -783,7 +783,7 @@ export default function NotificationSettingsPage() {
                       e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
-                    className="p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#8a8f98] hover:text-white transition-colors"
+                    className="p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#8b93a7] hover:text-white transition-colors"
                   >
                     <Upload size={12} />
                   </button>
@@ -794,9 +794,9 @@ export default function NotificationSettingsPage() {
         </div>
 
         {/* Área de Upload de Som Customizado */}
-        <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1f2125] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-white/[0.02] border border-[#1c2438] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7] shrink-0">
               <Music size={18} />
             </div>
             <div>
@@ -806,7 +806,7 @@ export default function NotificationSettingsPage() {
                   <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-[#3ccf7a]/20 text-[#3ccf7a] font-mono">Ativo</span>
                 )}
               </div>
-              <p className="text-[11px] text-[#8a8f98] mt-0.5">
+              <p className="text-[11px] text-[#8b93a7] mt-0.5">
                 {config.custom_sound_url
                   ? `Arquivo ativo: ${config.custom_sound_name || "som-personalizado.mp3"}`
                   : "Envie qualquer arquivo de áudio (.mp3, .wav, .m4a) de até 2MB para tocar nas suas vendas"}
@@ -826,7 +826,7 @@ export default function NotificationSettingsPage() {
 
             <label
               htmlFor="custom-audio-upload"
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1f2125] text-[#e6e7ea] flex items-center gap-1.5 flex-1 sm:flex-none justify-center cursor-pointer select-none transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1c2438] text-[#e6e7ea] flex items-center gap-1.5 flex-1 sm:flex-none justify-center cursor-pointer select-none transition-all ${
                 uploadingSound ? "opacity-50 pointer-events-none" : ""
               }`}
             >
@@ -855,7 +855,7 @@ export default function NotificationSettingsPage() {
                       custom_sound_name: null as any,
                     }));
                   }}
-                  className="p-2 rounded-xl text-[#8a8f98] hover:text-[#f2555a] hover:bg-[#f2555a]/10 transition-colors"
+                  className="p-2 rounded-xl text-[#8b93a7] hover:text-[#f2555a] hover:bg-[#f2555a]/10 transition-colors"
                 >
                   <Trash2 size={13} />
                 </button>
@@ -873,7 +873,7 @@ export default function NotificationSettingsPage() {
             <div className="text-xs font-semibold text-[#4d8eff] flex items-center gap-1.5">
               <span>🍎 Dica para Usuários de iPhone (iOS):</span>
             </div>
-            <p className="text-[11.5px] text-[#8a8f98] leading-relaxed">
+            <p className="text-[11.5px] text-[#8b93a7] leading-relaxed">
               Para que o som toque com o celular bloqueado no bolso, certifique-se de que a <strong className="text-[#e6e7ea]">chave física lateral do iPhone (modo silencioso)</strong> não esteja com a tarjinha laranja aparente e que o modo <strong className="text-[#e6e7ea]">Foco / Não Perturbe</strong> esteja desativado.
             </p>
           </div>
@@ -881,7 +881,7 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* CARD 5: Filtros Avançados & Modo Não Perturbe */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
         <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
           <Moon size={16} className="text-[#bf5af2]" />
           <span>Filtros & Horários de Silêncio</span>
@@ -895,18 +895,18 @@ export default function NotificationSettingsPage() {
               <span>Notificar apenas vendas acima de:</span>
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b6f76] text-xs font-mono">R$</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488] text-xs font-mono">R$</span>
               <input
                 type="number"
                 min="0"
                 step="10"
                 value={config.min_value}
                 onChange={(e) => setConfig((p) => ({ ...p, min_value: Number(e.target.value) || 0 }))}
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
                 placeholder="0 = Notificar todas as vendas"
               />
             </div>
-            <span className="text-[11.5px] text-[#6b6f76]">Deixe R$ 0 para receber alertas de todos os valores.</span>
+            <span className="text-[11.5px] text-[#6b7488]">Deixe R$ 0 para receber alertas de todos os valores.</span>
           </div>
 
           {/* Modo Não Perturbe */}
@@ -927,27 +927,27 @@ export default function NotificationSettingsPage() {
             {config.quiet_hours_enabled && (
               <div className="flex items-center gap-2 pt-1 animate-in fade-in">
                 <div className="flex-1">
-                  <span className="text-[11.5px] text-[#8a8f98] block mb-1">Início:</span>
+                  <span className="text-[11.5px] text-[#8b93a7] block mb-1">Início:</span>
                   <input
                     type="time"
                     value={config.quiet_hours_start}
                     onChange={(e) => setConfig((p) => ({ ...p, quiet_hours_start: e.target.value }))}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
+                    className="w-full px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
                   />
                 </div>
-                <span className="text-[#6b6f76] text-xs pt-4">até</span>
+                <span className="text-[#6b7488] text-xs pt-4">até</span>
                 <div className="flex-1">
-                  <span className="text-[11.5px] text-[#8a8f98] block mb-1">Fim:</span>
+                  <span className="text-[11.5px] text-[#8b93a7] block mb-1">Fim:</span>
                   <input
                     type="time"
                     value={config.quiet_hours_end}
                     onChange={(e) => setConfig((p) => ({ ...p, quiet_hours_end: e.target.value }))}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#1f2125] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
+                    className="w-full px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#1c2438] text-xs font-mono text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40"
                   />
                 </div>
               </div>
             )}
-            <span className="text-[11.5px] text-[#6b6f76] block">
+            <span className="text-[11.5px] text-[#6b7488] block">
               Silencia as notificações durante a madrugada (Horário de Brasília).
             </span>
           </div>
@@ -955,7 +955,7 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* Barra Inferior com Botão de Salvar */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1f2125]">
+      <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1c2438]">
         <button
           onClick={handleSaveConfig}
           disabled={saving}

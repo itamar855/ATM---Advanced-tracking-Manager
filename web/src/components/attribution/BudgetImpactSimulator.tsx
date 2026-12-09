@@ -32,7 +32,7 @@ export function BudgetImpactSimulator({
     : 0;
 
   return (
-    <div className="bg-[#0f1012]/40 border border-[#23252a] rounded-xl p-5 mb-6">
+    <div className="bg-[#0d1220]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center gap-2 mb-2">
         <Calculator className="w-5 h-5 text-indigo-400" />
         <h3 className="text-base font-semibold text-white">Simulador de Impacto no Orçamento</h3>
@@ -45,14 +45,14 @@ export function BudgetImpactSimulator({
         Simule como o faturamento pode reagir se você ajustar o orçamento mantendo a eficiência atual da atribuição.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#08090a]/80 border border-[#23252a] p-4 rounded-lg">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#070a12]/80 border border-[#23252a] p-4 rounded-lg">
         {/* Controls */}
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1">
               Orçamento atual no período
             </label>
-            <div className="text-sm font-semibold text-white bg-[#0f1012] px-3 py-2 rounded border border-[#23252a]">
+            <div className="text-sm font-semibold text-white bg-[#0d1220] px-3 py-2 rounded border border-[#23252a]">
               {currencySymbol} {currentSpend.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
           </div>
@@ -68,7 +68,7 @@ export function BudgetImpactSimulator({
               step={50}
               value={newSpend}
               onChange={(e) => setNewSpend(Number(e.target.value))}
-              className="w-full h-2 bg-[#0f1012] rounded-lg appearance-none cursor-pointer accent-indigo-500"
+              className="w-full h-2 bg-[#0d1220] rounded-lg appearance-none cursor-pointer accent-indigo-500"
             />
             <div className="flex justify-between text-[11.5px] text-slate-500 mt-1">
               <span>{currencySymbol} {Math.max(100, Math.round(currentSpend * 0.5))}</span>
@@ -78,7 +78,7 @@ export function BudgetImpactSimulator({
         </div>
 
         {/* Projected Outcome */}
-        <div className="flex flex-col justify-between bg-[#0f1012] border border-[#23252a] p-4 rounded-lg">
+        <div className="flex flex-col justify-between bg-[#0d1220] border border-[#23252a] p-4 rounded-lg">
           <div>
             <span className="text-xs font-medium text-slate-400">Projeção Estimada</span>
             <div className="mt-2 space-y-2">

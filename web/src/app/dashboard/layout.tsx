@@ -9,7 +9,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-[#08090a]">
+    <div className="flex min-h-screen">
       <Sidebar />
       <div className="flex-1 ml-0 md:ml-[var(--sidebar-width)] transition-all duration-300 min-w-0">
         <Header />

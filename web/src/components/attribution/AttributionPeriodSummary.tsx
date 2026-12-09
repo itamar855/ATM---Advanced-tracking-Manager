@@ -25,20 +25,20 @@ export function AttributionPeriodSummary({
 
   if (loading) {
     return (
-      <div className="bg-[#0f1012] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-3">
-        <div className="h-4 w-40 bg-[#16171a] rounded" />
+      <div className="bg-[#0d1220] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-3">
+        <div className="h-4 w-40 bg-[#141b2d] rounded" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="h-14 bg-[#16171a] rounded-lg" />
-          <div className="h-14 bg-[#16171a] rounded-lg" />
-          <div className="h-14 bg-[#16171a] rounded-lg" />
-          <div className="h-14 bg-[#16171a] rounded-lg" />
+          <div className="h-14 bg-[#141b2d] rounded-lg" />
+          <div className="h-14 bg-[#141b2d] rounded-lg" />
+          <div className="h-14 bg-[#141b2d] rounded-lg" />
+          <div className="h-14 bg-[#141b2d] rounded-lg" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className=" bg-[#0f1012] border border-purple-500/30 rounded-xl p-4 shadow-xl relative overflow-hidden">
+    <div className=" bg-[#0d1220] border border-purple-500/30 rounded-xl p-4 shadow-xl relative overflow-hidden">
       {/* Elemento estético de fundo */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/5 rounded-full hidden pointer-events-none" />
 
@@ -63,7 +63,7 @@ export function AttributionPeriodSummary({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* 1. Faturamento Atribuído */}
-        <div className="bg-[#0f1012]/90 border border-[#1f2125] rounded-lg p-3 flex items-center gap-3">
+        <div className="bg-[#0d1220]/90 border border-[#1c2438] rounded-lg p-3 flex items-center gap-3">
           <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
             <DollarSign size={18} />
           </div>
@@ -78,7 +78,7 @@ export function AttributionPeriodSummary({
         </div>
 
         {/* 2. Investimento em Anúncios */}
-        <div className="bg-[#0f1012]/90 border border-[#1f2125] rounded-lg p-3 flex items-center gap-3">
+        <div className="bg-[#0d1220]/90 border border-[#1c2438] rounded-lg p-3 flex items-center gap-3">
           <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 shrink-0">
             <Wallet size={18} />
           </div>
@@ -93,7 +93,7 @@ export function AttributionPeriodSummary({
         </div>
 
         {/* 3. ROAS Real */}
-        <div className="bg-[#0f1012]/90 border border-[#1f2125] rounded-lg p-3 flex items-center gap-3">
+        <div className="bg-[#0d1220]/90 border border-[#1c2438] rounded-lg p-3 flex items-center gap-3">
           <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0">
             <TrendingUp size={18} />
           </div>
@@ -108,7 +108,7 @@ export function AttributionPeriodSummary({
         </div>
 
         {/* 4. Melhor Campanha */}
-        <div className="bg-[#0f1012]/90 border border-[#1f2125] rounded-lg p-3 flex items-center gap-3">
+        <div className="bg-[#0d1220]/90 border border-[#1c2438] rounded-lg p-3 flex items-center gap-3">
           <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 shrink-0">
             <Trophy size={18} />
           </div>

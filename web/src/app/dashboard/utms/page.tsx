@@ -180,17 +180,17 @@ export default function UtmBuilderPage() {
           <Tag size={20} className="text-[#4d8eff]" />
           Construtor de UTMs
         </h1>
-        <p className="text-[13px] text-[#8a8f98] mt-1">
+        <p className="text-[13px] text-[#8b93a7] mt-1">
           Gere links rastreáveis para campanhas de Meta Ads, Google, e-mail e outras fontes de tráfego.
         </p>
       </div>
 
       {/* Form Principal */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-5">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-5">
         {/* URL Base + Templates */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-[11px] font-semibold text-[#8a8f98]">
+            <label className="text-[11px] font-semibold text-[#8b93a7]">
               URL de Destino <span className="text-[#f2555a]">*</span>
             </label>
             <div className="relative">
@@ -204,15 +204,15 @@ export default function UtmBuilderPage() {
               </button>
 
               {showTemplates && (
-                <div className="absolute right-0 top-7 z-50 w-72 bg-[#0f1012] border border-[#1f2125] rounded-xl shadow-[0_24px_64px_rgba(0,0,0,0.7)] overflow-hidden">
+                <div className="absolute right-0 top-7 z-50 w-72 bg-[#0d1220] border border-[#1c2438] rounded-xl shadow-[0_24px_64px_rgba(0,0,0,0.7)] overflow-hidden">
                   {META_TEMPLATES.map((tpl) => (
                     <button
                       key={tpl.label}
                       onClick={() => applyTemplate(tpl)}
-                      className="w-full text-left px-4 py-3 text-xs hover:bg-white/[0.04] transition-colors border-b border-[#1f2125] last:border-0"
+                      className="w-full text-left px-4 py-3 text-xs hover:bg-white/[0.04] transition-colors border-b border-[#1c2438] last:border-0"
                     >
                       <p className="font-semibold text-[#e6e7ea]">{tpl.label}</p>
-                      <p className="text-[11px] text-[#8a8f98] mt-0.5 truncate font-mono">
+                      <p className="text-[11px] text-[#8b93a7] mt-0.5 truncate font-mono">
                         source={tpl.source} · medium={tpl.medium}
                       </p>
                     </button>
@@ -222,13 +222,13 @@ export default function UtmBuilderPage() {
             </div>
           </div>
           <div className="relative">
-            <Link2 size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b6f76]" />
+            <Link2 size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7488]" />
             <input
               type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://suaoferta.com/produto"
-              className="w-full bg-white/[0.04] border border-[#1f2125] rounded-xl pl-9 pr-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+              className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl pl-9 pr-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
             />
           </div>
         </div>
@@ -242,30 +242,30 @@ export default function UtmBuilderPage() {
             { label: "utm_content", desc: "Criativo", value: content, setter: setContent, placeholder: "{{ad.id}}" },
           ].map(({ label, desc, value, setter, placeholder }) => (
             <div key={label} className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-[#8a8f98] flex items-center gap-1">
+              <label className="text-[11px] font-semibold text-[#8b93a7] flex items-center gap-1">
                 <code className="text-[#4d8eff] font-mono lowercase">{label}</code>
-                <span className="text-[#6b6f76] normal-case font-normal">— {desc}</span>
+                <span className="text-[#6b7488] normal-case font-normal">— {desc}</span>
               </label>
               <input
                 type="text"
                 value={value}
                 onChange={(e) => setter(e.target.value)}
                 placeholder={placeholder}
-                className="w-full bg-white/[0.04] border border-[#1f2125] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+                className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
               />
             </div>
           ))}
           <div className="space-y-1.5 sm:col-span-2">
-            <label className="text-[11px] font-semibold text-[#8a8f98] flex items-center gap-1">
+            <label className="text-[11px] font-semibold text-[#8b93a7] flex items-center gap-1">
               <code className="text-[#4d8eff] font-mono lowercase">utm_term</code>
-              <span className="text-[#6b6f76] normal-case font-normal">— Palavra-chave (opcional)</span>
+              <span className="text-[#6b7488] normal-case font-normal">— Palavra-chave (opcional)</span>
             </label>
             <input
               type="text"
               value={term}
               onChange={(e) => setTerm(e.target.value)}
               placeholder="{{adset.id}} ou palavra-chave do Google"
-              className="w-full bg-white/[0.04] border border-[#1f2125] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b6f76] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
+              className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b7488] focus:outline-none focus:border-[#4d8eff]/40 transition-colors"
             />
           </div>
         </div>
@@ -273,10 +273,10 @@ export default function UtmBuilderPage() {
         {/* Preview do Link */}
         {finalUrl && (
           <div className="space-y-2 pt-1">
-            <label className="text-[11px] font-semibold text-[#8a8f98]">
+            <label className="text-[11px] font-semibold text-[#8b93a7]">
               Link Final Gerado
             </label>
-            <div className="bg-white/[0.03] border border-[#1f2125] rounded-xl p-4 flex items-center gap-3">
+            <div className="bg-white/[0.03] border border-[#1c2438] rounded-xl p-4 flex items-center gap-3">
               <code className="flex-1 text-xs text-[#3ccf7a] break-all leading-relaxed font-mono">
                 {finalUrl}
               </code>
@@ -285,7 +285,7 @@ export default function UtmBuilderPage() {
                   href={finalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition-colors"
+                  className="p-2 rounded-xl text-[#8b93a7] hover:text-white hover:bg-white/[0.06] transition-colors"
                   title="Abrir link"
                 >
                   <ExternalLink size={14} />
@@ -313,7 +313,7 @@ export default function UtmBuilderPage() {
               setUrl(""); setSource("facebook"); setMedium("cpc");
               setCampaign(""); setContent(""); setTerm("");
             }}
-            className="flex items-center gap-1.5 text-xs text-[#8a8f98] hover:text-[#a0a4ab] transition-colors"
+            className="flex items-center gap-1.5 text-xs text-[#8b93a7] hover:text-[#a3abbd] transition-colors"
           >
             <RefreshCw size={12} />
             Limpar campos
@@ -322,12 +322,12 @@ export default function UtmBuilderPage() {
       </div>
 
       {/* Guia de variáveis dinâmicas */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-3.5">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-3.5">
         <h3 className="text-sm font-semibold text-white flex items-center gap-2">
           <Sparkles size={15} className="text-[#4d8eff]" />
           Variáveis Dinâmicas do Meta Ads
         </h3>
-        <p className="text-[12.5px] text-[#8a8f98]">
+        <p className="text-[12.5px] text-[#8b93a7]">
           O Facebook substitui automaticamente essas variáveis ao publicar o anúncio.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
@@ -343,12 +343,12 @@ export default function UtmBuilderPage() {
           ].map(({ var: v, desc }) => (
             <div
               key={v}
-              className="p-3 rounded-xl bg-white/[0.03] border border-[#1f2125] space-y-1 cursor-pointer hover:border-[#4d8eff]/40 transition-colors"
+              className="p-3 rounded-xl bg-white/[0.03] border border-[#1c2438] space-y-1 cursor-pointer hover:border-[#4d8eff]/40 transition-colors"
               onClick={() => navigator.clipboard.writeText(v)}
               title="Clique para copiar"
             >
               <code className="text-[11.5px] font-mono text-[#4d8eff] block">{v}</code>
-              <p className="text-[11.5px] text-[#6b6f76]">{desc}</p>
+              <p className="text-[11.5px] text-[#6b7488]">{desc}</p>
             </div>
           ))}
         </div>
@@ -356,15 +356,15 @@ export default function UtmBuilderPage() {
 
       {/* Histórico */}
       {history.length > 0 && (
-        <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Clock size={15} className="text-[#8a8f98]" />
+              <Clock size={15} className="text-[#8b93a7]" />
               Histórico de Links ({history.length})
             </h3>
             <button
               onClick={clearHistory}
-              className="flex items-center gap-1 text-xs text-[#8a8f98] hover:text-[#f2555a] transition-colors"
+              className="flex items-center gap-1 text-xs text-[#8b93a7] hover:text-[#f2555a] transition-colors"
             >
               <Trash2 size={12} />
               Limpar
@@ -375,27 +375,27 @@ export default function UtmBuilderPage() {
               <div
                 key={entry.id}
                 onClick={() => loadFromHistory(entry)}
-                className="p-3.5 rounded-xl bg-white/[0.02] border border-[#1f2125] cursor-pointer hover:border-white/[0.12] transition-all group"
+                className="p-3.5 rounded-xl bg-white/[0.02] border border-[#1c2438] cursor-pointer hover:border-white/[0.12] transition-all group"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-[#a0a4ab] truncate font-mono">
+                    <p className="text-xs text-[#a3abbd] truncate font-mono">
                       {entry.finalUrl}
                     </p>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-[11.5px] text-[#4d8eff] font-semibold">{entry.source}</span>
-                      <span className="text-[11.5px] text-[#6b6f76]">·</span>
-                      <span className="text-[11.5px] text-[#8a8f98]">{entry.medium}</span>
+                      <span className="text-[11.5px] text-[#6b7488]">·</span>
+                      <span className="text-[11.5px] text-[#8b93a7]">{entry.medium}</span>
                       {entry.campaign && (
                         <>
-                          <span className="text-[11.5px] text-[#6b6f76]">·</span>
-                          <span className="text-[11.5px] text-[#8a8f98] truncate max-w-[140px]">{entry.campaign}</span>
+                          <span className="text-[11.5px] text-[#6b7488]">·</span>
+                          <span className="text-[11.5px] text-[#8b93a7] truncate max-w-[140px]">{entry.campaign}</span>
                         </>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[11.5px] text-[#6b6f76]">
+                    <span className="text-[11.5px] text-[#6b7488]">
                       {new Date(entry.createdAt).toLocaleString("pt-BR", {
                         day: "2-digit", month: "2-digit",
                         hour: "2-digit", minute: "2-digit",
@@ -406,7 +406,7 @@ export default function UtmBuilderPage() {
                         e.stopPropagation();
                         await navigator.clipboard.writeText(entry.finalUrl);
                       }}
-                      className="p-1 rounded-lg text-[#8a8f98] hover:text-white opacity-0 group-hover:opacity-100 transition-all"
+                      className="p-1 rounded-lg text-[#8b93a7] hover:text-white opacity-0 group-hover:opacity-100 transition-all"
                       title="Copiar"
                     >
                       <Copy size={12} />

@@ -119,7 +119,7 @@ export default function HealthPage() {
             <ShieldCheck size={22} className="text-[#4d8eff]" />
             Meta Account Trust & Health Score
           </h1>
-          <p className="text-[13px] text-[#8a8f98] mt-1">
+          <p className="text-[13px] text-[#8b93a7] mt-1">
             Diagnóstico de reputação interna da conta, risco de restrição e qualidade de leilão
           </p>
         </div>
@@ -127,9 +127,9 @@ export default function HealthPage() {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1f2125] text-[#e6e7ea] transition-all flex items-center gap-1.5 disabled:opacity-50"
+            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] border border-[#1c2438] text-[#e6e7ea] transition-all flex items-center gap-1.5 disabled:opacity-50"
           >
-            <RefreshCw size={12} className={refreshing ? "animate-spin text-[#4d8eff]" : "text-[#8a8f98]"} />
+            <RefreshCw size={12} className={refreshing ? "animate-spin text-[#4d8eff]" : "text-[#8b93a7]"} />
             Reanalisar Conta
           </button>
         )}
@@ -150,29 +150,29 @@ export default function HealthPage() {
       )}
 
       {/* Seletor de Conta de Anúncio — multi-conta */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
             <Database size={18} />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-[#e6e7ea]">
               Conta de Anúncio Analisada
             </h3>
-            <p className="text-[12px] text-[#8a8f98]">
+            <p className="text-[12px] text-[#8b93a7]">
               Selecione qual conta analisar — cada conta tem seu próprio Tier e Trust Score
             </p>
           </div>
         </div>
 
         {loadingAccounts ? (
-          <div className="flex items-center gap-2 text-xs text-[#8a8f98]">
+          <div className="flex items-center gap-2 text-xs text-[#8b93a7]">
             <Loader2 size={13} className="animate-spin text-[#4d8eff]" />
             Carregando contas conectadas...
           </div>
         ) : availableAccounts.length > 0 ? (
           <div className="max-w-md space-y-2">
-            <label className="block text-[11px] font-semibold text-[#8a8f98]">
+            <label className="block text-[11px] font-semibold text-[#8b93a7]">
               Escolher Conta de Anúncio ({availableAccounts.length} disponível{availableAccounts.length !== 1 ? "is" : ""})
             </label>
             <div className="relative">
@@ -180,19 +180,19 @@ export default function HealthPage() {
                 value={selectedAccountId}
                 onChange={(e) => setSelectedAccountId(e.target.value)}
                 disabled={refreshing}
-                className="w-full bg-white/[0.04] border border-[#1f2125] rounded-xl px-3.5 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 transition-colors cursor-pointer appearance-none pr-8"
+                className="w-full bg-white/[0.04] border border-[#1c2438] rounded-xl px-3.5 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#4d8eff]/40 transition-colors cursor-pointer appearance-none pr-8"
               >
-                <option value="" className="bg-[#0f1012]">Selecione uma conta...</option>
+                <option value="" className="bg-[#0d1220]">Selecione uma conta...</option>
                 {availableAccounts.map((accId) => (
-                  <option key={accId} value={accId} className="bg-[#0f1012]">
+                  <option key={accId} value={accId} className="bg-[#0d1220]">
                     {accId}
                   </option>
                 ))}
               </select>
-              <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b6f76] pointer-events-none" />
+              <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b7488] pointer-events-none" />
             </div>
             {healthData && (
-              <p className="text-[11.5px] text-[#8a8f98]">
+              <p className="text-[11.5px] text-[#8b93a7]">
                 Analisando:{" "}
                 <span className="font-semibold text-[#4d8eff]">
                   {healthData.ad_account_name} ({healthData.ad_account_id})
@@ -201,8 +201,8 @@ export default function HealthPage() {
             )}
           </div>
         ) : (
-          <div className="p-4 rounded-xl bg-white/[0.03] border border-[#1f2125]">
-            <p className="text-xs text-[#8a8f98] leading-relaxed">
+          <div className="p-4 rounded-xl bg-white/[0.03] border border-[#1c2438]">
+            <p className="text-xs text-[#8b93a7] leading-relaxed">
               Nenhuma conta de anúncios conectada encontrada. Acesse a página de{" "}
               <a href="/dashboard/settings/integrations" className="font-semibold text-[#4d8eff] hover:underline">
                 Integrações
@@ -218,8 +218,8 @@ export default function HealthPage() {
         <>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Left: Overall Trust Gauge */}
-            <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 flex flex-col items-center justify-center col-span-1 text-center">
-              <span className="text-[11px] font-semibold text-[#8a8f98] mb-3">
+            <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 flex flex-col items-center justify-center col-span-1 text-center">
+              <span className="text-[11px] font-semibold text-[#8b93a7] mb-3">
                 Trust Score Global
               </span>
               <HealthGauge score={healthData.trust_score} size="lg" />
@@ -247,14 +247,14 @@ export default function HealthPage() {
                   </div>
                 )}
 
-                <p className="text-[11px] text-[#6b6f76] font-mono">
+                <p className="text-[11px] text-[#6b7488] font-mono">
                   Conta: {healthData.ad_account_id}
                 </p>
               </div>
             </div>
 
             {/* Right: 4 Core Pillars */}
-            <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 col-span-2 space-y-4">
+            <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 col-span-2 space-y-4">
               <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
                 <Sparkles size={16} className="text-[#4d8eff]" />
                 Os 4 Pilares de Reputação da Meta
@@ -295,11 +295,11 @@ export default function HealthPage() {
 
           {/* Trust Tier Sinais */}
           {healthData.tier_signals && healthData.tier_signals.length > 0 && (
-            <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+            <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
                 <TrendingUp size={16} className="text-[#4d8eff]" />
                 Sinais Usados para Inferir o Trust Tier
-                <span className="text-[11px] font-normal text-[#8a8f98] ml-1">
+                <span className="text-[11px] font-normal text-[#8b93a7] ml-1">
                   (Meta não expõe o Tier — inferido por 5 sinais reais)
                 </span>
               </h3>
@@ -307,9 +307,9 @@ export default function HealthPage() {
                 {healthData.tier_signals.map((s: any) => (
                   <div
                     key={s.label}
-                    className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125] space-y-2"
+                    className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438] space-y-2"
                   >
-                    <p className="text-[11.5px] font-semibold text-[#8a8f98] leading-tight">
+                    <p className="text-[11.5px] font-semibold text-[#8b93a7] leading-tight">
                       {s.label}
                     </p>
                     <p className="text-xs font-semibold text-[#e6e7ea]">{s.value}</p>
@@ -319,7 +319,7 @@ export default function HealthPage() {
                         style={{ width: `${Math.round((s.points / s.max) * 100)}%` }}
                       />
                     </div>
-                    <p className="text-[11.5px] text-[#6b6f76] text-right">
+                    <p className="text-[11.5px] text-[#6b7488] text-right">
                       {s.points}/{s.max} pts
                     </p>
                   </div>
@@ -330,7 +330,7 @@ export default function HealthPage() {
 
           {/* Risks & Recommendations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+            <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-[#3ccf7a]" />
                 Recomendações para Blindagem da Conta
@@ -339,7 +339,7 @@ export default function HealthPage() {
                 {healthData.recommendations.map((rec: string, idx: number) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-[#1f2125] text-xs text-[#a0a4ab]"
+                    className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-[#1c2438] text-xs text-[#a3abbd]"
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-1.5 shrink-0" />
                     <span className="leading-relaxed">{rec}</span>
@@ -348,7 +348,7 @@ export default function HealthPage() {
               </div>
             </div>
 
-            <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 space-y-4">
+            <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
                 <AlertTriangle size={16} className="text-[#ffd60a]" />
                 Alertas e Riscos de Penalidade
@@ -366,12 +366,12 @@ export default function HealthPage() {
                   ))}
                 </div>
               ) : (
-                <div className="p-6 rounded-xl bg-white/[0.02] border border-[#1f2125] text-center space-y-2">
+                <div className="p-6 rounded-xl bg-white/[0.02] border border-[#1c2438] text-center space-y-2">
                   <CheckCircle2 size={24} className="text-[#3ccf7a] mx-auto" />
                   <p className="text-xs font-semibold text-[#e6e7ea]">
                     Nenhum risco crítico detectado
                   </p>
-                  <p className="text-[11.5px] text-[#8a8f98]">
+                  <p className="text-[11.5px] text-[#8b93a7]">
                     Sua conta de anúncio opera dentro dos limites ideais de conformidade da Meta.
                   </p>
                 </div>
@@ -380,10 +380,10 @@ export default function HealthPage() {
           </div>
         </>
       ) : !apiError ? (
-        <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-8 text-center space-y-3">
+        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-8 text-center space-y-3">
           <Info size={30} className="text-[#4d8eff] mx-auto" />
           <h3 className="text-sm font-semibold text-[#e6e7ea]">Nenhum diagnóstico gerado ainda</h3>
-          <p className="text-xs text-[#8a8f98] max-w-sm mx-auto">
+          <p className="text-xs text-[#8b93a7] max-w-sm mx-auto">
             {availableAccounts.length > 0
               ? "Selecione uma conta de anúncios acima para rodar a primeira análise de pontuação e saúde da conta."
               : "Conecte sua conta do Facebook em Integrações para iniciar o diagnóstico."}
@@ -423,7 +423,7 @@ function PillarCard({
   status: "good" | "warning" | "danger";
 }) {
   return (
-    <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1f2125] flex flex-col justify-between space-y-2">
+    <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#1c2438] flex flex-col justify-between space-y-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           {icon}
@@ -439,7 +439,7 @@ function PillarCard({
           {score}
         </span>
       </div>
-      <p className="text-[11.5px] text-[#8a8f98] leading-relaxed">{description}</p>
+      <p className="text-[11.5px] text-[#8b93a7] leading-relaxed">{description}</p>
     </div>
   );
 }

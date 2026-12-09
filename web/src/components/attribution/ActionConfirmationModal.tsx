@@ -76,11 +76,11 @@ export function ActionConfirmationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 fade-in">
-      <div className="bg-[#0f1012] border border-purple-500/40 rounded-xl max-w-xl w-full p-6 shadow-2xl space-y-5 relative text-zinc-100 max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#0d1220] border border-purple-500/40 rounded-xl max-w-xl w-full p-6 shadow-2xl space-y-5 relative text-zinc-100 max-h-[90vh] overflow-y-auto">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-[#16171a] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-[#141b2d] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -116,21 +116,21 @@ export function ActionConfirmationModal({
         )}
 
         {/* Detalhes da Proposta vinda do Backend */}
-        <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3">
-          <div className="flex items-center justify-between text-xs border-b border-[#1f2125] pb-2">
+        <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs border-b border-[#1c2438] pb-2">
             <span className="text-zinc-400">Campanha Alvo:</span>
             <strong className="text-white font-semibold truncate max-w-[260px]">{action.campaignName}</strong>
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="bg-[#08090a] p-2.5 rounded border border-[#23252a]">
+            <div className="bg-[#070a12] p-2.5 rounded border border-[#23252a]">
               <span className="text-[11.5px] text-zinc-400 block font-medium">Orçamento Atual:</span>
               <span className="text-sm num font-semibold text-slate-300">
                 {currencySymbol} {prevVal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/dia
               </span>
             </div>
 
-            <div className="bg-[#08090a] p-2.5 rounded border border-purple-500/30">
+            <div className="bg-[#070a12] p-2.5 rounded border border-purple-500/30">
               <span className="text-[11.5px] text-purple-300 block font-medium">Proposta ATM (+{percentDiff}%):</span>
               <span className="text-sm num font-semibold text-purple-300">
                 {currencySymbol} {targetVal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/dia
@@ -157,7 +157,7 @@ export function ActionConfirmationModal({
         />
 
         {/* Painel Amigável de Guardrails de Segurança */}
-        <div className="bg-[#08090a]/90 border border-[#23252a] rounded-lg p-3 space-y-2 text-xs">
+        <div className="bg-[#070a12]/90 border border-[#23252a] rounded-lg p-3 space-y-2 text-xs">
           <div className="flex items-center gap-2 font-semibold text-indigo-300">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>Proteções Ativas da Conta</span>
@@ -186,7 +186,7 @@ export function ActionConfirmationModal({
               type="button"
               onClick={handleRejectAction}
               disabled={isSubmitting}
-              className="px-4 py-2.5 rounded-lg border border-[#1f2125] text-zinc-400 hover:text-white hover:bg-[#16171a] text-xs font-semibold transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-lg border border-[#1c2438] text-zinc-400 hover:text-white hover:bg-[#141b2d] text-xs font-semibold transition-all cursor-pointer"
             >
               Descartar recomendação
             </button>
@@ -208,7 +208,7 @@ export function ActionConfirmationModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-[#16171a] hover:bg-zinc-700 text-white text-xs font-semibold transition-all cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#141b2d] hover:bg-zinc-700 text-white text-xs font-semibold transition-all cursor-pointer"
             >
               Fechar
             </button>

@@ -108,15 +108,15 @@ export default function BillingPage() {
         <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
           Assinatura e Plano
         </h1>
-        <p className="text-[13px] text-[#8a8f98] mt-1">
+        <p className="text-[13px] text-[#8b93a7] mt-1">
           Gerencie seu plano de assinatura e faturamento no Mercado Pago
         </p>
       </div>
 
       {/* Current plan card */}
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-9 h-9 rounded-lg bg-[#16171a] border border-[#1f2125] flex items-center justify-center text-[#8a8f98]">
+          <div className="w-9 h-9 rounded-lg bg-[#141b2d] border border-[#1c2438] flex items-center justify-center text-[#8b93a7]">
             <CreditCard size={22} />
           </div>
           <div>
@@ -124,7 +124,7 @@ export default function BillingPage() {
               Plano Atual:{" "}
               <span className="text-[#4d8eff] capitalize font-semibold">{currentPlan}</span>
             </h3>
-            <p className="text-xs text-[#8a8f98] mt-0.5">
+            <p className="text-xs text-[#8b93a7] mt-0.5">
               Seu plano é renovado mensalmente de forma automática.
             </p>
           </div>
@@ -146,8 +146,8 @@ export default function BillingPage() {
           return (
             <div
               key={plan.name}
-              className={`bg-[#0f1012] border rounded-xl p-7 flex flex-col justify-between relative transition-all ${
-                plan.popular ? "border-[#4d8eff]/40 bg-[#0f1012]" : "border-[#1f2125]"
+              className={`bg-[#0d1220] border rounded-xl p-7 flex flex-col justify-between relative transition-all ${
+                plan.popular ? "border-[#4d8eff]/40 bg-[#0d1220]" : "border-[#1c2438]"
               }`}
             >
               {plan.popular && (
@@ -159,18 +159,18 @@ export default function BillingPage() {
 
               <div>
                 <h3 className="text-base font-semibold text-white tracking-tight">{plan.name}</h3>
-                <p className="text-xs text-[#8a8f98] mt-1">{plan.limit}</p>
+                <p className="text-xs text-[#8b93a7] mt-1">{plan.limit}</p>
 
                 <div className="mt-5 flex items-baseline">
                   <span className="text-3xl font-semibold text-white tracking-tight">
                     {formatCurrency(plan.price)}
                   </span>
-                  <span className="text-xs text-[#8a8f98] ml-1.5">/mês</span>
+                  <span className="text-xs text-[#8b93a7] ml-1.5">/mês</span>
                 </div>
 
                 <ul className="mt-6 space-y-3">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-xs text-[#a0a4ab]">
+                    <li key={feature} className="flex items-start gap-2.5 text-xs text-[#a3abbd]">
                       <CheckCircle2 size={14} className="text-[#3ccf7a] shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{feature}</span>
                     </li>
@@ -185,7 +185,7 @@ export default function BillingPage() {
                   className={`w-full py-2.5 text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-all ${
                     plan.popular
                       ? "bg-[#2563eb] hover:bg-[#1d4ed8] text-white"
-                      : "bg-white/[0.06] hover:bg-white/[0.1] text-[#e6e7ea] border border-[#1f2125]"
+                      : "bg-white/[0.06] hover:bg-white/[0.1] text-[#e6e7ea] border border-[#1c2438]"
                   } disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                   {loading ? (

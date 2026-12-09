@@ -235,7 +235,7 @@ export default function DashboardResumoPage() {
             <option key={acc.id} value={acc.id}>{acc.name}</option>
           ))}
         </select>
-        {loading && <span className="text-[12px] text-[#6b6f76]">Carregando…</span>}
+        {loading && <span className="text-[12px] text-[#6b7488]">Carregando…</span>}
       </div>
 
       {/* KPIs principais */}
@@ -292,10 +292,10 @@ export default function DashboardResumoPage() {
                 const offset = Math.max(0, ((acc - w.value) / wfMax) * 100);
                 const width = Math.min(100, (w.value / wfMax) * 100);
                 acc -= w.value;
-                return <WaterRow key={w.label} label={w.label} value={`− ${fmt(w.value)}`} width={width} offset={offset} color="#5b5f68" muted />;
+                return <WaterRow key={w.label} label={w.label} value={`− ${fmt(w.value)}`} width={width} offset={offset} color="#4a5674" muted />;
               });
             })()}
-            <div className="border-t border-[#1f2125] pt-2.5">
+            <div className="border-t border-[#1c2438] pt-2.5">
               <WaterRow
                 label="Lucro"
                 value={profitPositive ? fmt(metrics.profit) : `− ${fmt(Math.abs(metrics.profit))}`}
@@ -307,7 +307,7 @@ export default function DashboardResumoPage() {
             </div>
           </div>
           {pnl?.fees_estimated && (
-            <p className="text-[12px] text-[#6b6f76] mt-4 flex items-center gap-1.5">
+            <p className="text-[12px] text-[#6b7488] mt-4 flex items-center gap-1.5">
               Taxas estimadas (9,9% no Pix e 15% no cartão).
               <Link href="/dashboard/settings/costs" className="text-[#7aa8ff] hover:underline">Cadastrar as reais</Link>
             </p>
@@ -316,7 +316,7 @@ export default function DashboardResumoPage() {
 
         {/* Indicadores */}
         <Panel className="lg:col-span-2" title="Indicadores" bodyClassName="p-0">
-          <dl className="divide-y divide-[#1f2125]">
+          <dl className="divide-y divide-[#1c2438]">
             {[
               { k: "CPA", v: fmt(metrics.cpa) },
               { k: "Ticket médio (ARPU)", v: fmt(metrics.arpu) },
@@ -327,7 +327,7 @@ export default function DashboardResumoPage() {
               { k: "Pedidos", v: String(metrics.total_orders ?? 0) },
             ].map((r) => (
               <div key={r.k} className="flex items-center justify-between px-4 py-2.5">
-                <dt className="text-[13px] text-[#8a8f98]">{r.k}</dt>
+                <dt className="text-[13px] text-[#8b93a7]">{r.k}</dt>
                 <dd className={cn("num text-[13px] font-medium", r.bad ? "text-[#f2555a]" : "text-[#f2f3f5]")}>{r.v}</dd>
               </div>
             ))}
@@ -367,7 +367,7 @@ export default function DashboardResumoPage() {
         bodyClassName="p-0"
       >
         {topProducts.length === 0 ? (
-          <p className="text-[13px] text-[#6b6f76] py-8 text-center">
+          <p className="text-[13px] text-[#6b7488] py-8 text-center">
             {loading ? "Carregando…" : "Nenhum produto vendido no período."}
           </p>
         ) : (
@@ -390,17 +390,17 @@ export default function DashboardResumoPage() {
                     const share = (p.revenue / total) * 100;
                     return (
                       <tr key={p.name}>
-                        <td className="num text-[#6b6f76]">{i + 1}</td>
+                        <td className="num text-[#6b7488]">{i + 1}</td>
                         <td className="text-[#f2f3f5] font-medium max-w-[280px] truncate" title={p.name}>{p.name}</td>
                         <td className="num text-right">{p.quantity}</td>
                         <td className="num text-right">{p.orders}</td>
                         <td className="num text-right text-[#f2f3f5] font-medium">{fmt(p.revenue)}</td>
                         <td className="hidden md:table-cell">
                           <div className="flex items-center gap-2">
-                            <div className="flex-1 h-1.5 bg-[#1c1d21] rounded-full overflow-hidden">
+                            <div className="flex-1 h-1.5 bg-[#1a2238] rounded-full overflow-hidden">
                               <div className="h-full bg-[#4d8eff] rounded-full" style={{ width: `${share}%` }} />
                             </div>
-                            <span className="num text-[12px] text-[#6b6f76] w-9 text-right">{share.toFixed(0)}%</span>
+                            <span className="num text-[12px] text-[#6b7488] w-9 text-right">{share.toFixed(0)}%</span>
                           </div>
                         </td>
                       </tr>
@@ -415,23 +415,23 @@ export default function DashboardResumoPage() {
 
       {/* Pagamento + fonte */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Panel title="Vendas por pagamento" action={<span className="num text-[12px] text-[#8a8f98]">{pay.total} vendas</span>}>
+        <Panel title="Vendas por pagamento" action={<span className="num text-[12px] text-[#8b93a7]">{pay.total} vendas</span>}>
           {pay.total === 0 ? (
-            <p className="text-[13px] text-[#6b6f76] py-6 text-center">Nenhuma venda no período.</p>
+            <p className="text-[13px] text-[#6b7488] py-6 text-center">Nenhuma venda no período.</p>
           ) : (
             <>
-              <div className="flex h-2 rounded-full overflow-hidden bg-[#1c1d21] mb-4" role="img" aria-label="Divisão das vendas por forma de pagamento">
+              <div className="flex h-2 rounded-full overflow-hidden bg-[#1a2238] mb-4" role="img" aria-label="Divisão das vendas por forma de pagamento">
                 {payRows.map((r) => r.percent > 0 && <div key={r.label} style={{ width: `${r.percent}%`, background: r.color }} />)}
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {payRows.map((r) => (
                   <div key={r.label}>
-                    <div className="flex items-center gap-1.5 text-[12px] text-[#8a8f98]">
+                    <div className="flex items-center gap-1.5 text-[12px] text-[#8b93a7]">
                       <span className="w-2 h-2 rounded-sm" style={{ background: r.color }} />
                       {r.label}
                     </div>
                     <div className="num text-[17px] font-semibold text-[#f2f3f5] mt-1">{r.percent.toFixed(0)}%</div>
-                    <div className="num text-[12px] text-[#6b6f76]">{r.count} vendas</div>
+                    <div className="num text-[12px] text-[#6b7488]">{r.count} vendas</div>
                   </div>
                 ))}
               </div>
@@ -441,7 +441,7 @@ export default function DashboardResumoPage() {
 
         <Panel title="Vendas por fonte" action={<Hint text="De onde veio cada venda, pela UTM gravada na visita." />}>
           {trafficSources.every((s) => s.count === 0) ? (
-            <p className="text-[13px] text-[#6b6f76] py-6 text-center">Nenhuma venda no período.</p>
+            <p className="text-[13px] text-[#6b7488] py-6 text-center">Nenhuma venda no período.</p>
           ) : (
             <div className="space-y-3.5">
               {trafficSources.map((src) => (
@@ -474,14 +474,14 @@ function WaterRow({
 }) {
   return (
     <div className="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[140px_1fr_130px] items-center gap-3">
-      <span className={cn("text-[13px] truncate", strong ? "text-[#f2f3f5] font-medium" : "text-[#8a8f98]")}>{label}</span>
-      <div className="relative h-5 bg-[#141518] rounded-[3px] overflow-hidden">
+      <span className={cn("text-[13px] truncate", strong ? "text-[#f2f3f5] font-medium" : "text-[#8b93a7]")}>{label}</span>
+      <div className="relative h-5 bg-[#121829] rounded-[3px] overflow-hidden">
         <div
           className="absolute inset-y-0 rounded-[3px] transition-all duration-500"
           style={{ left: `${offset}%`, width: `${Math.max(width, width > 0 ? 0.6 : 0)}%`, background: color, opacity: muted ? 0.9 : 1 }}
         />
       </div>
-      <span className={cn("num text-[13px] text-right whitespace-nowrap", strong ? "font-semibold text-[#f2f3f5]" : muted ? "text-[#a0a4ab]" : "text-[#f2f3f5]")}>{value}</span>
+      <span className={cn("num text-[13px] text-right whitespace-nowrap", strong ? "font-semibold text-[#f2f3f5]" : muted ? "text-[#a3abbd]" : "text-[#f2f3f5]")}>{value}</span>
     </div>
   );
 }

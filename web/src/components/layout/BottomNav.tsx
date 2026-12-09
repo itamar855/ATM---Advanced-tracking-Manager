@@ -50,7 +50,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#08090a]/90 border-t border-[#1f2125] shadow-[0_-4px_24px_rgba(0,0,0,0.6)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#070a12]/90 border-t border-[#1c2438] shadow-[0_-4px_24px_rgba(0,0,0,0.6)]"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0.5rem)" }}
       aria-label="Navegação inferior mobile"
     >

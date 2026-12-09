@@ -90,11 +90,11 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
 
   if (loading) {
     return (
-      <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-5 space-y-4 shadow-md">
-        <div className="h-5 w-48 bg-[#16171a] rounded animate-pulse" />
+      <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-5 space-y-4 shadow-md">
+        <div className="h-5 w-48 bg-[#141b2d] rounded animate-pulse" />
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-28 bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 animate-pulse" />
+            <div key={i} className="h-28 bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 animate-pulse" />
           ))}
         </div>
       </div>
@@ -102,13 +102,13 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
   }
 
   return (
-    <div className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 sm:p-5 space-y-4 shadow-md">
+    <div className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 sm:p-5 space-y-4 shadow-md">
       {/* ── Toolbar de Filtros e Busca ──────────────────────────────── */}
-      <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-[#1f2125]">
+      <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-[#1c2438]">
         <div className="flex items-center gap-2">
           <Zap size={16} className="text-amber-400" />
           <h2 className="text-sm font-semibold text-white">Alertas Operacionais & Decisão</h2>
-          <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-[#16171a] text-zinc-300">
+          <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-[#141b2d] text-zinc-300">
             {filteredAlerts.length} {filteredAlerts.length === 1 ? "alerta" : "alertas"}
           </span>
         </div>
@@ -122,7 +122,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
               placeholder="Buscar campanha..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-[#0f1012] border border-[#1f2125] text-zinc-200 text-xs pl-7 pr-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 w-44"
+              className="bg-[#0d1220] border border-[#1c2438] text-zinc-200 text-xs pl-7 pr-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 w-44"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
           <select
             value={filterSeverity}
             onChange={(e) => setFilterSeverity(e.target.value as any)}
-            className="bg-[#0f1012] border border-[#1f2125] text-zinc-300 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 cursor-pointer"
+            className="bg-[#0d1220] border border-[#1c2438] text-zinc-300 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 cursor-pointer"
           >
             <option value="all">Todas Severidades</option>
             <option value="critical">Críticos</option>
@@ -142,7 +142,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value as any)}
-            className="bg-[#0f1012] border border-[#1f2125] text-zinc-300 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 cursor-pointer"
+            className="bg-[#0d1220] border border-[#1c2438] text-zinc-300 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 cursor-pointer"
           >
             <option value="all">Todos os Tipos</option>
             <option value="READY_TO_SCALE">Pronta para Escala</option>
@@ -155,7 +155,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
 
       {/* ── Lista de Alertas ────────────────────────────────────────── */}
       {filteredAlerts.length === 0 ? (
-        <div className="text-center py-12 space-y-3 bg-[#0f1012]/50 rounded-xl border border-dashed border-[#1f2125]">
+        <div className="text-center py-12 space-y-3 bg-[#0d1220]/50 rounded-xl border border-dashed border-[#1c2438]">
           <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/20">
             <ShieldCheck size={24} />
           </div>
@@ -178,7 +178,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
               <div
                 key={alert.id || `${alert.campaignId}_${alert.type}_${idx}`}
                 className={cn(
-                  "bg-[#0f1012] border rounded-xl p-4 transition-all duration-200 hover:border-[#1f2125] shadow-sm",
+                  "bg-[#0d1220] border rounded-xl p-4 transition-all duration-200 hover:border-[#1c2438] shadow-sm",
                   isScale && "border-emerald-500/30 hover:border-emerald-500/50 bg-emerald-950/5",
                   isDecay && "border-red-500/30 hover:border-red-500/50 bg-red-950/5",
                   isUnderreported && "border-purple-500/30 hover:border-purple-500/50 bg-purple-950/5",
@@ -224,7 +224,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
                   </div>
 
                   {/* ── Box de Ação Sugerida ─────────────────────────── */}
-                  <div className="w-full sm:w-auto mt-2 sm:mt-0 p-3 rounded-lg bg-[#0f1012] border border-[#1f2125] space-y-1 sm:max-w-xs shrink-0">
+                  <div className="w-full sm:w-auto mt-2 sm:mt-0 p-3 rounded-lg bg-[#0d1220] border border-[#1c2438] space-y-1 sm:max-w-xs shrink-0">
                     <span className="text-[11.5px] font-semibold text-purple-400 flex items-center gap-1">
                       <Zap size={11} />
                       Ação Recomendada
@@ -236,30 +236,30 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
                 </div>
 
                 {/* ── Badges de Métricas Contábeis Evidenciadas ─────── */}
-                <div className="mt-3 pt-3 border-t border-[#1f2125] flex items-center gap-3 flex-wrap text-xs">
+                <div className="mt-3 pt-3 border-t border-[#1c2438] flex items-center gap-3 flex-wrap text-xs">
                   {alert.metrics.realRoas !== undefined && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0f1012] border border-[#1f2125] text-zinc-300">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0d1220] border border-[#1c2438] text-zinc-300">
                       <span className="text-zinc-500">ROAS Real:</span>
                       <span className="font-semibold text-white">{alert.metrics.realRoas.toFixed(2)}x</span>
                     </div>
                   )}
 
                   {alert.metrics.realCpa !== undefined && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0f1012] border border-[#1f2125] text-zinc-300">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0d1220] border border-[#1c2438] text-zinc-300">
                       <span className="text-zinc-500">CPA Real:</span>
                       <span className="font-semibold text-white">R$ {alert.metrics.realCpa.toFixed(2)}</span>
                     </div>
                   )}
 
                   {alert.metrics.atmOrders !== undefined && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0f1012] border border-[#1f2125] text-zinc-300">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0d1220] border border-[#1c2438] text-zinc-300">
                       <span className="text-zinc-500">Vendas ATM:</span>
                       <span className="font-semibold text-purple-400">{alert.metrics.atmOrders}</span>
                     </div>
                   )}
 
                   {alert.metrics.platformOrders !== undefined && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0f1012] border border-[#1f2125] text-zinc-300">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0d1220] border border-[#1c2438] text-zinc-300">
                       <span className="text-zinc-500">Vendas Meta:</span>
                       <span className="font-semibold text-zinc-400">{alert.metrics.platformOrders}</span>
                     </div>
@@ -272,7 +272,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
                   )}
 
                   {alert.metrics.frequency !== undefined && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0f1012] border border-[#1f2125] text-zinc-300">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0d1220] border border-[#1c2438] text-zinc-300">
                       <span className="text-zinc-500">Frequência:</span>
                       <span className="font-semibold text-amber-400">{alert.metrics.frequency.toFixed(2)}</span>
                     </div>

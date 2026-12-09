@@ -37,12 +37,12 @@ export function CockpitSection({
   }, [mode, defaultOpen]);
 
   return (
-    <div className={cn('bg-[#0f1012]/80 border border-[#1f2125] rounded-xl overflow-hidden shadow-lg transition-all mb-5', className)}>
+    <div className={cn('bg-[#0d1220]/80 border border-[#1c2438] rounded-xl overflow-hidden shadow-lg transition-all mb-5', className)}>
       {/* Section Header */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-4 flex items-center justify-between bg-[#0f1012] hover:bg-[#191E2B] transition-colors cursor-pointer text-left select-none border-b border-[#1f2125]"
+        className="w-full p-4 flex items-center justify-between bg-[#0d1220] hover:bg-[#191E2B] transition-colors cursor-pointer text-left select-none border-b border-[#1c2438]"
       >
         <div className="flex items-center gap-3 flex-wrap">
           <h2 className="text-sm font-semibold text-white tracking-wide">{title}</h2>

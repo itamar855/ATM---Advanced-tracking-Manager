@@ -28,7 +28,7 @@ export function IntelligenceAlertCards({
       value: scaleOpportunities.toString(),
       subtext: scaleOpportunities > 0 ? "ROAS alto e CPA controlado" : "Aguardando consistência",
       badge: scaleOpportunities > 0 ? "Escalar Agora" : "Monitorando",
-      badgeColor: scaleOpportunities > 0 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" : "bg-[#16171a] text-zinc-400 border-[#1f2125]",
+      badgeColor: scaleOpportunities > 0 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" : "bg-[#141b2d] text-zinc-400 border-[#1c2438]",
       icon: TrendingUp,
       iconColor: "text-emerald-400",
       iconBg: "bg-emerald-500/10",
@@ -61,7 +61,7 @@ export function IntelligenceAlertCards({
       value: fatiguedCreatives.toString(),
       subtext: fatiguedCreatives > 0 ? "Frequência alta e queda de CTR" : "Audiências respondendo",
       badge: fatiguedCreatives > 0 ? "Renovar Anúncios" : "Estável",
-      badgeColor: fatiguedCreatives > 0 ? "bg-amber-500/20 text-amber-400 border-amber-500/30" : "bg-[#16171a] text-zinc-400 border-[#1f2125]",
+      badgeColor: fatiguedCreatives > 0 ? "bg-amber-500/20 text-amber-400 border-amber-500/30" : "bg-[#141b2d] text-zinc-400 border-[#1c2438]",
       icon: EyeOff,
       iconColor: "text-amber-400",
       iconBg: "bg-amber-500/10",
@@ -74,14 +74,14 @@ export function IntelligenceAlertCards({
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="bg-[#0f1012] border border-[#1f2125] rounded-xl p-4 space-y-3 animate-pulse"
+            className="bg-[#0d1220] border border-[#1c2438] rounded-xl p-4 space-y-3 animate-pulse"
           >
             <div className="flex items-center justify-between">
-              <div className="h-3 w-24 bg-[#16171a] rounded" />
-              <div className="h-6 w-6 bg-[#16171a] rounded-lg" />
+              <div className="h-3 w-24 bg-[#141b2d] rounded" />
+              <div className="h-6 w-6 bg-[#141b2d] rounded-lg" />
             </div>
-            <div className="h-7 w-20 bg-[#16171a] rounded" />
-            <div className="h-3 w-32 bg-[#16171a] rounded" />
+            <div className="h-7 w-20 bg-[#141b2d] rounded" />
+            <div className="h-3 w-32 bg-[#141b2d] rounded" />
           </div>
         ))}
       </div>
@@ -95,7 +95,7 @@ export function IntelligenceAlertCards({
         return (
           <div
             key={card.id}
-            className="bg-[#0f1012] border border-[#1f2125] hover:border-[#1f2125] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-md group"
+            className="bg-[#0d1220] border border-[#1c2438] hover:border-[#1c2438] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-md group"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium text-zinc-400 group-hover:text-zinc-300 transition-colors">
