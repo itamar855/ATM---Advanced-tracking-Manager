@@ -158,8 +158,8 @@ export function ActionConfirmationModal({
 
         {/* Painel Amigável de Guardrails de Segurança */}
         <div className="bg-[#020306]/90 border border-[#23252a] rounded-lg p-3 space-y-2 text-xs">
-          <div className="flex items-center gap-2 font-semibold text-indigo-300">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-2 font-semibold text-[#e9d5ff]">
+            <ShieldCheck className="w-4 h-4 text-[#a3e635] shrink-0" />
             <span>Proteções Ativas da Conta</span>
           </div>
 
@@ -169,7 +169,7 @@ export function ActionConfirmationModal({
           </p>
 
           {isWithinGuardrails ? (
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11.5px] font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#a3e635]/10 text-[#a3e635] border border-[#a3e635]/20 text-[11.5px] font-semibold">
               ✓ Guardrail verificado: Alteração dentro do limite de segurança.
             </div>
           ) : (

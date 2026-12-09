@@ -104,7 +104,7 @@ export default function HomePage() {
       <section className="py-24 px-6 border-t border-[#0f2a33]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-semibold text-white tracking-tight mb-3">
+            <h2 className="text-3xl font-semibold num-mono text-white tracking-tight mb-3">
               Por que o ATM é diferente?
             </h2>
             <p className="text-[15px] text-[#8ba4ae] max-w-xl mx-auto leading-relaxed">
@@ -156,7 +156,7 @@ export default function HomePage() {
       {/* ── CTA ─────────────────────────────────────────────── */}
       <section className="py-24 px-6 border-t border-[#0f2a33]">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-semibold text-white tracking-tight mb-4">
+          <h2 className="text-3xl font-semibold num-mono text-white tracking-tight mb-4">
             Pronto para rastrear cada conversão?
           </h2>
           <p className="text-[15px] text-[#8ba4ae] mb-8 leading-relaxed">

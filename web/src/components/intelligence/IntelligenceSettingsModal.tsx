@@ -150,8 +150,8 @@ export function IntelligenceSettingsModal({
           )}
 
           {successMsg && (
-            <div className="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 flex items-center gap-2">
-              <CheckCircle2 size={15} className="shrink-0 text-emerald-400" />
+            <div className="p-3 rounded-lg bg-[#1a2e05]/40 border border-[#a3e635]/30 text-[#d9f99d] flex items-center gap-2">
+              <CheckCircle2 size={15} className="shrink-0 text-[#a3e635]" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -261,7 +261,7 @@ export function IntelligenceSettingsModal({
                       max="100"
                       value={maxBudgetIncreasePercent}
                       onChange={(e) => setMaxBudgetIncreasePercent(Number(e.target.value))}
-                      className="w-full bg-[#070d14] border border-[#0f2a33] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[#070d14] border border-[#0f2a33] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-[#a3e635]"
                     />
                     <span className="text-[11.5px] text-zinc-500">Ex: +20% por ciclo de escala</span>
                   </div>

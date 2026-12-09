@@ -104,14 +104,14 @@ export function AttributionInsights({
               ? "border-purple-500/30 bg-purple-950/10"
               : item.type === "warning"
               ? "border-amber-500/30 bg-amber-950/10"
-              : "border-blue-500/30 bg-blue-950/10";
+              : "border-[#22d3ee]/30 bg-[#062a30]/10";
 
           const iconColor =
             item.type === "positive"
               ? "text-purple-400"
               : item.type === "warning"
               ? "text-amber-400"
-              : "text-blue-400";
+              : "text-[#22d3ee]";
 
           return (
             <div

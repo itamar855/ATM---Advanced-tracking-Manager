@@ -162,7 +162,7 @@ export default function BillingPage() {
                 <p className="text-xs text-[#8ba4ae] mt-1">{plan.limit}</p>
 
                 <div className="mt-5 flex items-baseline">
-                  <span className="text-3xl font-semibold text-white tracking-tight">
+                  <span className="text-3xl font-semibold num-mono text-white tracking-tight">
                     {formatCurrency(plan.price)}
                   </span>
                   <span className="text-xs text-[#8ba4ae] ml-1.5">/mês</span>

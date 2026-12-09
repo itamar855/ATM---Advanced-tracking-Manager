@@ -42,7 +42,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
   const getAlertIcon = (type: AlertType) => {
     switch (type) {
       case "READY_TO_SCALE":
-        return <TrendingUp size={16} className="text-emerald-400" />;
+        return <TrendingUp size={16} className="text-[#a3e635]" />;
       case "CAMPAIGN_DECAY":
         return <AlertTriangle size={16} className="text-red-400" />;
       case "UNDER_REPORTED_CAMPAIGN":
@@ -68,7 +68,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
         );
       case "info":
         return (
-          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#22d3ee]/20 text-[#22d3ee] border border-[#22d3ee]/30">
             INFO
           </span>
         );
@@ -156,7 +156,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
       {/* ── Lista de Alertas ────────────────────────────────────────── */}
       {filteredAlerts.length === 0 ? (
         <div className="text-center py-12 space-y-3 bg-[#070d14]/50 rounded-xl border border-dashed border-[#0f2a33]">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/20">
+          <div className="w-12 h-12 rounded-full bg-[#a3e635]/10 text-[#a3e635] flex items-center justify-center mx-auto border border-[#a3e635]/20">
             <ShieldCheck size={24} />
           </div>
           <div className="space-y-1">
@@ -179,7 +179,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
                 key={alert.id || `${alert.campaignId}_${alert.type}_${idx}`}
                 className={cn(
                   "bg-[#070d14] border rounded-xl p-4 transition-all duration-200 hover:border-[#0f2a33] shadow-sm",
-                  isScale && "border-emerald-500/30 hover:border-emerald-500/50 bg-emerald-950/5",
+                  isScale && "border-[#a3e635]/30 hover:border-[#a3e635]/50 bg-[#1a2e05]/5",
                   isDecay && "border-red-500/30 hover:border-red-500/50 bg-red-950/5",
                   isUnderreported && "border-purple-500/30 hover:border-purple-500/50 bg-purple-950/5",
                   isFatigue && "border-amber-500/30 hover:border-amber-500/50 bg-amber-950/5"
@@ -190,7 +190,7 @@ export function IntelligenceAlertList({ alerts, loading }: IntelligenceAlertList
                     <div
                       className={cn(
                         "p-2 rounded-lg border shrink-0 mt-0.5",
-                        isScale && "bg-emerald-500/10 border-emerald-500/20",
+                        isScale && "bg-[#a3e635]/10 border-[#a3e635]/20",
                         isDecay && "bg-red-500/10 border-red-500/20",
                         isUnderreported && "bg-purple-500/10 border-purple-500/20",
                         isFatigue && "bg-amber-500/10 border-amber-500/20"

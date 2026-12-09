@@ -63,7 +63,7 @@ export default function BottomNav() {
               href={tab.href}
               className={cn(
                 "flex flex-col items-center justify-center flex-1 h-full py-1 transition-all duration-200 active:scale-90 select-none",
-                tab.isActive ? "text-blue-400" : "text-zinc-400 hover:text-zinc-200"
+                tab.isActive ? "text-[#22d3ee]" : "text-zinc-400 hover:text-zinc-200"
               )}
             >
               <div className="relative flex items-center justify-center">
@@ -75,13 +75,13 @@ export default function BottomNav() {
                   )}
                 />
                 {tab.isActive && (
-                  <span className="absolute -bottom-1 w-1 h-1 rounded-full bg-blue-400 shadow-[0_0_8px_#38bdf8]" />
+                  <span className="absolute -bottom-1 w-1 h-1 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#38bdf8]" />
                 )}
               </div>
               <span
                 className={cn(
                   "text-[11.5px] tracking-tight mt-1 font-medium",
-                  tab.isActive ? "text-blue-400 font-semibold" : "text-zinc-400"
+                  tab.isActive ? "text-[#22d3ee] font-semibold" : "text-zinc-400"
                 )}
               >
                 {tab.label}

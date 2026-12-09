@@ -15,8 +15,8 @@ export function AttributionQuickActions({
     {
       id: "scale_winners",
       icon: Rocket,
-      iconColor: "text-emerald-400",
-      iconBg: "bg-emerald-500/10 border-emerald-500/20",
+      iconColor: "text-[#a3e635]",
+      iconBg: "bg-[#a3e635]/10 border-[#a3e635]/20",
       title: "🚀 Escalar vencedoras",
       description: "Encontrar campanhas com maior faturamento e retorno direto.",
       actionLabel: "Ver campeãs",
@@ -25,8 +25,8 @@ export function AttributionQuickActions({
     {
       id: "investigate_hidden",
       icon: Search,
-      iconColor: "text-violet-400",
-      iconBg: "bg-violet-500/10 border-violet-500/20",
+      iconColor: "text-[#c084fc]",
+      iconBg: "bg-[#c084fc]/10 border-[#c084fc]/20",
       title: "🔎 Investigar oportunidades escondidas",
       description: "Identificar anúncios que participam e ajudam na conversão.",
       actionLabel: "Ver assistentes",
@@ -45,8 +45,8 @@ export function AttributionQuickActions({
     {
       id: "compare_models",
       icon: BarChart2,
-      iconColor: "text-blue-400",
-      iconBg: "bg-blue-500/10 border-blue-500/20",
+      iconColor: "text-[#22d3ee]",
+      iconBg: "bg-[#22d3ee]/10 border-[#22d3ee]/20",
       title: "📊 Comparar modelos",
       description: "Ver como a atribuição altera o crédito entre os anúncios.",
       actionLabel: "Alternar modelos",

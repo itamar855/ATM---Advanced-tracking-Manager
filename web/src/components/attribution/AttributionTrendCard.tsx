@@ -23,11 +23,11 @@ export function AttributionTrendCard({ currentPeriod, previousPeriod, currencySy
     return (
       <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Calendar className="w-5 h-5 text-indigo-400" />
+          <Calendar className="w-5 h-5 text-[#c084fc]" />
           <h3 className="text-base font-semibold text-white">Comparação com período anterior</h3>
         </div>
         <div className="flex items-center gap-2 p-3 bg-[#020306]/60 border border-[#23252a] rounded-lg text-xs text-slate-400">
-          <Info className="w-4 h-4 text-indigo-400 flex-shrink-0" />
+          <Info className="w-4 h-4 text-[#c084fc] flex-shrink-0" />
           <span>Estamos coletando histórico para comparação temporal nos próximos relatórios.</span>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function AttributionTrendCard({ currentPeriod, previousPeriod, currencySy
   const renderMetricDiff = (label: string, value: string, diff: number) => {
     const isPositive = diff >= 0;
     const Icon = isPositive ? ArrowUpRight : ArrowDownRight;
-    const colorClass = isPositive ? 'text-emerald-400' : 'text-rose-400';
+    const colorClass = isPositive ? 'text-[#a3e635]' : 'text-rose-400';
 
     return (
       <div className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-3">
@@ -66,7 +66,7 @@ export function AttributionTrendCard({ currentPeriod, previousPeriod, currencySy
     <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Calendar className="w-5 h-5 text-indigo-400" />
+          <Calendar className="w-5 h-5 text-[#c084fc]" />
           <h3 className="text-base font-semibold text-white">Comparação com período anterior</h3>
         </div>
         <span className="text-xs text-slate-400 bg-[#020306] px-2.5 py-1 rounded border border-[#23252a]">

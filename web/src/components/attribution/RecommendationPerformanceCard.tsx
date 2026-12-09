@@ -69,7 +69,7 @@ export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: Recomme
           </div>
         </div>
 
-        <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-semibold flex items-center gap-1">
+        <span className="text-xs px-2.5 py-1 rounded-full bg-[#a3e635]/10 text-[#d9f99d] border border-[#a3e635]/20 font-semibold flex items-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5" />
           Análise Histórica ATM
         </span>
@@ -88,12 +88,12 @@ export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: Recomme
 
               <div className="flex items-baseline justify-between mt-2">
                 <span className="text-xs text-slate-400">Taxa de sucesso:</span>
-                <span className="text-lg font-semibold num text-emerald-400">{item.successRate}%</span>
+                <span className="text-lg font-semibold num text-[#a3e635]">{item.successRate}%</span>
               </div>
 
               <div className="w-full bg-[#070d14] rounded-full h-1.5 overflow-hidden my-2 border border-[#23252a]">
                 <div
-                  className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                  className="h-full bg-[#a3e635] rounded-full transition-all duration-500"
                   style={{ width: `${item.successRate}%` }}
                 />
               </div>
@@ -104,8 +104,8 @@ export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: Recomme
                   <strong className="text-white font-mono">{item.appliedCount}</strong>
                 </div>
                 <div>
-                  <span className="block text-emerald-400">Positivas</span>
-                  <strong className="text-emerald-300 font-mono">{item.positiveCount}</strong>
+                  <span className="block text-[#a3e635]">Positivas</span>
+                  <strong className="text-[#d9f99d] font-mono">{item.positiveCount}</strong>
                 </div>
                 <div>
                   <span className="block text-slate-500">Neutras/Neg.</span>
@@ -116,7 +116,7 @@ export function RecommendationPerformanceCard({ stats = DEFAULT_STATS }: Recomme
 
             <div className="text-[11px] text-slate-300 pt-2 border-t border-[#23252a] flex items-center justify-between">
               <span>Impacto médio:</span>
-              <strong className="text-emerald-400 font-mono">+{item.averageLiftPercent}% receita</strong>
+              <strong className="text-[#a3e635] font-mono">+{item.averageLiftPercent}% receita</strong>
             </div>
           </div>
         ))}

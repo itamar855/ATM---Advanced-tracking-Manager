@@ -154,7 +154,7 @@ export default function EventsPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block">
               Clientes Online Agora
             </span>
-            <span className="text-2xl font-semibold text-white tracking-tight">
+            <span className="text-2xl font-semibold num-mono glow-cyan tracking-tight">
               {liveStats.onlineNow}
             </span>
             <span className="text-[11px] text-[#a3e635] font-medium block">
@@ -171,7 +171,7 @@ export default function EventsPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block">
               Clientes no Checkout
             </span>
-            <span className="text-2xl font-semibold text-white tracking-tight">
+            <span className="text-2xl font-semibold num-mono glow-pink tracking-tight">
               {liveStats.inCartNow}
             </span>
             <span className="text-[11px] text-[#22d3ee] font-medium block">
@@ -188,7 +188,7 @@ export default function EventsPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block">
               Saúde da Fila CAPI
             </span>
-            <span className="text-2xl font-semibold text-white tracking-tight">
+            <span className="text-2xl font-semibold num-mono glow-yellow tracking-tight">
               {capiDeliveryRate}%
             </span>
             <span className="text-[11px] text-[#8ba4ae] font-medium block">
@@ -205,7 +205,7 @@ export default function EventsPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block">
               Qualidade do Rastreamento
             </span>
-            <span className="text-2xl font-semibold text-white tracking-tight">
+            <span className="text-2xl font-semibold num-mono glow-lime tracking-tight">
               {emqScore} <span className="text-xs text-[#6b8792] font-normal">/ 100</span>
             </span>
             <span className="text-[11px] text-[#a3e635] font-medium block">

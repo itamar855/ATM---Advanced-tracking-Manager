@@ -498,7 +498,7 @@ export default function AttributionDashboardPage() {
           <div>
             <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
               ATM Intelligence
-              <span className="text-[11px] px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full font-semibold uppercase">
+              <span className="text-[11px] px-2 py-0.5 bg-[#a3e635]/20 text-[#d9f99d] border border-[#a3e635]/30 rounded-full font-semibold uppercase">
                 Operador de Mídia Assistido
               </span>
             </h1>

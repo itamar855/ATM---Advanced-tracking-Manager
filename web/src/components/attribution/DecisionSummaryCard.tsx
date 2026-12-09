@@ -46,7 +46,7 @@ export function DecisionSummaryCard({
     highlightTitle = "Retorno Positivo & Espaço para Escala";
     decisionText = `🚀 Suas campanhas estão gerando retorno positivo (ROAS ${realRoas.toFixed(2)}x). Existe espaço para aumentar gradualmente o investimento nas campanhas com maior participação.`;
     icon = TrendingUp;
-    bannerStyle = "border-emerald-500/30 bg-emerald-950/20 text-emerald-200";
+    bannerStyle = "border-[#a3e635]/30 bg-[#1a2e05]/20 text-[#d9f99d]";
   } else if (topCampaign && topCampaign.attributedRevenue > 0) {
     const fmtRev = `R$ ${topCampaign.attributedRevenue.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
     highlightTitle = "Potencial Detectado de Mídia";
@@ -57,7 +57,7 @@ export function DecisionSummaryCard({
     highlightTitle = "Síntese do Período";
     decisionText = `Analise a distribuição de crédito no modelo ${modelLabel} para identificar quais anúncios estão impulsionando o fechamento das compras.`;
     icon = Lightbulb;
-    bannerStyle = "border-blue-500/30 bg-blue-950/20 text-blue-200";
+    bannerStyle = "border-[#22d3ee]/30 bg-[#062a30]/20 text-[#a5f3fc]";
   }
 
   const IconComp = icon;

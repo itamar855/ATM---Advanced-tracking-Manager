@@ -192,8 +192,8 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
     <div className="card overflow-hidden">
       {/* Painel de Ações em Massa */}
       {selectedIds.length > 0 && (
-        <div className="px-5 py-3.5 bg-blue-500/10 border-b border-blue-500/20 flex items-center justify-between flex-wrap gap-2 fade-in">
-          <div className="flex items-center gap-2 text-xs text-blue-300 font-semibold">
+        <div className="px-5 py-3.5 bg-[#22d3ee]/10 border-b border-[#22d3ee]/20 flex items-center justify-between flex-wrap gap-2 fade-in">
+          <div className="flex items-center gap-2 text-xs text-[#a5f3fc] font-semibold">
             <Sparkles size={14} className="animate-pulse" />
             <span>{selectedIds.length} item(ns) selecionado(s)</span>
           </div>
@@ -201,7 +201,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
             <button
               onClick={() => handleBulkAction("status", "active")}
               disabled={!!loadingAction}
-              className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-emerald-500/30"
+              className="px-2.5 py-1 rounded bg-[#a3e635]/20 text-[#a3e635] border border-[#a3e635]/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-[#a3e635]/30"
             >
               <Play size={11} /> Ativar em Lote
             </button>
@@ -218,7 +218,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                 if (b) handleBulkAction("budget", Number(b));
               }}
               disabled={!!loadingAction}
-              className="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-blue-500/30"
+              className="px-2.5 py-1 rounded bg-[#22d3ee]/20 text-[#22d3ee] border border-[#22d3ee]/30 text-[11px] font-semibold flex items-center gap-1 hover:bg-[#22d3ee]/30"
             >
               <DollarSign size={11} /> Ajustar Orçamento
             </button>
@@ -235,7 +235,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                   type="checkbox"
                   onChange={handleSelectAll}
                   checked={selectedIds.length > 0 && selectedIds.length === campaigns.length}
-                  className="rounded border-[var(--color-border-subtle)] text-blue-500 focus:ring-0 cursor-pointer"
+                  className="rounded border-[var(--color-border-subtle)] text-[#22d3ee] focus:ring-0 cursor-pointer"
                 />
               </th>
               <th className="w-8"></th>
@@ -262,7 +262,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                   <tr
                     className={cn(
                       "hover:bg-[var(--color-bg-card-hover)] transition-colors group",
-                      isChecked && "bg-blue-500/5",
+                      isChecked && "bg-[#22d3ee]/5",
                       isExpanded && "bg-[var(--color-bg-surface)]/20"
                     )}
                   >
@@ -271,7 +271,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => handleSelectId(campaign.campaign_id)}
-                        className="rounded border-[var(--color-border-subtle)] text-blue-500 focus:ring-0 cursor-pointer"
+                        className="rounded border-[var(--color-border-subtle)] text-[#22d3ee] focus:ring-0 cursor-pointer"
                       />
                     </td>
                     <td>
@@ -286,7 +286,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                     </td>
                     <td className="font-semibold text-[var(--color-text-primary)] text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="text-blue-400">🎯</span>
+                        <span className="text-[#22d3ee]">🎯</span>
                         <span className="truncate max-w-[280px]" title={campaign.campaign_name}>
                           {campaign.campaign_name}
                         </span>
@@ -297,7 +297,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                         className={cn(
                           "px-2 py-0.5 text-[11px] font-semibold rounded-full border uppercase",
                           campaign.status === "active"
-                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                            ? "bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20"
                             : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20"
                         )}
                       >
@@ -313,7 +313,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               const b = prompt("Alterar orçamento diário da campanha (R$):", String(campaign.budget));
                               if (b) handleManage(campaign.campaign_id, "campaign", "budget", Number(b));
                             }}
-                            className="text-zinc-500 hover:text-blue-400 p-0.5 text-[11.5px]"
+                            className="text-zinc-500 hover:text-[#22d3ee] p-0.5 text-[11.5px]"
                             title="Editar Orçamento"
                           >
                             ✏️
@@ -328,11 +328,11 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                       R$ {campaign.revenue.toFixed(2)}
                     </td>
                     <td className="text-right text-xs font-semibold">
-                      <span className={campaign.profit >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                      <span className={campaign.profit >= 0 ? "text-[#a3e635]" : "text-rose-400"}>
                         R$ {campaign.profit.toFixed(2)}
                       </span>
                     </td>
-                    <td className="text-right text-xs font-semibold text-blue-400">
+                    <td className="text-right text-xs font-semibold text-[#22d3ee]">
                       {campaign.roas.toFixed(2)}x
                     </td>
                     <td className="text-right text-xs text-[var(--color-text-muted)]">
@@ -342,14 +342,14 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => handleManage(campaign.campaign_id, "campaign", "status", campaign.status === "active" ? "paused" : "active")}
-                          className="p-1 rounded bg-[var(--color-bg-surface)] hover:bg-blue-500/20 text-[var(--color-text-secondary)] hover:text-blue-400"
+                          className="p-1 rounded bg-[var(--color-bg-surface)] hover:bg-[#22d3ee]/20 text-[var(--color-text-secondary)] hover:text-[#22d3ee]"
                           title={campaign.status === "active" ? "Pausar Campanha" : "Ativar Campanha"}
                         >
-                          {campaign.status === "active" ? <Pause size={12} className="text-amber-400" /> : <Play size={12} className="text-emerald-400" />}
+                          {campaign.status === "active" ? <Pause size={12} className="text-amber-400" /> : <Play size={12} className="text-[#a3e635]" />}
                         </button>
                         <button
                           onClick={() => handleManage(campaign.campaign_id, "campaign", "duplicate")}
-                          className="p-1 rounded bg-[var(--color-bg-surface)] hover:bg-blue-500/20 text-zinc-400 hover:text-blue-400"
+                          className="p-1 rounded bg-[var(--color-bg-surface)] hover:bg-[#22d3ee]/20 text-zinc-400 hover:text-[#22d3ee]"
                           title="Duplicar Campanha"
                         >
                           <Copy size={12} />
@@ -374,13 +374,13 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
 
                       return (
                         <div key={adset.id} style={{ display: "contents" }}>
-                          <tr className={cn("bg-[var(--color-bg-surface)]/40 hover:bg-blue-500/5 transition-colors text-xs border-l-2 border-l-purple-500/40", isAdsetChecked && "bg-blue-500/10")}>
+                          <tr className={cn("bg-[var(--color-bg-surface)]/40 hover:bg-[#22d3ee]/5 transition-colors text-xs border-l-2 border-l-purple-500/40", isAdsetChecked && "bg-[#22d3ee]/10")}>
                             <td className="text-center">
                               <input
                                 type="checkbox"
                                 checked={isAdsetChecked}
                                 onChange={() => handleSelectId(adset.id)}
-                                className="rounded border-[var(--color-border-subtle)] text-blue-500 focus:ring-0 cursor-pointer ml-2"
+                                className="rounded border-[var(--color-border-subtle)] text-[#22d3ee] focus:ring-0 cursor-pointer ml-2"
                               />
                             </td>
                             <td>
@@ -397,7 +397,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               </div>
                             </td>
                             <td>
-                              <span className={cn("px-1.5 py-0.2 text-[11px] font-semibold rounded border uppercase", adset.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
+                              <span className={cn("px-1.5 py-0.2 text-[11px] font-semibold rounded border uppercase", adset.status === "active" ? "bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
                                 {adset.status === "active" ? "Ativo" : "Pausado"}
                               </span>
                             </td>
@@ -423,11 +423,11 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                               R$ {adset.revenue.toFixed(2)}
                             </td>
                             <td className="text-right text-xs font-semibold">
-                              <span className={adset.profit >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                              <span className={adset.profit >= 0 ? "text-[#a3e635]" : "text-rose-400"}>
                                 R$ {adset.profit.toFixed(2)}
                               </span>
                             </td>
-                            <td className="text-right text-xs font-semibold text-blue-400">
+                            <td className="text-right text-xs font-semibold text-[#22d3ee]">
                               {adset.roas.toFixed(2)}x
                             </td>
                             <td className="text-right text-xs text-[var(--color-text-muted)]">
@@ -440,7 +440,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                   className="p-1 rounded hover:bg-[#0a121b] text-zinc-400 hover:text-white"
                                   title={adset.status === "active" ? "Pausar Conjunto" : "Ativar Conjunto"}
                                 >
-                                  {adset.status === "active" ? <Pause size={11} className="text-amber-400" /> : <Play size={11} className="text-emerald-400" />}
+                                  {adset.status === "active" ? <Pause size={11} className="text-amber-400" /> : <Play size={11} className="text-[#a3e635]" />}
                                 </button>
                                 <button
                                   onClick={() => handleManage(adset.id, "adset", "duplicate")}
@@ -465,13 +465,13 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                             ads.map((ad) => {
                               const isAdChecked = selectedIds.includes(ad.id);
                               return (
-                                <tr key={ad.id} className={cn("bg-[var(--color-bg-surface)]/70 hover:bg-blue-500/10 transition-colors text-[11px] border-l-2 border-l-cyan-500/40", isAdChecked && "bg-blue-500/15")}>
+                                <tr key={ad.id} className={cn("bg-[var(--color-bg-surface)]/70 hover:bg-[#22d3ee]/10 transition-colors text-[11px] border-l-2 border-l-cyan-500/40", isAdChecked && "bg-[#22d3ee]/15")}>
                                   <td className="text-center">
                                     <input
                                       type="checkbox"
                                       checked={isAdChecked}
                                       onChange={() => handleSelectId(ad.id)}
-                                      className="rounded border-[var(--color-border-subtle)] text-blue-500 focus:ring-0 cursor-pointer ml-4"
+                                      className="rounded border-[var(--color-border-subtle)] text-[#22d3ee] focus:ring-0 cursor-pointer ml-4"
                                     />
                                   </td>
                                   <td></td>
@@ -482,7 +482,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                     </div>
                                   </td>
                                   <td>
-                                    <span className={cn("px-1.5 py-0.2 text-[11px] font-semibold rounded border uppercase", ad.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
+                                    <span className={cn("px-1.5 py-0.2 text-[11px] font-semibold rounded border uppercase", ad.status === "active" ? "bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20" : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20")}>
                                       {ad.status === "active" ? "Ativo" : "Pausado"}
                                     </span>
                                   </td>
@@ -494,11 +494,11 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                     R$ {ad.revenue.toFixed(2)}
                                   </td>
                                   <td className="text-right font-medium">
-                                    <span className={ad.profit >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                                    <span className={ad.profit >= 0 ? "text-[#a3e635]" : "text-rose-400"}>
                                       R$ {ad.profit.toFixed(2)}
                                     </span>
                                   </td>
-                                  <td className="text-right font-semibold text-blue-400">
+                                  <td className="text-right font-semibold text-[#22d3ee]">
                                     {ad.roas.toFixed(2)}x
                                   </td>
                                   <td className="text-right text-[var(--color-text-muted)]">
@@ -511,7 +511,7 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
                                         className="p-1 rounded hover:bg-[#0a121b] text-zinc-400 hover:text-white"
                                         title={ad.status === "active" ? "Pausar Anúncio" : "Ativar Anúncio"}
                                       >
-                                        {ad.status === "active" ? <Pause size={10} className="text-amber-400" /> : <Play size={10} className="text-emerald-400" />}
+                                        {ad.status === "active" ? <Pause size={10} className="text-amber-400" /> : <Play size={10} className="text-[#a3e635]" />}
                                       </button>
                                       <button
                                         onClick={() => handleManage(ad.id, "ad", "delete")}

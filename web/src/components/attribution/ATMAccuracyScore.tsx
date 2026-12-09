@@ -49,14 +49,14 @@ export function ATMAccuracyScore({
         </div>
 
         <div className="text-right">
-          <span className="text-2xl font-semibold text-emerald-400 font-mono">{accuracyPercent}%</span>
+          <span className="text-2xl font-semibold num-mono text-[#a3e635] font-mono">{accuracyPercent}%</span>
           <span className="text-[11.5px] text-slate-400 block">taxa de sucesso</span>
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#23252a] text-center">
         <div className="bg-[#070d14] p-2 rounded border border-[#23252a]">
-          <span className="text-[11.5px] text-emerald-400 font-semibold block flex items-center justify-center gap-1">
+          <span className="text-[11.5px] text-[#a3e635] font-semibold block flex items-center justify-center gap-1">
             <CheckCircle2 className="w-3 h-3" /> Positivas
           </span>
           <span className="text-xs num font-semibold text-white">{positiveCount}</span>
@@ -79,7 +79,7 @@ export function ATMAccuracyScore({
 
       <div className="flex items-center justify-between text-[11px] text-slate-300 pt-1">
         <span>Impacto médio de faturamento:</span>
-        <strong className="text-emerald-300">+{averageRevenueLift}% na receita</strong>
+        <strong className="text-[#d9f99d]">+{averageRevenueLift}% na receita</strong>
       </div>
     </div>
   );

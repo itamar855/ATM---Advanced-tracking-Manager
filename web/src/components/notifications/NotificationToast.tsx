@@ -87,14 +87,14 @@ export function NotificationToast({
       <div
         className={`relative overflow-hidden rounded-xl p-4 shadow-2xl border transition-all ${
           isApproved
-            ? "bg-[#020306] border-emerald-500/30 shadow-emerald-950/40"
+            ? "bg-[#020306] border-[#a3e635]/30 shadow-[#1a2e05]/40"
             : "bg-[#020306] border-amber-500/30 shadow-amber-950/40"
         }`}
       >
         {/* Glow de fundo */}
         <div
           className={`absolute -top-12 -right-12 w-32 h-32 rounded-full blur-2xl opacity-20 pointer-events-none ${
-            isApproved ? "bg-emerald-500" : "bg-amber-500"
+            isApproved ? "bg-[#a3e635]" : "bg-amber-500"
           }`}
         />
 
@@ -103,7 +103,7 @@ export function NotificationToast({
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border shadow-inner ${
               isApproved
-                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                ? "bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20"
                 : "bg-amber-500/10 text-amber-400 border-amber-500/20"
             }`}
           >
@@ -116,7 +116,7 @@ export function NotificationToast({
               <span
                 className={`text-[11.5px] font-semibold px-2 py-0.5 rounded-full border ${
                   isApproved
-                    ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                    ? "bg-[#a3e635]/15 text-[#a3e635] border-[#a3e635]/30"
                     : "bg-amber-500/15 text-amber-400 border-amber-500/30"
                 }`}
               >
@@ -167,7 +167,7 @@ export function NotificationToast({
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#070d14] overflow-hidden">
           <div
             className={`h-full transition-all duration-75 ease-linear ${
-              isApproved ? "bg-emerald-500" : "bg-amber-500"
+              isApproved ? "bg-[#a3e635]" : "bg-amber-500"
             }`}
             style={{ width: `${progress}%` }}
           />

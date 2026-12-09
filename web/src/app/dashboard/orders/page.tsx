@@ -315,7 +315,7 @@ export default function OrdersPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block mb-1.5">
               Total de Pedidos Pagos
             </span>
-            <span className="text-2xl font-semibold text-white tracking-tight">{orders.length}</span>
+            <span className="text-2xl font-semibold num-mono glow-cyan tracking-tight">{orders.length}</span>
           </div>
           <div className="w-9 h-9 rounded-lg bg-[#0a121b] border border-[#0f2a33] flex items-center justify-center text-[#8ba4ae]">
             <ShoppingCart size={19} />
@@ -327,7 +327,7 @@ export default function OrdersPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block mb-1.5">
               Faturamento Rastreado
             </span>
-            <span className="text-2xl font-semibold text-white tracking-tight">
+            <span className="text-2xl font-semibold num-mono glow-pink tracking-tight">
               R$ {totalRevenue.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
@@ -341,7 +341,7 @@ export default function OrdersPage() {
             <span className="text-[11px] font-semibold text-[#8ba4ae] block mb-1.5">
               Taxa de Atribuição CAPI
             </span>
-            <span className="text-2xl font-semibold text-[#a3e635] tracking-tight">100%</span>
+            <span className="text-2xl font-semibold num-mono glow-yellow tracking-tight">100%</span>
           </div>
           <div className="w-9 h-9 rounded-lg bg-[#0a121b] border border-[#0f2a33] flex items-center justify-center text-[#8ba4ae]">
             <ShieldCheck size={19} />

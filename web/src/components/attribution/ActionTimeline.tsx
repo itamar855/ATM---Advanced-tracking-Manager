@@ -143,7 +143,7 @@ export function ActionTimeline({
     <div className="bg-[#020306]/90 border border-[#23252a] rounded-xl p-4 space-y-3">
       <div className="flex items-center justify-between border-b border-[#23252a] pb-2">
         <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-indigo-400" />
+          <Clock className="w-3.5 h-3.5 text-[#c084fc]" />
           Histórico da Decisão (Audit Trail & Aprendizado)
         </span>
         <span className="text-[11.5px] text-slate-400 font-mono">Governança Operacional</span>
@@ -155,11 +155,11 @@ export function ActionTimeline({
           let textColor = 'text-slate-400';
 
           if (step.status === 'done') {
-            dotColor = 'bg-emerald-400';
+            dotColor = 'bg-[#a3e635]';
             textColor = 'text-slate-200';
           } else if (step.status === 'current') {
-            dotColor = 'bg-indigo-400 animate-pulse';
-            textColor = 'text-indigo-300 font-semibold';
+            dotColor = 'bg-[#c084fc] animate-pulse';
+            textColor = 'text-[#e9d5ff] font-semibold';
           } else if (step.status === 'failed') {
             dotColor = 'bg-rose-400';
             textColor = 'text-rose-300';
@@ -180,8 +180,8 @@ export function ActionTimeline({
               <p className="text-[11px] text-slate-400 leading-snug mt-0.5">{step.description}</p>
 
               {step.user && (
-                <div className="flex items-center gap-1 text-[11.5px] text-indigo-300/80 mt-1">
-                  <User className="w-3 h-3 text-indigo-400" />
+                <div className="flex items-center gap-1 text-[11.5px] text-[#e9d5ff]/80 mt-1">
+                  <User className="w-3 h-3 text-[#c084fc]" />
                   <span>Executado por: {step.user}</span>
                 </div>
               )}

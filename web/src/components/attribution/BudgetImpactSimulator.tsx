@@ -34,7 +34,7 @@ export function BudgetImpactSimulator({
   return (
     <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center gap-2 mb-2">
-        <Calculator className="w-5 h-5 text-indigo-400" />
+        <Calculator className="w-5 h-5 text-[#c084fc]" />
         <h3 className="text-base font-semibold text-white">Simulador de Impacto no Orçamento</h3>
         <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 ml-auto">
           Simulação Visual
@@ -59,7 +59,7 @@ export function BudgetImpactSimulator({
 
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1">
-              Simular novo orçamento: <strong className="text-indigo-400">{currencySymbol} {newSpend.toLocaleString('pt-BR')}</strong>
+              Simular novo orçamento: <strong className="text-[#c084fc]">{currencySymbol} {newSpend.toLocaleString('pt-BR')}</strong>
             </label>
             <input
               type="range"
@@ -68,7 +68,7 @@ export function BudgetImpactSimulator({
               step={50}
               value={newSpend}
               onChange={(e) => setNewSpend(Number(e.target.value))}
-              className="w-full h-2 bg-[#070d14] rounded-lg appearance-none cursor-pointer accent-indigo-500"
+              className="w-full h-2 bg-[#070d14] rounded-lg appearance-none cursor-pointer accent-[#c084fc]"
             />
             <div className="flex justify-between text-[11.5px] text-slate-500 mt-1">
               <span>{currencySymbol} {Math.max(100, Math.round(currentSpend * 0.5))}</span>
@@ -84,7 +84,7 @@ export function BudgetImpactSimulator({
             <div className="mt-2 space-y-2">
               <div>
                 <span className="text-[11px] text-slate-400">Faturamento Projetado:</span>
-                <div className="text-xl font-semibold text-emerald-400">
+                <div className="text-xl font-semibold text-[#a3e635]">
                   {currencySymbol} {projectedRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>

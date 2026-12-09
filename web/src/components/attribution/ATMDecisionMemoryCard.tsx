@@ -68,7 +68,7 @@ export function ATMDecisionMemoryCard({
     <div className="bg-[#070d14]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-400">
+          <div className="p-2 bg-[#c084fc]/10 border border-[#c084fc]/20 rounded-lg text-[#c084fc]">
             <Brain className="w-5 h-5" />
           </div>
           <div>
@@ -79,7 +79,7 @@ export function ATMDecisionMemoryCard({
           </div>
         </div>
 
-        <span className="text-xs text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-full border border-indigo-500/20 font-medium">
+        <span className="text-xs text-[#e9d5ff] bg-[#c084fc]/10 px-2.5 py-1 rounded-full border border-[#c084fc]/20 font-medium">
           Aprendizado Operacional
         </span>
       </div>
@@ -122,8 +122,8 @@ export function ATMDecisionMemoryCard({
                     <span className="font-mono text-slate-400 line-through">
                       {currencySymbol} {dec.previousValue.toLocaleString('pt-BR')}/dia
                     </span>
-                    <span className="text-indigo-400">➔</span>
-                    <strong className="font-mono text-emerald-300 font-semibold">
+                    <span className="text-[#c084fc]">➔</span>
+                    <strong className="font-mono text-[#d9f99d] font-semibold">
                       {currencySymbol} {dec.appliedValue.toLocaleString('pt-BR')}/dia
                     </strong>
                   </div>

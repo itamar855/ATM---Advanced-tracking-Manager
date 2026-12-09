@@ -80,7 +80,7 @@ export function ActionCenterCard({
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#a3e635]" />
             <span>Executadas ({executedActions.length})</span>
           </button>
 
@@ -102,11 +102,11 @@ export function ActionCenterCard({
             onClick={() => setActiveTab('learning')}
             className={`px-3 py-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'learning'
-                ? 'bg-indigo-600 text-white shadow-sm font-semibold'
-                : 'text-indigo-300 hover:text-white'
+                ? 'bg-[#c084fc] text-white shadow-sm font-semibold'
+                : 'text-[#e9d5ff] hover:text-white'
             }`}
           >
-            <Brain className="w-3.5 h-3.5 text-indigo-300" />
+            <Brain className="w-3.5 h-3.5 text-[#e9d5ff]" />
             <span>Aprendizado & Memória</span>
           </button>
         </div>

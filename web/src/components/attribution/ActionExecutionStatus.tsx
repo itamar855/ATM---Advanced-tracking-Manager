@@ -48,11 +48,11 @@ export function ActionExecutionStatus({
 
   if (status === 'executing') {
     return (
-      <div className="flex items-center gap-2 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg text-xs text-blue-300">
-        <RefreshCw className="w-4 h-4 shrink-0 animate-spin text-blue-400" />
+      <div className="flex items-center gap-2 p-3 bg-[#22d3ee]/10 border border-[#22d3ee]/20 rounded-lg text-xs text-[#a5f3fc]">
+        <RefreshCw className="w-4 h-4 shrink-0 animate-spin text-[#22d3ee]" />
         <div>
           <span className="font-semibold block">🔵 Aplicando alteração na Meta Ads...</span>
-          <span className="text-[11px] text-blue-300/80">Validando credenciais e enviando nova configuração para a API da Meta.</span>
+          <span className="text-[11px] text-[#a5f3fc]/80">Validando credenciais e enviando nova configuração para a API da Meta.</span>
         </div>
       </div>
     );
@@ -60,28 +60,28 @@ export function ActionExecutionStatus({
 
   if (status === 'executed') {
     return (
-      <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-xs text-emerald-300 space-y-2">
+      <div className="p-3 bg-[#a3e635]/10 border border-[#a3e635]/20 rounded-lg text-xs text-[#d9f99d] space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#a3e635] shrink-0" />
             <span className="font-semibold text-white">🟢 Orçamento atualizado com sucesso na Meta</span>
           </div>
           {executedAt && (
-            <span className="text-[11.5px] text-emerald-400/70">
+            <span className="text-[11.5px] text-[#a3e635]/70">
               {new Date(executedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-xs bg-[#020306]/80 p-2 rounded border border-emerald-500/20">
+        <div className="flex items-center gap-3 text-xs bg-[#020306]/80 p-2 rounded border border-[#a3e635]/20">
           <div>
             <span className="text-[11.5px] text-slate-400 block">De (Anterior):</span>
             <span className="font-mono text-slate-300">{formatVal(previousValue)}</span>
           </div>
           <span className="text-slate-500">➔</span>
           <div>
-            <span className="text-[11.5px] text-emerald-400 block">Para (Novo):</span>
-            <span className="num font-semibold text-emerald-300">{formatVal(appliedValue || targetValue)}</span>
+            <span className="text-[11.5px] text-[#a3e635] block">Para (Novo):</span>
+            <span className="num font-semibold text-[#d9f99d]">{formatVal(appliedValue || targetValue)}</span>
           </div>
         </div>
 

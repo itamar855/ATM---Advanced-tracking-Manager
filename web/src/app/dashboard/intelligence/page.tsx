@@ -207,7 +207,7 @@ export default function IntelligenceDashboardPage() {
             <Zap size={13} />
             <span>Ações & Execuções</span>
             {pendingActionsCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[11.5px] font-semibold bg-emerald-500 text-black ml-1">
+              <span className="px-1.5 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#a3e635] text-black ml-1">
                 {pendingActionsCount}
               </span>
             )}

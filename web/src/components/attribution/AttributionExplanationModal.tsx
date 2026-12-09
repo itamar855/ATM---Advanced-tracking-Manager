@@ -62,8 +62,8 @@ export function AttributionExplanationModal({
             </div>
 
             {/* Passo 2 */}
-            <div className="bg-[#070d14] border border-blue-500/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
-              <span className="text-[11.5px] font-semibold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20">
+            <div className="bg-[#070d14] border border-[#22d3ee]/30 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
+              <span className="text-[11.5px] font-semibold text-[#22d3ee] bg-[#22d3ee]/10 px-2 py-0.5 rounded-full border border-[#22d3ee]/20">
                 2º Toque
               </span>
               <div className="font-semibold text-white text-xs pt-1">Anúncio 2</div>
@@ -80,14 +80,14 @@ export function AttributionExplanationModal({
             </div>
 
             {/* Passo 4 - Compra */}
-            <div className="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
-              <span className="text-[11.5px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+            <div className="bg-[#1a2e05]/30 border border-[#a3e635]/40 rounded-xl p-3 flex flex-col items-center justify-between space-y-1">
+              <span className="text-[11.5px] font-semibold text-[#a3e635] bg-[#a3e635]/10 px-2 py-0.5 rounded-full border border-[#a3e635]/20">
                 Resultado
               </span>
-              <div className="font-semibold text-emerald-300 text-xs pt-1 flex items-center gap-1">
+              <div className="font-semibold text-[#d9f99d] text-xs pt-1 flex items-center gap-1">
                 <ShoppingBag size={12} /> Compra
               </div>
-              <span className="text-[11.5px] text-emerald-400/80">Venda Atribuída</span>
+              <span className="text-[11.5px] text-[#a3e635]/80">Venda Atribuída</span>
             </div>
           </div>
         </div>

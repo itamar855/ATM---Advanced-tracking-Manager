@@ -141,7 +141,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                 <h3 className="text-sm font-semibold text-white tracking-tight">
                   Fluxo de Eventos CAPI em Tempo Real
                 </h3>
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 num font-semibold">
+                <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-[#22d3ee]/20 text-[#22d3ee] num font-semibold">
                   {filteredEvents.length} listados
                 </span>
               </div>
@@ -155,7 +155,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
               <select
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="bg-[#070d14] border border-[#0f2a33] text-xs text-zinc-200 rounded-xl px-3 py-2 focus:border-blue-500 focus:outline-none transition-colors shrink-0"
+                className="bg-[#070d14] border border-[#0f2a33] text-xs text-zinc-200 rounded-xl px-3 py-2 focus:border-[#22d3ee] focus:outline-none transition-colors shrink-0"
               >
                 <option value="today">Hoje</option>
                 <option value="yesterday">Ontem</option>
@@ -170,7 +170,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar pedido, cliente, UTM..."
-                  className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#070d14] border border-[#0f2a33] text-xs text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none transition-colors"
+                  className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#070d14] border border-[#0f2a33] text-xs text-white placeholder:text-zinc-500 focus:border-[#22d3ee] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -179,11 +179,11 @@ export function EventTimeline({ events }: EventTimelineProps) {
           {/* Filtros Rápidos Estilo Apple Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
             {[
-              { key: "all", label: "Todos", count: events.length, color: "bg-blue-600 text-white" },
-              { key: "Purchase", label: "💰 Compras", count: purchaseCount, color: "bg-emerald-600 text-white" },
+              { key: "all", label: "Todos", count: events.length, color: "bg-[#22d3ee] text-white" },
+              { key: "Purchase", label: "💰 Compras", count: purchaseCount, color: "bg-[#a3e635] text-white" },
               { key: "InitiateCheckout", label: "🚀 Checkouts", count: checkoutCount, color: "bg-amber-600 text-white" },
               { key: "AddToCart", label: "🛒 Carrinhos", count: cartCount, color: "bg-purple-600 text-white" },
-              { key: "ViewContent", label: "👀 Produtos Vistos", count: viewContentCount, color: "bg-indigo-600 text-white" },
+              { key: "ViewContent", label: "👀 Produtos Vistos", count: viewContentCount, color: "bg-[#c084fc] text-white" },
               { key: "Lead", label: "🎯 Leads", count: leadCount, color: "bg-pink-600 text-white" },
               { key: "PageView", label: "👁️ PageViews", count: pageviewCount, color: "bg-cyan-600 text-white" },
             ].map((f) => {
@@ -229,14 +229,14 @@ export function EventTimeline({ events }: EventTimelineProps) {
                   key={event.id}
                   onClick={() => setSelectedEvent(event)}
                   className={`p-4 hover:bg-[#131826] transition-colors cursor-pointer group flex items-center justify-between gap-4 ${
-                    isPurchase ? "bg-emerald-950/10 hover:bg-emerald-950/20" : ""
+                    isPurchase ? "bg-[#1a2e05]/10 hover:bg-[#1a2e05]/20" : ""
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     {/* Ícone de Status CAPI do Evento */}
                     <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
                         event.status === "accepted" || event.status === "deduped"
-                          ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
+                          ? "bg-[#a3e635]/15 border-[#a3e635]/30 text-[#a3e635]"
                           : event.status === "buffered"
                           ? "bg-cyan-500/15 border-cyan-500/30 text-cyan-400"
                           : event.status === "pending" || event.status === "processing"
@@ -263,13 +263,13 @@ export function EventTimeline({ events }: EventTimelineProps) {
                         <span
                           className={`text-xs font-semibold tracking-tight ${
                             isPurchase
-                              ? "text-emerald-400"
+                              ? "text-[#a3e635]"
                               : isCheckout
                               ? "text-amber-400"
                               : isCart
                               ? "text-purple-400"
                               : isViewContent
-                              ? "text-indigo-400"
+                              ? "text-[#c084fc]"
                               : isAddPayment
                               ? "text-orange-400"
                               : event.eventName === "Lead"
@@ -296,7 +296,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                           className={`text-[11px] px-1.5 py-0.5 rounded num font-semibold uppercase ${
                             event.source === "server"
                               ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
-                              : "bg-blue-500/20 text-blue-300 border border-blue-500/30"
+                              : "bg-[#22d3ee]/20 text-[#a5f3fc] border border-[#22d3ee]/30"
                           }`}
                         >
                           {event.source}
@@ -313,7 +313,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                         )}
 
                         {event.status === "accepted" && event.fbtraceId ? (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full font-mono bg-[#a3e635]/10 text-[#a3e635] border border-[#a3e635]/20">
                             ✓ Meta CAPI: {event.fbtraceId.slice(0, 10)}...
                           </span>
                         ) : event.status === "buffered" ? (
@@ -327,7 +327,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                             ⏳ Na Fila de Envio
                           </span>
                         ) : event.status === "deduped" ? (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full font-mono bg-[#22d3ee]/10 text-[#22d3ee] border border-[#22d3ee]/20">
                             🔄 Deduplicado CAPI
                           </span>
                         ) : (
@@ -357,7 +357,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                             key={sig.key}
                             className={`text-[11px] px-1.5 py-0.2 rounded font-mono ${
                               sig.active
-                                ? "bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/20"
+                                ? "bg-[#a3e635]/15 text-[#a3e635] font-semibold border border-[#a3e635]/20"
                                 : "text-zinc-600 bg-[#070d14] border border-[#0f2a33]"
                             }`}
                           >
@@ -385,7 +385,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                         {event.paymentMethod}
                       </span>
                     )}
-                    <div className="text-[11.5px] text-emerald-400 font-semibold num">
+                    <div className="text-[11.5px] text-[#a3e635] font-semibold num">
                       {event.healthScore} <span className="text-zinc-500 font-normal">/ 100</span>
                     </div>
                   </div>
@@ -409,7 +409,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
             {/* Header do Drawer */}
             <div className="flex items-center justify-between border-b border-[#0f2a33] pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <div className="w-9 h-9 rounded-xl bg-[#22d3ee]/20 border border-[#22d3ee]/30 flex items-center justify-center text-[#22d3ee]">
                   <FileCode size={18} />
                 </div>
                 <div>
@@ -441,7 +441,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
               )}
               <div className="flex justify-between py-1 border-b border-[#0f2a33]">
                 <span className="text-zinc-400">Pedido ID:</span>
-                <span className="font-mono text-blue-400 font-semibold">{selectedEvent.orderId}</span>
+                <span className="font-mono text-[#22d3ee] font-semibold">{selectedEvent.orderId}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-[#0f2a33]">
                 <span className="text-zinc-400">Origem:</span>
@@ -449,13 +449,13 @@ export function EventTimeline({ events }: EventTimelineProps) {
               </div>
               <div className="flex justify-between py-1 border-b border-[#0f2a33]">
                 <span className="text-zinc-400">Valor Transacionado:</span>
-                <span className="font-semibold text-emerald-400 font-mono">
+                <span className="font-semibold text-[#a3e635] font-mono">
                   R$ {selectedEvent.value.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="flex justify-between py-1">
                 <span className="text-zinc-400">EMQ Score Meta:</span>
-                <span className="font-semibold text-emerald-400 font-mono">{selectedEvent.healthScore} / 100</span>
+                <span className="font-semibold text-[#a3e635] font-mono">{selectedEvent.healthScore} / 100</span>
               </div>
             </div>
 
@@ -463,7 +463,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
             {selectedEvent.customer && (
               <div className="space-y-3 rounded-xl bg-[#070d14] border border-[#0f2a33] p-4 text-xs">
                 <h4 className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
-                  <User size={13} className="text-blue-400" />
+                  <User size={13} className="text-[#22d3ee]" />
                   Dados do Cliente Higienizados (SHA-256)
                 </h4>
                 <div className="space-y-1.5 text-zinc-300">
@@ -478,7 +478,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
             {selectedEvent.utms && (
               <div className="space-y-3 rounded-xl bg-[#070d14] border border-[#0f2a33] p-4 text-xs">
                 <h4 className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
-                  <Globe size={13} className="text-emerald-400" />
+                  <Globe size={13} className="text-[#a3e635]" />
                   Parâmetros de Atribuição UTM
                 </h4>
                 <div className="space-y-1.5 text-[11px] font-mono text-zinc-300 break-all">
@@ -501,7 +501,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                     key={sig}
                     className={`p-2.5 rounded-xl border flex items-center justify-between ${
                       active
-                        ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 font-semibold"
+                        ? "bg-[#a3e635]/10 border-[#a3e635]/30 text-[#d9f99d] font-semibold"
                         : "bg-[#070d14] border-[#0f2a33] text-zinc-600"
                     }`}
                   >
@@ -521,7 +521,7 @@ export function EventTimeline({ events }: EventTimelineProps) {
                   onClick={() => handleCopyJson(selectedEvent.rawMetaResponse || selectedEvent)}
                   className="px-2.5 py-1 rounded-lg bg-[#0a121b] hover:bg-zinc-700 text-zinc-300 text-[11px] font-semibold flex items-center gap-1.5 transition-colors"
                 >
-                  {copiedJson ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedJson ? <Check size={12} className="text-[#a3e635]" /> : <Copy size={12} />}
                   {copiedJson ? "Copiado!" : "Copiar JSON"}
                 </button>
               </div>

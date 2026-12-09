@@ -34,7 +34,7 @@ export function ExecutiveHeroBanner({
     return (
       <div className="bg-[#070d14]/60 border border-[#23252a] rounded-xl p-5 mb-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400">
+          <div className="p-2.5 bg-[#c084fc]/10 border border-[#c084fc]/20 rounded-xl text-[#c084fc]">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -63,8 +63,8 @@ export function ExecutiveHeroBanner({
             </div>
 
             {/* Badge de Histórico de Sucesso da Nona Camada */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
-              <Award className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#a3e635]/10 border border-[#a3e635]/20 text-[#d9f99d] text-xs font-semibold">
+              <Award className="w-3.5 h-3.5 text-[#a3e635]" />
               <span>Histórico: {successRate}% de sucesso em decisões semelhantes</span>
             </div>
           </div>
@@ -78,31 +78,31 @@ export function ExecutiveHeroBanner({
 
           {/* Checklist fixo explicativo "Por que chamou atenção" */}
           <div className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-3 space-y-1.5 text-xs text-slate-200">
-            <span className="text-[11px] font-semibold text-indigo-300 block mb-1">
+            <span className="text-[11px] font-semibold text-[#e9d5ff] block mb-1">
               Por que chamou atenção:
             </span>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#a3e635] shrink-0" />
               <span>
                 {opportunity.conversionsCount ? `${opportunity.conversionsCount} vendas atribuídas` : 'Retorno e vendas comprovadas'}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#a3e635] shrink-0" />
               <span>
                 {opportunity.roasValue ? `ROAS de ${opportunity.roasValue.toFixed(2)}x` : 'ROAS acima da média do período'}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#a3e635] shrink-0" />
               <span>
                 {opportunity.revenueAmount ? `Faturamento de R$ ${opportunity.revenueAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : 'Receita consistente na conta'}
               </span>
             </div>
           </div>
 
-          <div className="text-xs text-indigo-300">
-            <strong className="text-indigo-200">Próximo passo sugerido:</strong> {opportunity.action}
+          <div className="text-xs text-[#e9d5ff]">
+            <strong className="text-[#e9d5ff]">Próximo passo sugerido:</strong> {opportunity.action}
           </div>
         </div>
 

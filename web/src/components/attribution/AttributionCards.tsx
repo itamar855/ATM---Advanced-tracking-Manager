@@ -43,10 +43,10 @@ export function AttributionCards({
       subtext: "Valor das vendas conectadas às suas campanhas",
       decisionExplanation: `Atribuído pelo critério: ${modelLabel}`,
       badge: "100% Auditado",
-      badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      badgeColor: "bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20",
       icon: DollarSign,
-      iconColor: "text-emerald-400",
-      iconBg: "bg-emerald-500/10",
+      iconColor: "text-[#a3e635]",
+      iconBg: "bg-[#a3e635]/10",
       techSubtext: `Ledger Idempotente (${modelLabel})`,
     },
     {
@@ -74,11 +74,11 @@ export function AttributionCards({
       badge: realRoas !== null && realRoas > 0 ? "Sem Inflação" : "Pendente",
       badgeColor:
         realRoas !== null && realRoas > 0
-          ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+          ? "bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20"
           : "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
       icon: TrendingUp,
-      iconColor: "text-blue-400",
-      iconBg: "bg-blue-500/10",
+      iconColor: "text-[#22d3ee]",
+      iconBg: "bg-[#22d3ee]/10",
       techSubtext: "Receita Atribuída ÷ Ad Spend",
     },
     {
@@ -120,10 +120,10 @@ export function AttributionCards({
       subtext: "Anúncios que participaram mesmo sem serem o último clique",
       decisionExplanation: `${assistedPercent}% das compras dependem de mais de 1 anúncio para fechar`,
       badge: "Jornada Multi-Touch",
-      badgeColor: "bg-violet-500/10 text-violet-400 border-violet-500/20",
+      badgeColor: "bg-[#c084fc]/10 text-[#c084fc] border-[#c084fc]/20",
       icon: GitFork,
-      iconColor: "text-violet-400",
-      iconBg: "bg-violet-500/10",
+      iconColor: "text-[#c084fc]",
+      iconBg: "bg-[#c084fc]/10",
       techSubtext: "Touchpoints Intermediários (is_assisted)",
     },
   ];

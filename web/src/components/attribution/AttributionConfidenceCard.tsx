@@ -16,15 +16,15 @@ export function AttributionConfidenceCard({
   modelLabel,
 }: AttributionConfidenceCardProps) {
   return (
-    <div className="bg-[#070d14] border border-emerald-500/20 rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#070d14] border border-[#a3e635]/20 rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center gap-2">
-        <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+        <div className="p-1.5 rounded-lg bg-[#a3e635]/10 border border-[#a3e635]/20 text-[#a3e635]">
           <ShieldCheck size={16} />
         </div>
         <div>
           <h3 className="text-xs font-semibold text-white flex items-center gap-2">
             Por que confiar nesses dados?
-            <span className="text-[11.5px] text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full font-medium border border-emerald-500/30">
+            <span className="text-[11.5px] text-[#d9f99d] bg-[#a3e635]/20 px-2 py-0.5 rounded-full font-medium border border-[#a3e635]/30">
               Auditado em Tempo Real
             </span>
           </h3>
@@ -37,7 +37,7 @@ export function AttributionConfidenceCard({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
         {/* Item 1 */}
         <div className="bg-[#070d14] border border-[#0f2a33] rounded-lg p-2.5 flex items-center gap-2">
-          <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+          <CheckCircle2 size={16} className="text-[#a3e635] shrink-0" />
           <div>
             <span className="text-white font-semibold block text-xs">Eventos capturados</span>
             <span className="text-[11px] text-zinc-400">
@@ -48,7 +48,7 @@ export function AttributionConfidenceCard({
 
         {/* Item 2 */}
         <div className="bg-[#070d14] border border-[#0f2a33] rounded-lg p-2.5 flex items-center gap-2">
-          <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+          <CheckCircle2 size={16} className="text-[#a3e635] shrink-0" />
           <div>
             <span className="text-white font-semibold block text-xs">Pedidos identificados</span>
             <span className="text-[11px] text-zinc-400">
@@ -59,7 +59,7 @@ export function AttributionConfidenceCard({
 
         {/* Item 3 */}
         <div className="bg-[#070d14] border border-[#0f2a33] rounded-lg p-2.5 flex items-center gap-2">
-          <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+          <CheckCircle2 size={16} className="text-[#a3e635] shrink-0" />
           <div>
             <span className="text-white font-semibold block text-xs">Campanhas conectadas</span>
             <span className="text-[11px] text-zinc-400">
@@ -70,7 +70,7 @@ export function AttributionConfidenceCard({
 
         {/* Item 4 */}
         <div className="bg-[#070d14] border border-[#0f2a33] rounded-lg p-2.5 flex items-center gap-2">
-          <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+          <CheckCircle2 size={16} className="text-[#a3e635] shrink-0" />
           <div className="min-w-0">
             <span className="text-white font-semibold block text-xs truncate">Modelo ativo</span>
             <span className="text-[11px] text-zinc-400 truncate block" title={modelLabel}>

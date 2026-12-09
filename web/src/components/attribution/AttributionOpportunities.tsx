@@ -97,14 +97,14 @@ export function AttributionOpportunities({
       id: "tracking_rescue",
       priority: "info",
       priorityLabel: "Observação 🔵",
-      priorityBadgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+      priorityBadgeColor: "bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20",
       title: "Saldo de vendas salvas pelo rastreamento",
       reason: `A ATM resgatou ${fmt(recoveredRevenue)} (${recPercent}% da receita) que seriam perdidos por bloqueio de cookies.`,
       suggestedAction: "Utilizar este valor resgatado para reinvestir em testes de criativos.",
       actionButtonText: "Ver campanhas salvas",
       actionType: "navigate_campaigns",
       icon: Sparkles,
-      iconColor: "text-blue-400",
+      iconColor: "text-[#22d3ee]",
     });
   }
 

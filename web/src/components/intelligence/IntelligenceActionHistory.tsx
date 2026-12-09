@@ -79,7 +79,7 @@ export function IntelligenceActionHistory({
     switch (status) {
       case "executed":
         return (
-          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-fit">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#a3e635]/20 text-[#a3e635] border border-[#a3e635]/30 flex items-center gap-1 w-fit">
             <CheckCircle2 size={11} /> EXECUTADO NA META
           </span>
         );
@@ -114,13 +114,13 @@ export function IntelligenceActionHistory({
     <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 shadow-lg space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#0f2a33]">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
+          <div className="p-1.5 rounded-lg bg-[#22d3ee]/10 border border-[#22d3ee]/20 text-[#22d3ee]">
             <History size={16} />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-white flex items-center gap-2">
               Histórico & Auditoria de Ações Executadas
-              <span className="px-2 py-0.2 rounded-full text-[11.5px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <span className="px-2 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#22d3ee]/20 text-[#a5f3fc] border border-[#22d3ee]/30">
                 {historyActions.length} REGISTRO{historyActions.length !== 1 ? "S" : ""}
               </span>
             </h3>
@@ -136,12 +136,12 @@ export function IntelligenceActionHistory({
           className={cn(
             "p-2.5 rounded-lg text-xs flex items-center gap-2 border",
             feedbackMsg.type === "success"
-              ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-300"
+              ? "bg-[#1a2e05]/40 border-[#a3e635]/30 text-[#d9f99d]"
               : "bg-red-950/40 border-red-500/30 text-red-300"
           )}
         >
           {feedbackMsg.type === "success" ? (
-            <CheckCircle2 size={14} className="shrink-0 text-emerald-400" />
+            <CheckCircle2 size={14} className="shrink-0 text-[#a3e635]" />
           ) : (
             <AlertTriangle size={14} className="shrink-0 text-red-400" />
           )}
@@ -151,7 +151,7 @@ export function IntelligenceActionHistory({
 
       {loading ? (
         <div className="py-8 flex flex-col items-center justify-center gap-2 text-zinc-500 text-xs">
-          <Loader2 size={20} className="animate-spin text-blue-400" />
+          <Loader2 size={20} className="animate-spin text-[#22d3ee]" />
           <span>Carregando histórico de auditoria...</span>
         </div>
       ) : historyActions.length === 0 ? (

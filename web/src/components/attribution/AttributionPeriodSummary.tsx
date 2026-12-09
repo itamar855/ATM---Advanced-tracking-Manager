@@ -64,7 +64,7 @@ export function AttributionPeriodSummary({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* 1. Faturamento Atribuído */}
         <div className="bg-[#070d14]/90 border border-[#0f2a33] rounded-lg p-3 flex items-center gap-3">
-          <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+          <div className="p-2.5 rounded-lg bg-[#a3e635]/10 border border-[#a3e635]/20 text-[#a3e635] shrink-0">
             <DollarSign size={18} />
           </div>
           <div className="min-w-0">
@@ -94,7 +94,7 @@ export function AttributionPeriodSummary({
 
         {/* 3. ROAS Real */}
         <div className="bg-[#070d14]/90 border border-[#0f2a33] rounded-lg p-3 flex items-center gap-3">
-          <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0">
+          <div className="p-2.5 rounded-lg bg-[#22d3ee]/10 border border-[#22d3ee]/20 text-[#22d3ee] shrink-0">
             <TrendingUp size={18} />
           </div>
           <div className="min-w-0">
@@ -120,7 +120,7 @@ export function AttributionPeriodSummary({
               {topCampaign ? topCampaign.campaignName : "Nenhuma no período"}
             </div>
             {topCampaign && topCampaign.attributedRevenue > 0 && (
-              <span className="text-[11.5px] text-emerald-400 font-semibold block">
+              <span className="text-[11.5px] text-[#a3e635] font-semibold block">
                 {fmt(topCampaign.attributedRevenue)}
               </span>
             )}

@@ -28,8 +28,8 @@ export function CampaignHealthScore({ spend, revenue, conversions, roas, compact
   if (spend > 50 && calculatedRoas >= 1.2 && conversions > 0) {
     status = 'healthy';
     label = 'Saudável';
-    badgeClass = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-    dotClass = 'bg-emerald-400';
+    badgeClass = 'bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20';
+    dotClass = 'bg-[#a3e635]';
     tooltipReason = `Retorno positivo com ROAS de ${calculatedRoas.toFixed(2)}x e ${conversions} vendas rastreadas.`;
   } else if (spend > 100 && (calculatedRoas < 0.8 || conversions === 0)) {
     status = 'problem';

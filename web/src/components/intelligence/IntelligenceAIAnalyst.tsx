@@ -61,7 +61,7 @@ export function IntelligenceAIAnalyst({ alerts, loading }: IntelligenceAIAnalyst
             {scaleAlerts.length > 0 && (
               <p>
                 🚀 <strong>Oportunidade de Escala Identificada:</strong> Detectamos{" "}
-                <span className="text-emerald-400 font-semibold">{scaleAlerts.length} {scaleAlerts.length === 1 ? "campanha" : "campanhas"}</span> com
+                <span className="text-[#a3e635] font-semibold">{scaleAlerts.length} {scaleAlerts.length === 1 ? "campanha" : "campanhas"}</span> com
                 ROAS real acima da média da conta e CPA controlado no Ledger. O ATM recomenda aumentar o orçamento diário em 15% a 20% de forma gradual para alavancar receita sem inflacionar o CPM.
               </p>
             )}

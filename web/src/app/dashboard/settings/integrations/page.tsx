@@ -1368,7 +1368,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   </button>
                 </div>
 
-                <div className="mt-3 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs flex items-start gap-2.5 leading-relaxed">
+                <div className="mt-3 p-3.5 rounded-xl bg-[#22d3ee]/10 border border-[#22d3ee]/20 text-[#a5f3fc] text-xs flex items-start gap-2.5 leading-relaxed">
                   <span className="text-sm">💡</span>
                   <div>
                     <span className="font-semibold text-white">Como funciona o rastreio Zedy:</span> Copie a <strong>URL do Webhook Zedy</strong> acima e cole no painel da sua loja Zedy em <em>Configurações &gt; Webhooks</em>. Todas as vendas novas cairão automaticamente no ATM em tempo real. Para importar pedidos anteriores em lote, vá até a aba <a href="/dashboard/orders" className="text-white underline font-semibold hover:text-[#a3e635]">Pedidos</a> e use a importação por JSON.
@@ -1652,7 +1652,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
           <div className="rounded-xl border border-[#0f2a33] card shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm shadow-md shadow-indigo-600/20">
+                <div className="w-10 h-10 rounded-xl bg-[#c084fc] flex items-center justify-center text-[#020306] font-semibold text-sm shadow-md shadow-[#c084fc]/20">
                   V
                 </div>
                 <div>
@@ -2258,7 +2258,7 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                   </div>
                   <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#0f2a33]">
                     <span className="text-[11.5px] text-zinc-400 font-semibold uppercase">BMs Encontradas</span>
-                    <p className="text-xs font-semibold text-indigo-400 mt-1">
+                    <p className="text-xs font-semibold text-[#c084fc] mt-1">
                       {diagnosisData.diagnosis_summary?.total_bms_found || 0} BM(s)
                     </p>
                   </div>

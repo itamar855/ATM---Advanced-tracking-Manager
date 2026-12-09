@@ -47,7 +47,7 @@ export function MetricCard({
           {prefix && (
             <span className="text-sm text-[var(--color-text-muted)] mr-1">{prefix}</span>
           )}
-          <span className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+          <span className="text-2xl font-semibold num-mono text-[var(--color-text-primary)] tracking-tight">
             {value}
           </span>
         </div>

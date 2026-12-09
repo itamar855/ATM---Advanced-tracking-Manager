@@ -98,7 +98,7 @@ export function AttributionCampaignRanking({
     if (s.includes("face") || s.includes("meta") || s === "fb") {
       return {
         label: "Facebook Ads",
-        bg: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+        bg: "bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20",
       };
     }
     if (s.includes("goog")) {
@@ -308,15 +308,15 @@ export function AttributionCampaignRanking({
                       </span>
                       <ul className="text-xs space-y-2 text-zinc-300">
                         <li className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#a3e635] shrink-0" />
                           <span>Loja conectada</span>
                         </li>
                         <li className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#a3e635] shrink-0" />
                           <span>Pixel ativo</span>
                         </li>
                         <li className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#a3e635] shrink-0" />
                           <span>Eventos chegando</span>
                         </li>
                         <li className="flex items-center gap-2 text-amber-300 font-semibold pt-1 border-t border-[#0f2a33]">
@@ -360,7 +360,7 @@ export function AttributionCampaignRanking({
                         )}
 
                         {isMaxAssisted && (
-                          <span className="text-[11px] px-1.5 py-0.5 rounded-full font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30 flex items-center gap-0.5 whitespace-nowrap">
+                          <span className="text-[11px] px-1.5 py-0.5 rounded-full font-semibold bg-[#c084fc]/20 text-[#e9d5ff] border border-[#c084fc]/30 flex items-center gap-0.5 whitespace-nowrap">
                             🤝 Mais influência
                           </span>
                         )}
@@ -416,7 +416,7 @@ export function AttributionCampaignRanking({
                       <div className="flex items-center justify-center gap-1.5">
                         <div className="w-14 h-1.5 bg-[#0a121b] rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                            className="h-full bg-[#a3e635] rounded-full transition-all duration-300"
                             style={{ width: `${Math.min(sharePercent, 100)}%` }}
                           />
                         </div>
@@ -429,7 +429,7 @@ export function AttributionCampaignRanking({
                     {/* Ajudaram na compra */}
                     <td className="py-3 px-4 text-center">
                       {camp.assistedCount > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-violet-400 font-semibold bg-violet-500/10 border border-violet-500/20 px-2 py-0.5 rounded-full text-[11px]">
+                        <span className="inline-flex items-center gap-1 text-[#c084fc] font-semibold bg-[#c084fc]/10 border border-[#c084fc]/20 px-2 py-0.5 rounded-full text-[11px]">
                           <GitFork size={11} />
                           {camp.assistedCount}
                         </span>
