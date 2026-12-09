@@ -240,14 +240,14 @@ export function CampaignTable({ campaigns: initialCampaigns, accountCurrency = "
               </th>
               <th className="w-8"></th>
               <th>ESTRUTURA (CAMPANHA / CONJUNTO / ANÚNCIO)</th>
-              <th>STATUS</th>
-              <th>ORÇAMENTO</th>
-              <th className="text-right">GASTO</th>
-              <th className="text-right">RECEITA ATM</th>
-              <th className="text-right">LUCRO</th>
+              <th>Status</th>
+              <th>Orçamento</th>
+              <th className="text-right">Gasto</th>
+              <th className="text-right">Receita atm</th>
+              <th className="text-right">Lucro</th>
               <th className="text-right">ROAS</th>
-              <th className="text-right">CONV. / CPA</th>
-              <th className="text-center">AÇÕES</th>
+              <th className="text-right">Conv. / cpa</th>
+              <th className="text-center">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--color-border-subtle)]">

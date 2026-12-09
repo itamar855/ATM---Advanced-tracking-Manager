@@ -1873,7 +1873,7 @@ export function UtmifyCampaignManager({
       <div className={cn("bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-xl overflow-hidden", mobileViewMode === "cards" ? "hidden sm:block" : "block")}>
         <div className="overflow-x-auto max-h-[600px] overflow-y-auto custom-scrollbar">
           <table className="w-full text-left border-collapse text-[11.5px]">
-            <thead className="bg-[#16171a] text-zinc-400 font-semibold sticky top-0 z-20 border-b border-[var(--color-border-subtle)] uppercase text-[11.5px] tracking-wider">
+            <thead className="bg-[#0f1012] text-[#8a8f98] font-medium sticky top-0 z-20 border-b border-[#1f2125] text-[12px]">
               <tr>
                 <th className="w-8 py-3 px-3 text-center">
                   <input
@@ -1886,37 +1886,37 @@ export function UtmifyCampaignManager({
                     className="rounded border-[#1f2125] bg-[#16171a] text-blue-500 focus:ring-0 cursor-pointer"
                   />
                 </th>
-                <th className="py-3 px-2 text-center w-14">STATUS</th>
+                <th className="py-3 px-2 text-center w-14">Status</th>
                 <th className="py-3 px-3 min-w-[220px]">
                   {activeTab === "accounts" ? "CONTA" : activeTab === "campaigns" ? "CAMPANHA" : activeTab === "adsets" ? "CONJUNTO" : "ANÚNCIO"}
                 </th>
 
                 {activeTab === "accounts" && (
                   <>
-                    <th className="py-3 px-2 text-right">CICLO</th>
-                    <th className="py-3 px-2">CARTÃO</th>
-                    <th className="py-3 px-2 text-center">STATUS DA CONTA</th>
-                    <th className="py-3 px-2 text-right">TOTAL GASTO</th>
+                    <th className="py-3 px-2 text-right">Ciclo</th>
+                    <th className="py-3 px-2">Cartão</th>
+                    <th className="py-3 px-2 text-center">Status da conta</th>
+                    <th className="py-3 px-2 text-right">Total gasto</th>
                   </>
                 )}
 
                 {activeTab !== "accounts" && (
                   <>
-                    <th className="py-3 px-2 text-right">ORÇAMENTO</th>
-                    <th className="py-3 px-2 text-center min-w-[130px]">ÚLT. ATUALIZAÇÃO</th>
+                    <th className="py-3 px-2 text-right">Orçamento</th>
+                    <th className="py-3 px-2 text-center min-w-[130px]">Últ. atualização</th>
                   </>
                 )}
 
-                <th className="py-3 px-2 text-center">VENDAS</th>
+                <th className="py-3 px-2 text-center">Vendas</th>
                 <th className="py-3 px-2 text-right">CPA</th>
-                <th className="py-3 px-2 text-right">GASTOS</th>
-                <th className="py-3 px-2 text-right">FATURAMENTO</th>
-                <th className="py-3 px-2 text-right">LUCRO</th>
+                <th className="py-3 px-2 text-right">Gastos</th>
+                <th className="py-3 px-2 text-right">Faturamento</th>
+                <th className="py-3 px-2 text-right">Lucro</th>
                 <th className="py-3 px-2 text-center">ROAS</th>
-                <th className="py-3 px-2 text-center">MARGEM</th>
+                <th className="py-3 px-2 text-center">Margem</th>
                 <th className="py-3 px-2 text-center">ROI</th>
                 <th className="py-3 px-2 text-center">IC</th>
-                <th className="py-3 px-2 text-right pr-4">CPI</th>
+                <th className="py-3 px-2 text-right pr-4">Cpi</th>
               </tr>
             </thead>
 
