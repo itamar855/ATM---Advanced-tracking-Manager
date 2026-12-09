@@ -70,9 +70,10 @@ export function parseZedy(payload: any): AdapterResult {
     payload.charges?.[0]?.last_transaction?.qr_code || payload.charges?.[0]?.last_transaction?.pix_code ||
     payload.charges?.[0]?.last_transaction?.pix_qr_code || payload.point_of_interaction?.transaction_data?.qr_code
   );
-  const isWaitingPayment =
-    ["waiting_payment", "aguardando_pagamento", "pending", "created"].includes(status) || status.includes("pix");
-  const isPixPending = !isAbandon && (isExplicitPix || (isPix && (isWaitingPayment || isPending || hasPixData)));
+  // "pending"/"created" não contam: a Zedy manda ORDER_CREATED assim que o cliente entra no checkout,
+  // já com o PIX selecionado como método. PIX gerado de verdade vem como PIX_CREATED, aguardando pagamento ou com o QR.
+  const isWaitingPayment = ["waiting_payment", "aguardando_pagamento"].includes(status) || status.includes("pix");
+  const isPixPending = !isAbandon && (isExplicitPix || (isPix && (isWaitingPayment || hasPixData)));
   const hasBoletoData = Boolean(
     payload.boleto_url || payload.boleto_barcode || payload.barcode ||
     payload.boleto?.barcode || payload.boleto?.url || payload.billet_or_pix_url
@@ -102,6 +103,7 @@ export function parseZedy(payload: any): AdapterResult {
     conversion: {
       kind,
       source: "zedy",
+      sourceEvent: [eventType, status].filter(Boolean).join("/") || undefined,
       orderId,
       value: parseZedyValue(payload),
       currency: payload.currency || "BRL",

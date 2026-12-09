@@ -272,6 +272,16 @@ async function saveOrder(storeId: string, input: ConversionInput): Promise<void>
         return;
       }
     }
+    // PIX gerado depois do checkout: o pedido "created" sobe para "pix_pending" (o upsert abaixo o ignoraria)
+    if (status === "pix_pending") {
+      const { error: upErr } = await supabase
+        .from("orders")
+        .update({ status, payment_method: row.payment_method, value: row.value })
+        .eq("store_id", storeId)
+        .eq("order_id", input.orderId)
+        .eq("status", "created");
+      if (upErr) throw upErr;
+    }
     const { error } = await supabase
       .from("orders")
       .upsert(row, { onConflict: "store_id,order_id", ignoreDuplicates: isPending });
@@ -495,6 +505,7 @@ export async function processConversion(
     order_details: {
       order_id: input.orderId,
       source: input.source,
+      source_event: input.sourceEvent || undefined,
       kind: input.kind,
       value: input.value,
       currency: input.currency,

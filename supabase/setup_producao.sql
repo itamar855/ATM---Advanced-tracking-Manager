@@ -1,6 +1,6 @@
 -- =====================================================================
 -- ATM - SETUP COMPLETO DO BANCO (gerado por scripts/build-setup-sql.js, não editar à mão)
--- Gerado a partir de 32 migrations: 001_create_tenants.sql até 032_reconcile_store_columns.sql
+-- Gerado a partir de 33 migrations: 001_create_tenants.sql até 033_events_updated_at_buffered.sql
 -- =====================================================================
 -- Como usar: Supabase > SQL Editor > New query > colar este arquivo inteiro > Run.
 -- Pode rodar em banco vazio, em banco com parte das tabelas e quantas vezes quiser.
@@ -1932,6 +1932,25 @@ SELECT u.id,
 FROM auth.users u
 WHERE u.email IS NOT NULL
 ON CONFLICT DO NOTHING$atm_sql$);
+SELECT pg_temp.atm_exec('033_events_updated_at_buffered #1', $atm_sql$ALTER TABLE public.events ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT now()$atm_sql$);
+SELECT pg_temp.atm_exec('033_events_updated_at_buffered #2', $atm_sql$DO $$
+DECLARE c RECORD;
+BEGIN
+    FOR c IN
+        SELECT conname FROM pg_constraint
+        WHERE conrelid = 'public.events'::regclass
+          AND contype = 'c'
+          AND pg_get_constraintdef(oid) ILIKE '%status%'
+    LOOP
+        EXECUTE format('ALTER TABLE public.events DROP CONSTRAINT %I', c.conname);
+    END LOOP;
+
+    ALTER TABLE public.events
+        ADD CONSTRAINT events_status_check
+        CHECK (status IN ('pending', 'buffered', 'processing', 'sent', 'accepted', 'rejected', 'deduped', 'failed'))
+        NOT VALID;
+END $$$atm_sql$);
+SELECT pg_temp.atm_exec('033_events_updated_at_buffered #3', $atm_sql$CREATE INDEX IF NOT EXISTS idx_events_store_updated ON public.events(store_id, updated_at DESC)$atm_sql$);
 
 -- Colunas antigas NOT NULL que o código não conhece passam a aceitar vazio (senão os INSERT falham).
 DO $relax$
@@ -1944,7 +1963,7 @@ BEGIN
   ('integrations', ARRAY['id', 'store_id', 'platform', 'pixel_id', 'access_token_enc', 'api_version', 'status', 'config', 'last_health_check', 'last_error', 'created_at', 'updated_at']),
   ('sessions', ARRAY['id', 'store_id', 'track_id', 'fbp', 'fbc', 'fbclid', 'client_ip', 'client_user_agent', 'landing_page', 'event_source_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'enrichment_count', 'created_at', 'updated_at', 'expires_at']),
   ('orders', ARRAY['id', 'store_id', 'order_id', 'session_id', 'track_id', 'customer_email_hash', 'customer_phone_hash', 'customer_external_id', 'customer_first_name_hash', 'customer_last_name_hash', 'value', 'currency', 'products', 'address', 'payment_method', 'status', 'order_created_at', 'order_paid_at', 'refunded_at', 'refund_value', 'created_at', 'subscription_id']),
-  ('events', ARRAY['id', 'store_id', 'integration_id', 'order_id', 'event_name', 'event_id', 'source', 'status', 'payload_hash', 'user_data_keys', 'health_score', 'meta_response', 'latency_ms', 'attempt_count', 'created_at', 'sent_at']),
+  ('events', ARRAY['id', 'store_id', 'integration_id', 'order_id', 'event_name', 'event_id', 'source', 'status', 'payload_hash', 'user_data_keys', 'health_score', 'meta_response', 'latency_ms', 'attempt_count', 'created_at', 'sent_at', 'updated_at']),
   ('event_attempts', ARRAY['id', 'event_id', 'attempt', 'status_code', 'response', 'latency_ms', 'error', 'created_at']),
   ('diagnostics', ARRAY['id', 'store_id', 'type', 'severity', 'entity_type', 'entity_id', 'title', 'description', 'evidence', 'state', 'resolved_at', 'created_at']),
   ('campaign_costs', ARRAY['id', 'store_id', 'integration_id', 'date', 'campaign_id', 'campaign_name', 'adset_id', 'adset_name', 'ad_id', 'ad_name', 'spend', 'impressions', 'clicks', 'reach', 'cpm', 'cpc', 'ctr', 'currency', 'synced_at']),

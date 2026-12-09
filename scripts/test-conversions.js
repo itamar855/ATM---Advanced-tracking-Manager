@@ -192,6 +192,20 @@ test("PIX_CREATED → payment_pending pix", () => {
 });
 test("ORDER_CREATED sem método → checkout_started", () =>
   eq(parseZedy({ eventType: "ORDER_CREATED", orderId: "Z3", value: 10 }).conversion.kind, "checkout_started"));
+test("ORDER_CREATED com PIX só selecionado (sem QR) → checkout_started, não PIX gerado", () =>
+  eq(parseZedy({ eventType: "ORDER_CREATED", orderId: "Z3b", status: "pending", paymentMethod: "pix", value: 10 }).conversion.kind, "checkout_started"));
+test("ORDER_CREATED status created com PIX selecionado → checkout_started", () =>
+  eq(parseZedy({ eventType: "ORDER_CREATED", orderId: "Z3c", status: "created", paymentMethod: "PIX", value: 10 }).conversion.kind, "checkout_started"));
+test("PIX_CREATED com waiting_payment e pixQrCode → payment_pending pix", () => {
+  const r = parseZedy({ eventType: "PIX_CREATED", orderId: "Z3d", status: "waiting_payment", paymentMethod: "pix", pixQrCode: "000201...", totalPriceInCents: 4700 });
+  eq([r.conversion.kind, r.conversion.paymentMethod], ["payment_pending", "pix"]);
+});
+test("ORDER_CREATED já com QR do PIX → payment_pending pix", () =>
+  eq(parseZedy({ eventType: "ORDER_CREATED", orderId: "Z3e", paymentMethod: "pix", pixQrCode: "000201..." }).conversion.kind, "payment_pending"));
+test("pedido aguardando pagamento no PIX (sem ser ORDER_CREATED) → payment_pending", () =>
+  eq(parseZedy({ eventType: "ORDER_PENDING", orderId: "Z3f", status: "waiting_payment", paymentMethod: "pix" }).conversion.kind, "payment_pending"));
+test("guarda o evento original da Zedy para diagnóstico", () =>
+  eq(parseZedy({ eventType: "PIX_CREATED", orderId: "Z3g", status: "waiting_payment" }).conversion.sourceEvent, "PIX_CREATED/waiting_payment"));
 test("evento que não é venda é ignorado", () => ok(parseZedy({ eventType: "REFUND_REQUESTED", orderId: "Z4" }).ignored));
 test("sem orderId → erro (antes virava o texto 'undefined')", () => ok(!parseZedy({ eventType: "ORDER_PAID" }).ok));
 test("track_id vem da URL do checkout", () =>

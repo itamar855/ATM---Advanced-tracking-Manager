@@ -92,7 +92,7 @@ export async function updateEventResult(
       payload.created_at = createdAt;
     }
 
-    await fetch(`${getSupabaseUrl()}/rest/v1/events`, {
+    const res = await fetch(`${getSupabaseUrl()}/rest/v1/events?on_conflict=store_id,event_id,source`, {
       method: "POST",
       headers: {
         apikey: getServiceRoleKey(),
@@ -102,6 +102,11 @@ export async function updateEventResult(
       },
       body: JSON.stringify(payload),
     });
+    // fetch não lança erro em 4xx/5xx: sem esta checagem o evento se perdia sem aviso nenhum
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.error(`[Dedup Engine] O banco recusou o evento ${eventId} (HTTP ${res.status}): ${detail.slice(0, 300)}`);
+    }
   } catch (error: any) {
     console.error(`[Dedup Engine] Falha ao registrar evento ${eventId}:`, error.message);
   }

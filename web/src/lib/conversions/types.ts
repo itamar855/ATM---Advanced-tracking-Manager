@@ -36,6 +36,8 @@ export interface ConversionInput {
   kind: ConversionKind;
   /** Origem: "zedy", "vega", "gateway7", "api"... Só para log e painel. */
   source: string;
+  /** Evento original da origem (ex.: "PIX_CREATED/waiting_payment"). Só para diagnóstico no painel. */
+  sourceEvent?: string;
   /** ID do pedido / transação / lead na origem. Usado para deduplicar. */
   orderId: string;
   /** Sobrescreve o event_id enviado à Meta (para deduplicar com o pixel do navegador). */
