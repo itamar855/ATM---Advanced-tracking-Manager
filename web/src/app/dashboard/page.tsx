@@ -53,6 +53,13 @@ interface PaymentMethods {
   boleto: { count: number; percent: number };
 }
 
+interface TopProduct {
+  name: string;
+  quantity: number;
+  revenue: number;
+  orders: number;
+}
+
 interface TrafficSource {
   name: string;
   count: number;
@@ -101,6 +108,7 @@ export default function DashboardResumoPage() {
     { name: "N/A", count: 0, percent: 0 },
   ]);
 
+  const [topProducts, setTopProducts] = useState<TopProduct[]>([]);
   const [availableAccounts, setAvailableAccounts] = useState<Array<{ id: string; name: string }>>([]);
   const [usdBrlRate, setUsdBrlRate] = useState(5.1627);
 
@@ -122,6 +130,7 @@ export default function DashboardResumoPage() {
           setPnl(data.pnl || null);
           if (data.payment_methods) setPaymentMethods(data.payment_methods);
           if (data.traffic_sources) setTrafficSources(data.traffic_sources);
+          setTopProducts(Array.isArray(data.top_products) ? data.top_products : []);
           if (data.available_accounts) setAvailableAccounts(data.available_accounts);
           if (data.usdBrlRate) setUsdBrlRate(data.usdBrlRate);
         }
@@ -350,6 +359,59 @@ export default function DashboardResumoPage() {
           )}
         </KpiStrip>
       )}
+
+      {/* Produtos mais vendidos */}
+      <Panel
+        title="Produtos mais vendidos"
+        description="Pedidos pagos no período, de todas as contas"
+        bodyClassName="p-0"
+      >
+        {topProducts.length === 0 ? (
+          <p className="text-[13px] text-[#6b6f76] py-8 text-center">
+            {loading ? "Carregando…" : "Nenhum produto vendido no período."}
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th className="w-8">#</th>
+                  <th>Produto</th>
+                  <th className="text-right">Unidades</th>
+                  <th className="text-right">Pedidos</th>
+                  <th className="text-right">Faturamento</th>
+                  <th className="w-[28%] hidden md:table-cell">Participação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(() => {
+                  const total = topProducts.reduce((t, p) => t + p.revenue, 0) || 1;
+                  return topProducts.map((p, i) => {
+                    const share = (p.revenue / total) * 100;
+                    return (
+                      <tr key={p.name}>
+                        <td className="num text-[#6b6f76]">{i + 1}</td>
+                        <td className="text-[#f2f3f5] font-medium max-w-[280px] truncate" title={p.name}>{p.name}</td>
+                        <td className="num text-right">{p.quantity}</td>
+                        <td className="num text-right">{p.orders}</td>
+                        <td className="num text-right text-[#f2f3f5] font-medium">{fmt(p.revenue)}</td>
+                        <td className="hidden md:table-cell">
+                          <div className="flex items-center gap-2">
+                            <div className="flex-1 h-1.5 bg-[#1c1d21] rounded-full overflow-hidden">
+                              <div className="h-full bg-[#4d8eff] rounded-full" style={{ width: `${share}%` }} />
+                            </div>
+                            <span className="num text-[12px] text-[#6b6f76] w-9 text-right">{share.toFixed(0)}%</span>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  });
+                })()}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
 
       {/* Pagamento + fonte */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

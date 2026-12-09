@@ -664,6 +664,47 @@ export async function GET(request: NextRequest) {
     const iqPercent = totalOrders > 0 ? ((iqSalesCount / totalOrders) * 100).toFixed(1) : "0";
     const naPercent = totalOrders > 0 ? ((naSalesCount / totalOrders) * 100).toFixed(1) : "0";
 
+    // Produtos mais vendidos no período (pedidos pagos do projeto, todas as contas)
+    const topProducts: { name: string; quantity: number; revenue: number; orders: number }[] = [];
+    try {
+      const { data: paidOrders } = await supabase
+        .from("orders")
+        .select("products, value")
+        .eq("store_id", storeId)
+        .eq("status", "paid")
+        .gte("order_paid_at", effectiveStartDate)
+        .lte("order_paid_at", queryEndUtc)
+        .limit(5000);
+      const agg = new Map<string, { name: string; quantity: number; revenue: number; orders: number }>();
+      for (const o of paidOrders || []) {
+        const items = Array.isArray(o.products) ? o.products : [];
+        const orderValue = Number(o.value) || 0;
+        const itemsTotal = items.reduce((t: number, p: any) => t + (Number(p?.price) || 0) * (Number(p?.quantity) || 1), 0);
+        for (const p of items) {
+          const name = String(p?.name || p?.title || p?.id || "").trim();
+          if (!name) continue;
+          const qty = Number(p?.quantity) || 1;
+          const line = (Number(p?.price) || 0) * qty;
+          // Sem preço por item: divide o valor do pedido entre os itens
+          const revenue = itemsTotal > 0 ? line : orderValue / items.length;
+          const key = name.toLowerCase();
+          const cur = agg.get(key) || { name, quantity: 0, revenue: 0, orders: 0 };
+          cur.quantity += qty;
+          cur.revenue += revenue;
+          cur.orders += 1;
+          agg.set(key, cur);
+        }
+      }
+      topProducts.push(
+        ...[...agg.values()]
+          .sort((a, b) => b.revenue - a.revenue || b.quantity - a.quantity)
+          .slice(0, 8)
+          .map((p) => ({ ...p, revenue: Math.round(p.revenue * 100) / 100 }))
+      );
+    } catch (e) {
+      console.warn("[Dashboard] produtos mais vendidos:", e);
+    }
+
     const responsePayload = {
       ok: true,
       usdBrlRate,
@@ -722,6 +763,7 @@ export async function GET(request: NextRequest) {
         { name: "iq", count: iqSalesCount, percent: Number(iqPercent) },
         { name: "N/A", count: naSalesCount, percent: Number(naPercent) },
       ],
+      top_products: topProducts,
       available_accounts: availableAccounts,
       meta_permission_error: metaPermissionError,
     };
