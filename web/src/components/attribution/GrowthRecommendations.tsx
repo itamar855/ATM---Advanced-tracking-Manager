@@ -61,7 +61,7 @@ export function GrowthRecommendations({
       id: 'scale',
       type: 'scale' as const,
       icon: TrendingUp,
-      badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+      badgeColor: 'bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20',
       title: `Avaliar aumento de investimento: ${top.name}`,
       reason: `Essa campanha possui retorno e faturamento significativamente acima da média da conta.`,
       usedData: [
@@ -104,7 +104,7 @@ export function GrowthRecommendations({
       id: 'observe',
       type: 'observe' as const,
       icon: Eye,
-      badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+      badgeColor: 'bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20',
       title: `Manter em observação: ${target.name}`,
       reason: `Maturidade estatística ainda em construção no período.`,
       usedData: [
@@ -123,11 +123,11 @@ export function GrowthRecommendations({
   }
 
   return (
-    <div className="bg-[#111C44]/40 border border-[#2B3674] rounded-xl p-5 mb-6 backdrop-blur-sm">
+    <div className="bg-[#070d14]/40 border border-[#23252a] rounded-xl p-5 mb-6">
       <div className="flex items-center gap-2 mb-4">
-        <Sparkles className="w-5 h-5 text-indigo-400" />
+        <Sparkles className="w-5 h-5 text-[#c084fc]" />
         <h3 className="text-base font-semibold text-white">Recomendações de crescimento</h3>
-        <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 ml-auto">
+        <span className="text-xs px-2 py-0.5 rounded-full bg-[#c084fc]/10 text-[#e9d5ff] border border-[#c084fc]/20 ml-auto">
           Auditável por Dados
         </span>
       </div>
@@ -138,7 +138,7 @@ export function GrowthRecommendations({
           return (
             <div
               key={rec.id}
-              className="bg-[#0B1437]/80 border border-[#1B255A] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
+              className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-[#c084fc]/40 transition-all"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -153,28 +153,28 @@ export function GrowthRecommendations({
                 <div className="space-y-2 text-xs text-slate-300 mb-3">
                   <p><strong className="text-slate-200">Motivo:</strong> {rec.reason}</p>
 
-                  <div className="bg-[#0B1437] border border-[#1B255A] p-2.5 rounded space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                  <div className="bg-[#020306] border border-[#23252a] p-2.5 rounded space-y-1">
+                    <span className="text-[11.5px] font-semibold text-slate-400 block">
                       Dados usados:
                     </span>
                     {rec.usedData.map((item, idx) => (
                       <div key={idx} className="flex items-center gap-1.5 text-[11px] text-slate-300">
-                        <CheckCircle2 className="w-3 h-3 text-indigo-400 shrink-0" />
+                        <CheckCircle2 className="w-3 h-3 text-[#c084fc] shrink-0" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
 
-                  <p className="text-indigo-300 pt-1"><strong className="text-indigo-200">Ação sugerida:</strong> {rec.actionSuggested}</p>
+                  <p className="text-[#e9d5ff] pt-1"><strong className="text-[#e9d5ff]">Ação sugerida:</strong> {rec.actionSuggested}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 mt-3 pt-2 border-t border-[#1B255A]">
+              <div className="flex items-center gap-2 mt-3 pt-2 border-t border-[#23252a]">
                 {onReviewAction && rec.type === 'scale' && (
                   <button
                     type="button"
                     onClick={() => onReviewAction(rec.campaignName, rec.campaignId)}
-                    className="px-3 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5 text-amber-300" />
                     <span>Revisar proposta (+10%)</span>

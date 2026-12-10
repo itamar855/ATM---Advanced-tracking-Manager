@@ -14,8 +14,8 @@ export function HealthGauge({ score, size = "md", showLabel = true }: HealthGaug
   const strokeDashoffset = circumference - (score / 100) * circumference;
 
   const sizes = {
-    sm: { container: "w-16 h-16", text: "text-sm", label: "text-[8px]" },
-    md: { container: "w-24 h-24", text: "text-xl", label: "text-[10px]" },
+    sm: { container: "w-16 h-16", text: "text-sm", label: "text-[11px]" },
+    md: { container: "w-24 h-24", text: "text-xl", label: "text-[11.5px]" },
     lg: { container: "w-32 h-32", text: "text-3xl", label: "text-xs" },
   };
 
@@ -58,7 +58,7 @@ export function HealthGauge({ score, size = "md", showLabel = true }: HealthGaug
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className={cn("font-bold", s.text, info.color)}>{score}</span>
+          <span className={cn("font-semibold", s.text, info.color)}>{score}</span>
         </div>
       </div>
       {showLabel && (

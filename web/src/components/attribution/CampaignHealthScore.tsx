@@ -28,8 +28,8 @@ export function CampaignHealthScore({ spend, revenue, conversions, roas, compact
   if (spend > 50 && calculatedRoas >= 1.2 && conversions > 0) {
     status = 'healthy';
     label = 'Saudável';
-    badgeClass = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-    dotClass = 'bg-emerald-400';
+    badgeClass = 'bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20';
+    dotClass = 'bg-[#a3e635]';
     tooltipReason = `Retorno positivo com ROAS de ${calculatedRoas.toFixed(2)}x e ${conversions} vendas rastreadas.`;
   } else if (spend > 100 && (calculatedRoas < 0.8 || conversions === 0)) {
     status = 'problem';
@@ -50,10 +50,10 @@ export function CampaignHealthScore({ spend, revenue, conversions, roas, compact
       </span>
 
       {/* Tooltip explicativo */}
-      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-[#0B1437] border border-[#2B3674] text-xs text-slate-200 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-30">
+      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 bg-[#020306] border border-[#23252a] text-xs text-slate-200 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-30">
         <p className="font-semibold text-white mb-1">Saúde da campanha: {label}</p>
         <p className="text-slate-300 text-[11px] leading-snug">{tooltipReason}</p>
-        <div className="mt-1.5 pt-1.5 border-t border-[#1B255A] text-[10px] text-slate-400">
+        <div className="mt-1.5 pt-1.5 border-t border-[#23252a] text-[11.5px] text-slate-400">
           Classificação baseada nos dados de gasto, receita e vendas do período.
         </div>
       </div>

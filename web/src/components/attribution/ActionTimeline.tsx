@@ -140,26 +140,26 @@ export function ActionTimeline({
   }
 
   return (
-    <div className="bg-[#0B1437]/90 border border-[#1B255A] rounded-xl p-4 space-y-3">
-      <div className="flex items-center justify-between border-b border-[#1B255A] pb-2">
-        <span className="text-xs font-bold text-white flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-indigo-400" />
+    <div className="bg-[#020306]/90 border border-[#23252a] rounded-xl p-4 space-y-3">
+      <div className="flex items-center justify-between border-b border-[#23252a] pb-2">
+        <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+          <Clock className="w-3.5 h-3.5 text-[#c084fc]" />
           Histórico da Decisão (Audit Trail & Aprendizado)
         </span>
-        <span className="text-[10px] text-slate-400 font-mono">Governança Operacional</span>
+        <span className="text-[11.5px] text-slate-400 font-mono">Governança Operacional</span>
       </div>
 
-      <div className="relative pl-4 space-y-4 border-l border-[#1B255A] ml-2 my-1">
+      <div className="relative pl-4 space-y-4 border-l border-[#23252a] ml-2 my-1">
         {steps.map((step, idx) => {
           let dotColor = 'bg-slate-600';
           let textColor = 'text-slate-400';
 
           if (step.status === 'done') {
-            dotColor = 'bg-emerald-400';
+            dotColor = 'bg-[#a3e635]';
             textColor = 'text-slate-200';
           } else if (step.status === 'current') {
-            dotColor = 'bg-indigo-400 animate-pulse';
-            textColor = 'text-indigo-300 font-semibold';
+            dotColor = 'bg-[#c084fc] animate-pulse';
+            textColor = 'text-[#e9d5ff] font-semibold';
           } else if (step.status === 'failed') {
             dotColor = 'bg-rose-400';
             textColor = 'text-rose-300';
@@ -169,19 +169,19 @@ export function ActionTimeline({
             <div key={idx} className="relative group">
               {/* Dot */}
               <div
-                className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${dotColor} border-2 border-[#0B1437]`}
+                className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${dotColor} border-2 border-[#020306]`}
               />
 
               <div className="flex items-baseline justify-between gap-2">
-                <span className={`text-xs font-bold ${textColor}`}>{step.title}</span>
-                {step.time && <span className="text-[10px] text-slate-500 font-mono">{step.time}</span>}
+                <span className={`text-xs font-semibold ${textColor}`}>{step.title}</span>
+                {step.time && <span className="text-[11.5px] text-slate-500 font-mono">{step.time}</span>}
               </div>
 
               <p className="text-[11px] text-slate-400 leading-snug mt-0.5">{step.description}</p>
 
               {step.user && (
-                <div className="flex items-center gap-1 text-[10px] text-indigo-300/80 mt-1">
-                  <User className="w-3 h-3 text-indigo-400" />
+                <div className="flex items-center gap-1 text-[11.5px] text-[#e9d5ff]/80 mt-1">
+                  <User className="w-3 h-3 text-[#c084fc]" />
                   <span>Executado por: {step.user}</span>
                 </div>
               )}

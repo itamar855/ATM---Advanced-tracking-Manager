@@ -9,11 +9,11 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-[#0B0E14]">
+    <div className="flex min-h-screen">
       <Sidebar />
       <div className="flex-1 ml-0 md:ml-[var(--sidebar-width)] transition-all duration-300 min-w-0">
         <Header />
-        <main className="p-3 md:p-6 bg-glow min-h-[calc(100vh-4rem)] pb-24 md:pb-6">
+        <main className="p-3 md:p-6 min-h-[calc(100vh-4rem)] pb-24 md:pb-6">
           <StoreGuard>
             {children}
           </StoreGuard>

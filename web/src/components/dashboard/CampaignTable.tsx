@@ -22,7 +22,7 @@ interface CampaignTableProps {
 
 export function CampaignTable({ campaigns }: CampaignTableProps) {
   return (
-    <div className="glass-card overflow-hidden">
+    <div className="card overflow-hidden">
       <div className="px-5 py-4 border-b border-[var(--color-border-default)]">
         <div className="flex items-center justify-between">
           <div>
@@ -67,7 +67,7 @@ export function CampaignTable({ campaigns }: CampaignTableProps) {
                 <td>
                   <span
                     className={cn(
-                      "badge text-[10px]",
+                      "badge text-[11.5px]",
                       campaign.status === "active" && "badge-success",
                       campaign.status === "paused" && "badge-warning",
                       campaign.status === "error" && "badge-danger"
@@ -134,7 +134,7 @@ export function CampaignTable({ campaigns }: CampaignTableProps) {
                 <td className="text-right">
                   <span
                     className={cn(
-                      "inline-flex items-center justify-center w-9 h-9 rounded-lg text-xs font-bold",
+                      "inline-flex items-center justify-center w-9 h-9 rounded-lg text-xs font-semibold",
                       campaign.healthScore >= 85 &&
                         "bg-[var(--color-success-500)]/15 text-[var(--color-success-400)]",
                       campaign.healthScore >= 60 &&

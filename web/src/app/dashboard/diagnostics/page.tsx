@@ -52,22 +52,22 @@ export default function DiagnosticsPage() {
   return (
     <div className="space-y-6 fade-in max-w-4xl mx-auto pb-12 select-none">
       <div>
-        <h1 className="text-xl font-bold text-white tracking-tight">
+        <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
           Alertas & Diagnósticos
         </h1>
-        <p className="text-[13px] text-white/40 mt-1">
+        <p className="text-[13px] text-[#8ba4ae] mt-1">
           Monitoramento ativo do sinal de dados e detecção de duplicidades server-side
         </p>
       </div>
 
       {/* Seção de Recuperação de Conversões (Contingência) */}
-      <div className="bg-[#18181a] border border-white/[0.06] rounded-2xl p-6 space-y-4 shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-            <CheckCircle2 size={16} className="text-[#2997ff]" />
+            <CheckCircle2 size={16} className="text-[#22d3ee]" />
             Recuperação de Conversões (Contingência)
           </h2>
-          <p className="text-[12.5px] text-white/40 mt-1 leading-relaxed">
+          <p className="text-[12.5px] text-[#8ba4ae] mt-1 leading-relaxed">
             Se a Meta perdeu eventos por conta de um pixel quebrado, você pode forçar o reenvio (somente eventos com menos de 7 dias serão deduplicados com segurança).
           </p>
         </div>
@@ -75,12 +75,12 @@ export default function DiagnosticsPage() {
         <div className="flex flex-col gap-3">
           <div className="flex items-end gap-3 flex-wrap">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-white/40 uppercase tracking-wider block">Data Base do Resgate</label>
+              <label className="text-[11px] font-semibold text-[#8ba4ae] block">Data Base do Resgate</label>
               <input 
                 type="date" 
                 id="recoveryDate"
                 defaultValue={new Date(Date.now() - 86400000).toISOString().split('T')[0]} 
-                className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-2 text-xs text-white/90 focus:outline-none focus:border-[#2997ff]/40 transition-colors" 
+                className="bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] focus:outline-none focus:border-[#22d3ee]/40 transition-colors" 
                 disabled={isRecovering}
               />
             </div>
@@ -117,7 +117,7 @@ export default function DiagnosticsPage() {
                   setIsRecovering(false);
                 }
               }}
-              className="px-4 py-2 rounded-xl bg-[#2997ff] hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold transition-all mb-[1px] flex items-center gap-2 shadow-[0_4px_14px_rgba(41,151,255,0.25)]"
+              className="px-4 py-2 rounded-xl bg-[#22d3ee] hover:bg-[#67e8f9] disabled:opacity-50 disabled:cursor-not-allowed text-[#020306] text-xs font-semibold transition-all mb-[1px] flex items-center gap-2"
             >
               {isRecovering ? (
                 <>
@@ -131,7 +131,7 @@ export default function DiagnosticsPage() {
           </div>
           
           {recoveryMsg && (
-            <div className={`text-xs px-3.5 py-2.5 rounded-xl border ${recoveryMsg.type === 'success' ? 'bg-[#30d158]/10 border-[#30d158]/20 text-[#30d158]' : 'bg-[#ff453a]/10 border-[#ff453a]/20 text-[#ff453a]'}`}>
+            <div className={`text-xs px-3.5 py-2.5 rounded-xl border ${recoveryMsg.type === 'success' ? 'bg-[#a3e635]/10 border-[#a3e635]/20 text-[#a3e635]' : 'bg-[#ff4d6d]/10 border-[#ff4d6d]/20 text-[#ff4d6d]'}`}>
               {recoveryMsg.text}
             </div>
           )}
@@ -142,38 +142,38 @@ export default function DiagnosticsPage() {
         {list.map((d) => (
           <div
             key={d.id}
-            className={`bg-[#18181a] border border-white/[0.06] rounded-2xl p-5 flex items-start gap-4 border-l-4 shadow-[0_8px_24px_rgba(0,0,0,0.3)] ${
+            className={`bg-[#070d14] border border-[#0f2a33] rounded-xl p-5 flex items-start gap-4 border-l-4 ${
               d.severity === "critical"
-                ? "border-l-[#ff453a]"
+                ? "border-l-[#ff4d6d]"
                 : d.severity === "warning"
                 ? "border-l-[#ffd60a]"
-                : "border-l-[#2997ff]"
+                : "border-l-[#22d3ee]"
             }`}
           >
             <div className="mt-0.5 shrink-0">
               {d.severity === "critical" ? (
-                <ShieldAlert size={20} className="text-[#ff453a]" />
+                <ShieldAlert size={20} className="text-[#ff4d6d]" />
               ) : d.severity === "warning" ? (
                 <AlertTriangle size={20} className="text-[#ffd60a]" />
               ) : (
-                <AlertCircle size={20} className="text-[#2997ff]" />
+                <AlertCircle size={20} className="text-[#22d3ee]" />
               )}
             </div>
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-white/90">
+                <h4 className="text-sm font-semibold text-[#e6e7ea]">
                   {d.title}
                 </h4>
-                <span className="text-[11px] text-white/30">
+                <span className="text-[11px] text-[#6b8792]">
                   {formatRelativeTime(d.created_at)}
                 </span>
               </div>
-              <p className="text-[12.5px] text-white/50 mt-1 leading-relaxed">
+              <p className="text-[12.5px] text-[#8ba4ae] mt-1 leading-relaxed">
                 {d.description}
               </p>
               {d.evidence && Object.keys(d.evidence).length > 0 && (
-                <pre className="mt-3 text-[11px] bg-white/[0.03] p-3 rounded-xl border border-white/[0.06] text-white/60 overflow-x-auto font-mono">
+                <pre className="mt-3 text-[11px] bg-white/[0.03] p-3 rounded-xl border border-[#0f2a33] text-[#aac2ca] overflow-x-auto font-mono">
                   {JSON.stringify(d.evidence, null, 2)}
                 </pre>
               )}

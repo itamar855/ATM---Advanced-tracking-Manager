@@ -47,7 +47,7 @@ function CustomTooltip({ active, payload, label }: any) {
 
 export function PLChart({ data }: PLChartProps) {
   return (
-    <div className="glass-card p-5">
+    <div className="card p-5">
       <div className="flex items-center justify-between mb-5">
         <div>
           <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">

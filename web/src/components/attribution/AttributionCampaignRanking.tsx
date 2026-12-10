@@ -98,7 +98,7 @@ export function AttributionCampaignRanking({
     if (s.includes("face") || s.includes("meta") || s === "fb") {
       return {
         label: "Facebook Ads",
-        bg: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+        bg: "bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20",
       };
     }
     if (s.includes("goog")) {
@@ -115,7 +115,7 @@ export function AttributionCampaignRanking({
     }
     return {
       label: src.toUpperCase() || "DIRETO",
-      bg: "bg-zinc-800 text-zinc-400 border-zinc-700",
+      bg: "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
     };
   };
 
@@ -138,13 +138,13 @@ export function AttributionCampaignRanking({
   }, [campaigns]);
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl overflow-hidden shadow-xl space-y-0 mb-6">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl overflow-hidden shadow-xl space-y-0 mb-6">
       {/* Header com Filtro de Busca e Atalhos Visuais */}
-      <div className="p-4 border-b border-zinc-800/80 space-y-3">
+      <div className="p-4 border-b border-[#0f2a33] space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-white">Ranking de campanhas com ação direta</span>
-            <span className="text-xs text-zinc-500 bg-zinc-800/60 px-2 py-0.5 rounded-full border border-zinc-700/50">
+            <span className="text-sm font-semibold text-white">Ranking de campanhas com ação direta</span>
+            <span className="text-xs text-zinc-500 bg-[#0a121b] px-2 py-0.5 rounded-full border border-[#0f2a33]">
               {filteredCampaigns.length} identificadas
             </span>
           </div>
@@ -156,7 +156,7 @@ export function AttributionCampaignRanking({
               placeholder="Buscar por nome ou canal..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#161B26] border border-zinc-800 text-xs text-white placeholder-zinc-500 pl-9 pr-3 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 transition-colors"
+              className="w-full bg-[#070d14] border border-[#0f2a33] text-xs text-white placeholder-zinc-500 pl-9 pr-3 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60 transition-colors"
             />
           </div>
         </div>
@@ -183,8 +183,8 @@ export function AttributionCampaignRanking({
                 className={cn(
                   "px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all cursor-pointer",
                   isSel
-                    ? "bg-purple-600/90 border-purple-500 text-white font-bold shadow-sm"
-                    : "bg-[#161B26] border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700"
+                    ? "bg-purple-600/90 border-purple-500 text-white font-semibold shadow-sm"
+                    : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white hover:border-[#0f2a33]"
                 )}
               >
                 {f.label}
@@ -197,7 +197,7 @@ export function AttributionCampaignRanking({
       {/* Tabela de Dados */}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#141822] text-zinc-400 font-semibold uppercase text-[10px] tracking-wider border-b border-zinc-800/80 select-none">
+          <thead className="bg-[#070d14] text-zinc-400 font-semibold uppercase text-[11.5px] tracking-wider border-b border-[#0f2a33] select-none">
             <tr>
               <th
                 onClick={() => handleSort("campaignName")}
@@ -257,32 +257,32 @@ export function AttributionCampaignRanking({
               Array.from({ length: 4 }).map((_, i) => (
                 <tr key={i} className="animate-pulse">
                   <td className="py-4 px-4">
-                    <div className="h-3 w-40 bg-zinc-800 rounded mb-1" />
-                    <div className="h-2.5 w-24 bg-zinc-800/60 rounded" />
+                    <div className="h-3 w-40 bg-[#0a121b] rounded mb-1" />
+                    <div className="h-2.5 w-24 bg-[#0a121b] rounded" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-12 bg-zinc-800 rounded mx-auto" />
+                    <div className="h-4 w-12 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4">
-                    <div className="h-5 w-20 bg-zinc-800 rounded" />
+                    <div className="h-5 w-20 bg-[#0a121b] rounded" />
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <div className="h-4 w-24 bg-zinc-800 rounded ml-auto" />
+                    <div className="h-4 w-24 bg-[#0a121b] rounded ml-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-10 bg-zinc-800 rounded mx-auto" />
+                    <div className="h-4 w-10 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-16 bg-zinc-800 rounded mx-auto" />
+                    <div className="h-4 w-16 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-4 w-10 bg-zinc-800 rounded mx-auto" />
+                    <div className="h-4 w-10 bg-[#0a121b] rounded mx-auto" />
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <div className="h-4 w-20 bg-zinc-800 rounded ml-auto" />
+                    <div className="h-4 w-20 bg-[#0a121b] rounded ml-auto" />
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <div className="h-5 w-16 bg-zinc-800 rounded mx-auto" />
+                    <div className="h-5 w-16 bg-[#0a121b] rounded mx-auto" />
                   </td>
                 </tr>
               ))
@@ -294,7 +294,7 @@ export function AttributionCampaignRanking({
                       <Zap size={22} />
                     </div>
                     <div className="space-y-1">
-                      <span className="text-base font-bold text-white block">
+                      <span className="text-base font-semibold text-white block">
                         Estamos esperando seus primeiros dados de venda
                       </span>
                       <p className="text-xs text-zinc-400">
@@ -302,24 +302,24 @@ export function AttributionCampaignRanking({
                       </p>
                     </div>
 
-                    <div className="w-full bg-[#161B26] border border-zinc-800/80 rounded-xl p-3.5 text-left space-y-2.5 mt-2">
-                      <span className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider block">
+                    <div className="w-full bg-[#070d14] border border-[#0f2a33] rounded-xl p-3.5 text-left space-y-2.5 mt-2">
+                      <span className="text-[11px] font-semibold text-zinc-300 block">
                         Status de Prontidão:
                       </span>
                       <ul className="text-xs space-y-2 text-zinc-300">
                         <li className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#a3e635] shrink-0" />
                           <span>Loja conectada</span>
                         </li>
                         <li className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#a3e635] shrink-0" />
                           <span>Pixel ativo</span>
                         </li>
                         <li className="flex items-center gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#a3e635] shrink-0" />
                           <span>Eventos chegando</span>
                         </li>
-                        <li className="flex items-center gap-2 text-amber-300 font-semibold pt-1 border-t border-zinc-800/80">
+                        <li className="flex items-center gap-2 text-amber-300 font-semibold pt-1 border-t border-[#0f2a33]">
                           <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
                           <span>⏳ Aguardando compras atribuídas...</span>
                         </li>
@@ -344,36 +344,36 @@ export function AttributionCampaignRanking({
                 return (
                   <tr
                     key={`${camp.campaignId || "none"}-${camp.campaignName}-${idx}`}
-                    className="hover:bg-zinc-800/30 transition-colors group"
+                    className="hover:bg-[#0a121b] transition-colors group"
                   >
                     {/* Campanha com Badges de Destaque */}
                     <td className="py-3 px-4 font-medium text-white max-w-xs">
                       <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-                        <span className="truncate font-bold text-white" title={camp.campaignName}>
+                        <span className="truncate font-semibold text-white" title={camp.campaignName}>
                           {camp.campaignName}
                         </span>
 
                         {isMaxRevenue && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5 whitespace-nowrap">
+                          <span className="text-[11px] px-1.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5 whitespace-nowrap">
                             🏆 Campeã
                           </span>
                         )}
 
                         {isMaxAssisted && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 flex items-center gap-0.5 whitespace-nowrap">
+                          <span className="text-[11px] px-1.5 py-0.5 rounded-full font-semibold bg-[#c084fc]/20 text-[#e9d5ff] border border-[#c084fc]/30 flex items-center gap-0.5 whitespace-nowrap">
                             🤝 Mais influência
                           </span>
                         )}
 
                         {isMaxOrders && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-0.5 whitespace-nowrap">
+                          <span className="text-[11px] px-1.5 py-0.5 rounded-full font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-0.5 whitespace-nowrap">
                             ⚡ Mais pedidos
                           </span>
                         )}
                       </div>
 
                       {showTechnicalDetails && camp.campaignId && (
-                        <div className="text-[10px] font-mono text-zinc-500 truncate">
+                        <div className="text-[11.5px] font-mono text-zinc-500 truncate">
                           ID: {camp.campaignId}
                         </div>
                       )}
@@ -393,7 +393,7 @@ export function AttributionCampaignRanking({
                     <td className="py-3 px-4">
                       <span
                         className={cn(
-                          "px-2 py-0.5 rounded text-[10px] font-semibold border whitespace-nowrap",
+                          "px-2 py-0.5 rounded text-[11.5px] font-semibold border whitespace-nowrap",
                           badge.bg
                         )}
                       >
@@ -402,21 +402,21 @@ export function AttributionCampaignRanking({
                     </td>
 
                     {/* Receita Atribuída */}
-                    <td className="py-3 px-4 text-right font-bold text-white">
+                    <td className="py-3 px-4 text-right font-semibold text-white">
                       {fmt(camp.attributedRevenue)}
                     </td>
 
                     {/* Pedidos */}
-                    <td className="py-3 px-4 text-center font-bold text-white">
+                    <td className="py-3 px-4 text-center font-semibold text-white">
                       {camp.ordersCount.toLocaleString("pt-BR")}
                     </td>
 
                     {/* Participação na venda */}
                     <td className="py-3 px-4 text-center">
                       <div className="flex items-center justify-center gap-1.5">
-                        <div className="w-14 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                        <div className="w-14 h-1.5 bg-[#0a121b] rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                            className="h-full bg-[#a3e635] rounded-full transition-all duration-300"
                             style={{ width: `${Math.min(sharePercent, 100)}%` }}
                           />
                         </div>
@@ -429,7 +429,7 @@ export function AttributionCampaignRanking({
                     {/* Ajudaram na compra */}
                     <td className="py-3 px-4 text-center">
                       {camp.assistedCount > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-violet-400 font-bold bg-violet-500/10 border border-violet-500/20 px-2 py-0.5 rounded-full text-[11px]">
+                        <span className="inline-flex items-center gap-1 text-[#c084fc] font-semibold bg-[#c084fc]/10 border border-[#c084fc]/20 px-2 py-0.5 rounded-full text-[11px]">
                           <GitFork size={11} />
                           {camp.assistedCount}
                         </span>
@@ -441,7 +441,7 @@ export function AttributionCampaignRanking({
                     {/* Receita Recuperada */}
                     <td className="py-3 px-4 text-right">
                       {camp.recoveredRevenue > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-purple-400 font-bold bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded text-[11px]">
+                        <span className="inline-flex items-center gap-1 text-purple-400 font-semibold bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded text-[11px]">
                           <Sparkles size={11} />
                           {fmt(camp.recoveredRevenue)}
                         </span>
@@ -456,7 +456,7 @@ export function AttributionCampaignRanking({
                         <button
                           type="button"
                           onClick={() => router.push(`/dashboard/campaigns?search=${encodeURIComponent(camp.campaignName)}`)}
-                          className="px-2 py-1 rounded bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer active:scale-95"
+                          className="px-2 py-1 rounded bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white text-[11.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer"
                           title="Ver campanha no painel"
                         >
                           <span>Ver</span>

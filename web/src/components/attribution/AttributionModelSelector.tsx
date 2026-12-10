@@ -68,9 +68,9 @@ export function AttributionModelSelector({
   onOpenExplanation,
 }: AttributionModelSelectorProps) {
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-3.5 space-y-2.5 shadow-lg">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3.5 space-y-2.5 shadow-lg">
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
+        <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <SlidersHorizontal size={14} className="text-purple-400" />
           <span>Como a ATM distribui o crédito das vendas</span>
 
@@ -78,7 +78,7 @@ export function AttributionModelSelector({
             <button
               type="button"
               onClick={onOpenExplanation}
-              className="ml-1 px-2 py-0.5 rounded-full bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
+              className="ml-1 px-2 py-0.5 rounded-full bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[11.5px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
             >
               <HelpCircle size={11} />
               <span>Como funciona?</span>
@@ -103,7 +103,7 @@ export function AttributionModelSelector({
                 "relative text-left p-3 rounded-lg border transition-all duration-150 flex flex-col justify-between cursor-pointer group",
                 isSelected
                   ? "bg-purple-950/20 border-purple-500/60 shadow-[0_0_15px_rgba(168,85,247,0.15)] ring-1 ring-purple-500/30"
-                  : "bg-[#161B26] border-zinc-800/80 hover:border-zinc-700 hover:bg-[#1A202C]",
+                  : "bg-[#070d14] border-[#0f2a33] hover:border-[#0f2a33] hover:bg-[#1A202C]",
                 disabled && "opacity-50 cursor-not-allowed"
               )}
             >
@@ -111,7 +111,7 @@ export function AttributionModelSelector({
                 <div className="flex items-center justify-between mb-1">
                   <span
                     className={cn(
-                      "text-xs font-bold transition-colors",
+                      "text-xs font-semibold transition-colors",
                       isSelected ? "text-white" : "text-zinc-300"
                     )}
                   >
@@ -119,17 +119,17 @@ export function AttributionModelSelector({
                   </span>
                   <span
                     className={cn(
-                      "text-[9px] px-1.5 py-0.5 rounded font-semibold border",
+                      "text-[11px] px-1.5 py-0.5 rounded font-semibold border",
                       isSelected
                         ? "bg-purple-500/20 text-purple-300 border-purple-500/40"
-                        : "bg-zinc-800/60 text-zinc-400 border-zinc-700/60"
+                        : "bg-[#0a121b] text-zinc-400 border-[#0f2a33]"
                     )}
                   >
                     {showTechnicalDetails ? m.technicalName : m.badge}
                   </span>
                 </div>
 
-                <div className="mb-2 p-1.5 rounded bg-zinc-900/60 border border-zinc-800/50">
+                <div className="mb-2 p-1.5 rounded bg-[#070d14] border border-[#0f2a33]">
                   <p className="text-[11px] font-semibold text-purple-300 flex items-center gap-1">
                     <HelpCircle size={11} className="shrink-0 text-purple-400" />
                     <span>"{m.practicalExample}"</span>
@@ -142,7 +142,7 @@ export function AttributionModelSelector({
               </div>
 
               {showTechnicalDetails && (
-                <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/50 flex items-center justify-between mt-1">
+                <div className="text-[11.5px] font-mono text-zinc-500 pt-1 border-t border-[#0f2a33] flex items-center justify-between mt-1">
                   <span>Pesos contábeis:</span>
                   <span
                     className={cn(

@@ -265,7 +265,7 @@ function CampaignsContent() {
   if (loading && accounts.length === 0) {
     return (
       <div className="flex h-[80vh] items-center justify-center flex-col gap-3">
-        <Loader2 size={36} className="animate-spin text-blue-500" />
+        <Loader2 size={36} className="animate-spin text-[#22d3ee]" />
         <span className="text-xs text-zinc-400 font-medium tracking-wide">Carregando métricas da Meta...</span>
       </div>
     );
@@ -323,7 +323,7 @@ export default function CampaignsPage() {
     <Suspense
       fallback={
         <div className="flex h-[80vh] items-center justify-center">
-          <Loader2 size={36} className="animate-spin text-blue-500" />
+          <Loader2 size={36} className="animate-spin text-[#22d3ee]" />
         </div>
       }
     >

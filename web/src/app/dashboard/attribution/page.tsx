@@ -490,15 +490,15 @@ export default function AttributionDashboardPage() {
       />
 
       {/* ── TOPO: Selo ATM Intelligence com subtítulo oficial ──────────── */}
-      <div className="bg-gradient-to-r from-purple-900/40 via-indigo-900/30 to-purple-950/40 border border-purple-500/30 rounded-xl p-4 flex items-center justify-between flex-wrap gap-2 backdrop-blur-md">
+      <div className=" bg-purple-900/40 border border-purple-500/30 rounded-xl p-4 flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40">
             <Sparkles className="w-5 h-5 text-purple-300 animate-pulse" />
           </div>
           <div>
-            <h1 className="text-base font-bold text-white tracking-wide flex items-center gap-2">
+            <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
               ATM Intelligence
-              <span className="text-[9px] px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full font-bold uppercase">
+              <span className="text-[11px] px-2 py-0.5 bg-[#a3e635]/20 text-[#d9f99d] border border-[#a3e635]/30 rounded-full font-semibold uppercase">
                 Operador de Mídia Assistido
               </span>
             </h1>
@@ -509,14 +509,14 @@ export default function AttributionDashboardPage() {
         </div>
 
         <div className="flex items-center gap-2.5 text-xs font-semibold flex-wrap">
-          <div className="bg-[#161B26] border border-zinc-800 p-0.5 rounded-lg flex items-center gap-0.5">
+          <div className="bg-[#070d14] border border-[#0f2a33] p-0.5 rounded-lg flex items-center gap-0.5">
             <button
               type="button"
               onClick={() => setViewMode("executive")}
               className={cn(
                 "px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer",
                 viewMode === "executive"
-                  ? "bg-purple-600 text-white shadow-sm font-bold"
+                  ? "bg-purple-600 text-white shadow-sm font-semibold"
                   : "text-zinc-400 hover:text-white"
               )}
             >
@@ -528,7 +528,7 @@ export default function AttributionDashboardPage() {
               className={cn(
                 "px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1",
                 viewMode === "analyst"
-                  ? "bg-purple-600 text-white shadow-sm font-bold"
+                  ? "bg-purple-600 text-white shadow-sm font-semibold"
                   : "text-zinc-400 hover:text-white"
               )}
             >
@@ -540,7 +540,7 @@ export default function AttributionDashboardPage() {
           <button
             onClick={() => loadData(true)}
             disabled={refreshing || loading}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161B26] hover:bg-zinc-800 border border-zinc-800 text-white font-medium transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-white font-medium transition-all disabled:opacity-50 cursor-pointer"
           >
             <RotateCw size={13} className={cn(refreshing && "animate-spin text-purple-400")} />
             <span>{refreshing ? "Atualizando..." : "Atualizar"}</span>
@@ -549,7 +549,7 @@ export default function AttributionDashboardPage() {
       </div>
 
       {/* ── Toolbar de Período Analisado ─────────────────────────────── */}
-      <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400 mr-2">
             <Calendar size={14} className="text-zinc-500" />
@@ -573,8 +573,8 @@ export default function AttributionDashboardPage() {
                 className={cn(
                   "px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer",
                   isSel
-                    ? "bg-purple-600 border-purple-500 text-white shadow-[0_0_10px_rgba(147,51,234,0.3)] font-bold"
-                    : "bg-[#161B26] border-zinc-800/80 text-zinc-400 hover:text-white hover:border-zinc-700"
+                    ? "bg-purple-600 border-purple-500 text-white shadow-[0_0_10px_rgba(147,51,234,0.3)] font-semibold"
+                    : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white hover:border-[#0f2a33]"
                 )}
               >
                 {labels[preset]}
@@ -589,18 +589,18 @@ export default function AttributionDashboardPage() {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="bg-[#161B26] border border-zinc-800 text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
+              className="bg-[#070d14] border border-[#0f2a33] text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
             />
             <span className="text-zinc-500">até</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="bg-[#161B26] border border-zinc-800 text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
+              className="bg-[#070d14] border border-[#0f2a33] text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg focus:outline-none focus:border-purple-500/60"
             />
             <button
               onClick={() => loadData(false)}
-              className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs cursor-pointer"
             >
               Aplicar
             </button>
@@ -616,7 +616,7 @@ export default function AttributionDashboardPage() {
           </div>
           <button
             onClick={() => loadData(false)}
-            className="underline font-bold hover:text-white cursor-pointer ml-2"
+            className="underline font-semibold hover:text-white cursor-pointer ml-2"
           >
             Tentar novamente
           </button>

@@ -47,15 +47,15 @@ export function DecisionHistoryCard({ currentRecommendation }: DecisionHistoryCa
   if (history.length === 0) return null;
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
+        <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <History size={15} className="text-purple-400" />
           <span>Últimas análises registradas</span>
         </div>
         <button
           onClick={clearHistory}
-          className="text-[10px] text-zinc-500 hover:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
+          className="text-[11.5px] text-zinc-500 hover:text-zinc-300 flex items-center gap-1 transition-colors cursor-pointer"
         >
           <Trash2 size={11} />
           <span>Limpar</span>
@@ -66,9 +66,9 @@ export function DecisionHistoryCard({ currentRecommendation }: DecisionHistoryCa
         {history.slice(0, 5).map((item) => (
           <div
             key={item.id}
-            className="bg-[#161B26] border border-zinc-800/80 rounded-lg p-2.5 flex items-center gap-3 text-xs"
+            className="bg-[#070d14] border border-[#0f2a33] rounded-lg p-2.5 flex items-center gap-3 text-xs"
           >
-            <div className="flex items-center gap-1 text-[11px] font-mono text-purple-400 font-bold bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20 shrink-0">
+            <div className="flex items-center gap-1 text-[11px] font-mono text-purple-400 font-semibold bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20 shrink-0">
               <Clock size={11} />
               <span>{item.date}</span>
             </div>

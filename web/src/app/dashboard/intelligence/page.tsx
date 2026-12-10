@@ -155,9 +155,9 @@ export default function IntelligenceDashboardPage() {
             <BrainCircuit size={18} />
           </div>
           <div>
-            <h1 className="text-base font-bold text-white flex items-center gap-2">
+            <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
               Attribution Intelligence & Action Engine
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 FASE 7
               </span>
             </h1>
@@ -170,7 +170,7 @@ export default function IntelligenceDashboardPage() {
         <div className="flex items-center gap-2.5 text-xs font-semibold">
           <button
             onClick={() => setSettingsOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161B26] hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-zinc-200 font-medium transition-all cursor-pointer"
           >
             <Sliders size={13} className="text-amber-400" />
             <span>Guardrails & Segurança</span>
@@ -182,7 +182,7 @@ export default function IntelligenceDashboardPage() {
               loadActions();
             }}
             disabled={refreshing || loading}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#161B26] hover:bg-zinc-800 border border-zinc-800 text-white font-medium transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#070d14] hover:bg-[#0a121b] border border-[#0f2a33] text-white font-medium transition-all disabled:opacity-50 cursor-pointer"
           >
             <RotateCw size={13} className={cn(refreshing && "animate-spin text-amber-400")} />
             <span>{refreshing ? "Atualizando..." : "Sincronizar"}</span>
@@ -191,23 +191,23 @@ export default function IntelligenceDashboardPage() {
       </div>
 
       {/* ── 2. Navegação em Abas & Seletor de Período ─────────────────── */}
-      <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
+      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-3 flex items-center justify-between flex-wrap gap-3 shadow-md">
         {/* Abas */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveTab("actions")}
             className={cn(
-              "px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5",
+              "px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center gap-1.5",
               activeTab === "actions"
-                ? "bg-amber-600 border-amber-500 text-white shadow-[0_0_12px_rgba(217,119,6,0.3)]"
-                : "bg-[#161B26] border-zinc-800 text-zinc-400 hover:text-white"
+                ? "bg-amber-600 border-amber-500 text-white"
+                : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white"
             )}
           >
             <Zap size={13} />
             <span>Ações & Execuções</span>
             {pendingActionsCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-emerald-500 text-black ml-1">
+              <span className="px-1.5 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#a3e635] text-black ml-1">
                 {pendingActionsCount}
               </span>
             )}
@@ -217,16 +217,16 @@ export default function IntelligenceDashboardPage() {
             type="button"
             onClick={() => setActiveTab("alerts")}
             className={cn(
-              "px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5",
+              "px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center gap-1.5",
               activeTab === "alerts"
-                ? "bg-amber-600 border-amber-500 text-white shadow-[0_0_12px_rgba(217,119,6,0.3)]"
-                : "bg-[#161B26] border-zinc-800 text-zinc-400 hover:text-white"
+                ? "bg-amber-600 border-amber-500 text-white"
+                : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white"
             )}
           >
             <Bell size={13} />
             <span>Alertas Analíticos</span>
             {alertsList.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-300 ml-1">
+              <span className="px-1.5 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#0a121b] text-zinc-300 ml-1">
                 {alertsList.length}
               </span>
             )}
@@ -252,8 +252,8 @@ export default function IntelligenceDashboardPage() {
                 className={cn(
                   "px-2.5 py-1 rounded-md text-xs font-medium border transition-all cursor-pointer",
                   isSel
-                    ? "bg-zinc-700 border-zinc-600 text-white font-bold"
-                    : "bg-[#161B26] border-zinc-800/80 text-zinc-400 hover:text-white"
+                    ? "bg-zinc-700 border-zinc-600 text-white font-semibold"
+                    : "bg-[#070d14] border-[#0f2a33] text-zinc-400 hover:text-white"
                 )}
               >
                 {labels[days]}
@@ -272,7 +272,7 @@ export default function IntelligenceDashboardPage() {
           </div>
           <button
             onClick={() => loadAlerts(false)}
-            className="underline font-bold hover:text-white cursor-pointer ml-2"
+            className="underline font-semibold hover:text-white cursor-pointer ml-2"
           >
             Tentar novamente
           </button>

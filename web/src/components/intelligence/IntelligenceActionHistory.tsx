@@ -79,31 +79,31 @@ export function IntelligenceActionHistory({
     switch (status) {
       case "executed":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-fit">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#a3e635]/20 text-[#a3e635] border border-[#a3e635]/30 flex items-center gap-1 w-fit">
             <CheckCircle2 size={11} /> EXECUTADO NA META
           </span>
         );
       case "rolled_back":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1 w-fit">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1 w-fit">
             <RotateCcw size={11} /> REVERTIDO (ROLLBACK)
           </span>
         );
       case "rejected":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-800 text-zinc-400 border border-zinc-700 flex items-center gap-1 w-fit">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#0a121b] text-zinc-400 border border-[#0f2a33] flex items-center gap-1 w-fit">
             <XCircle size={11} /> DESCARTADO PELO GESTOR
           </span>
         );
       case "failed":
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-1 w-fit">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-1 w-fit">
             <AlertTriangle size={11} /> FALHA NA META ADS
           </span>
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-800 text-zinc-400">
+          <span className="px-2 py-0.5 rounded text-[11.5px] font-semibold bg-[#0a121b] text-zinc-400">
             {status}
           </span>
         );
@@ -111,16 +111,16 @@ export function IntelligenceActionHistory({
   };
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 shadow-lg space-y-4">
-      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-zinc-800/60">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 shadow-lg space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#0f2a33]">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
+          <div className="p-1.5 rounded-lg bg-[#22d3ee]/10 border border-[#22d3ee]/20 text-[#22d3ee]">
             <History size={16} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
               Histórico & Auditoria de Ações Executadas
-              <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <span className="px-2 py-0.2 rounded-full text-[11.5px] font-semibold bg-[#22d3ee]/20 text-[#a5f3fc] border border-[#22d3ee]/30">
                 {historyActions.length} REGISTRO{historyActions.length !== 1 ? "S" : ""}
               </span>
             </h3>
@@ -136,12 +136,12 @@ export function IntelligenceActionHistory({
           className={cn(
             "p-2.5 rounded-lg text-xs flex items-center gap-2 border",
             feedbackMsg.type === "success"
-              ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-300"
+              ? "bg-[#1a2e05]/40 border-[#a3e635]/30 text-[#d9f99d]"
               : "bg-red-950/40 border-red-500/30 text-red-300"
           )}
         >
           {feedbackMsg.type === "success" ? (
-            <CheckCircle2 size={14} className="shrink-0 text-emerald-400" />
+            <CheckCircle2 size={14} className="shrink-0 text-[#a3e635]" />
           ) : (
             <AlertTriangle size={14} className="shrink-0 text-red-400" />
           )}
@@ -151,7 +151,7 @@ export function IntelligenceActionHistory({
 
       {loading ? (
         <div className="py-8 flex flex-col items-center justify-center gap-2 text-zinc-500 text-xs">
-          <Loader2 size={20} className="animate-spin text-blue-400" />
+          <Loader2 size={20} className="animate-spin text-[#22d3ee]" />
           <span>Carregando histórico de auditoria...</span>
         </div>
       ) : historyActions.length === 0 ? (
@@ -162,7 +162,7 @@ export function IntelligenceActionHistory({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800/80 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+              <tr className="border-b border-[#0f2a33] text-[11.5px] font-semibold text-zinc-400">
                 <th className="pb-2">Data / Hora</th>
                 <th className="pb-2">Campanha</th>
                 <th className="pb-2">Ação</th>
@@ -178,7 +178,7 @@ export function IntelligenceActionHistory({
                 const dateStr = action.executedAt || action.createdAt;
 
                 return (
-                  <tr key={action.id} className="hover:bg-[#161B26]/50 transition-colors">
+                  <tr key={action.id} className="hover:bg-[#070d14]/50 transition-colors">
                     <td className="py-3 text-zinc-400 whitespace-nowrap font-mono text-[11px]">
                       {new Date(dateStr).toLocaleString([], {
                         day: "2-digit",
@@ -193,7 +193,7 @@ export function IntelligenceActionHistory({
                     <td className="py-3 text-zinc-300 font-mono text-[11px]">
                       {action.actionType}
                     </td>
-                    <td className="py-3 text-right font-bold text-zinc-200">
+                    <td className="py-3 text-right font-semibold text-zinc-200">
                       {action.appliedValue !== null && action.appliedValue !== undefined
                         ? `R$ ${action.appliedValue.toFixed(2)}`
                         : "—"}
@@ -205,7 +205,7 @@ export function IntelligenceActionHistory({
                           type="button"
                           disabled={isRolling}
                           onClick={() => handleRollback(action)}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all cursor-pointer disabled:opacity-50 inline-flex items-center gap-1"
                         >
                           {isRolling ? (
                             <>

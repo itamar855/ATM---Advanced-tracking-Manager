@@ -65,21 +65,21 @@ export function ATMDecisionMemoryCard({
   currencySymbol = 'R$',
 }: ATMDecisionMemoryCardProps) {
   return (
-    <div className="bg-[#111C44]/50 border border-[#2B3674] rounded-xl p-5 mb-5 backdrop-blur-md shadow-xl space-y-4">
+    <div className="bg-[#070d14]/50 border border-[#23252a] rounded-xl p-5 mb-5 shadow-xl space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-400">
+          <div className="p-2 bg-[#c084fc]/10 border border-[#c084fc]/20 rounded-lg text-[#c084fc]">
             <Brain className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white">Memória de Decisões ATM</h3>
+            <h3 className="text-base font-semibold text-white">Memória de Decisões ATM</h3>
             <p className="text-xs text-slate-400">
               Acompanhamento de impacto real e aprendizado contínuo após as alterações executadas.
             </p>
           </div>
         </div>
 
-        <span className="text-xs text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-full border border-indigo-500/20 font-medium">
+        <span className="text-xs text-[#e9d5ff] bg-[#c084fc]/10 px-2.5 py-1 rounded-full border border-[#c084fc]/20 font-medium">
           Aprendizado Operacional
         </span>
       </div>
@@ -92,7 +92,7 @@ export function ATMDecisionMemoryCard({
 
         {/* Lista das Últimas Decisões e Seus Resultados Reais */}
         <div className="lg:col-span-2 space-y-3">
-          <span className="text-xs font-bold text-slate-300 block">
+          <span className="text-xs font-semibold text-slate-300 block">
             Últimas decisões com impacto aferido:
           </span>
 
@@ -100,13 +100,13 @@ export function ATMDecisionMemoryCard({
             {decisions.map((dec) => (
               <div
                 key={dec.id}
-                className="bg-[#0B1437]/90 border border-[#1B255A] hover:border-purple-500/30 rounded-xl p-3.5 space-y-2 transition-all"
+                className="bg-[#020306]/90 border border-[#23252a] hover:border-purple-500/30 rounded-xl p-3.5 space-y-2 transition-all"
               >
                 <div className="flex items-start justify-between flex-wrap gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">{dec.campaignName}</span>
-                      <span className="text-[10px] text-slate-500 flex items-center gap-1 font-mono">
+                      <span className="text-xs font-semibold text-white">{dec.campaignName}</span>
+                      <span className="text-[11.5px] text-slate-500 flex items-center gap-1 font-mono">
                         <Calendar className="w-3 h-3" /> {dec.date}
                       </span>
                     </div>
@@ -116,14 +116,14 @@ export function ATMDecisionMemoryCard({
                   <DecisionOutcomeBadge outcome={dec.outcome} impactPercent={dec.impactPercent} />
                 </div>
 
-                <div className="flex items-center justify-between text-xs bg-[#111C44] p-2 rounded border border-[#1B255A] text-slate-300">
+                <div className="flex items-center justify-between text-xs bg-[#070d14] p-2 rounded border border-[#23252a] text-slate-300">
                   <div className="flex items-center gap-2">
                     <span className="text-slate-400 text-[11px]">Orçamento:</span>
                     <span className="font-mono text-slate-400 line-through">
                       {currencySymbol} {dec.previousValue.toLocaleString('pt-BR')}/dia
                     </span>
-                    <span className="text-indigo-400">➔</span>
-                    <strong className="font-mono text-emerald-300 font-bold">
+                    <span className="text-[#c084fc]">➔</span>
+                    <strong className="font-mono text-[#d9f99d] font-semibold">
                       {currencySymbol} {dec.appliedValue.toLocaleString('pt-BR')}/dia
                     </strong>
                   </div>

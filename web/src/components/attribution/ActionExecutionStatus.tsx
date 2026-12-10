@@ -39,7 +39,7 @@ export function ActionExecutionStatus({
       <div className="flex items-center gap-2 p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg text-xs text-amber-300">
         <Clock className="w-4 h-4 shrink-0 text-amber-400" />
         <div>
-          <span className="font-bold block">🟡 Aguardando sua aprovação</span>
+          <span className="font-semibold block">🟡 Aguardando sua aprovação</span>
           <span className="text-[11px] text-amber-300/80">Proposta pronta para revisão e autorização de alteração.</span>
         </div>
       </div>
@@ -48,11 +48,11 @@ export function ActionExecutionStatus({
 
   if (status === 'executing') {
     return (
-      <div className="flex items-center gap-2 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg text-xs text-blue-300">
-        <RefreshCw className="w-4 h-4 shrink-0 animate-spin text-blue-400" />
+      <div className="flex items-center gap-2 p-3 bg-[#22d3ee]/10 border border-[#22d3ee]/20 rounded-lg text-xs text-[#a5f3fc]">
+        <RefreshCw className="w-4 h-4 shrink-0 animate-spin text-[#22d3ee]" />
         <div>
-          <span className="font-bold block">🔵 Aplicando alteração na Meta Ads...</span>
-          <span className="text-[11px] text-blue-300/80">Validando credenciais e enviando nova configuração para a API da Meta.</span>
+          <span className="font-semibold block">🔵 Aplicando alteração na Meta Ads...</span>
+          <span className="text-[11px] text-[#a5f3fc]/80">Validando credenciais e enviando nova configuração para a API da Meta.</span>
         </div>
       </div>
     );
@@ -60,28 +60,28 @@ export function ActionExecutionStatus({
 
   if (status === 'executed') {
     return (
-      <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-xs text-emerald-300 space-y-2">
+      <div className="p-3 bg-[#a3e635]/10 border border-[#a3e635]/20 rounded-lg text-xs text-[#d9f99d] space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span className="font-bold text-white">🟢 Orçamento atualizado com sucesso na Meta</span>
+            <CheckCircle2 className="w-4 h-4 text-[#a3e635] shrink-0" />
+            <span className="font-semibold text-white">🟢 Orçamento atualizado com sucesso na Meta</span>
           </div>
           {executedAt && (
-            <span className="text-[10px] text-emerald-400/70">
+            <span className="text-[11.5px] text-[#a3e635]/70">
               {new Date(executedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-xs bg-[#0B1437]/80 p-2 rounded border border-emerald-500/20">
+        <div className="flex items-center gap-3 text-xs bg-[#020306]/80 p-2 rounded border border-[#a3e635]/20">
           <div>
-            <span className="text-[10px] text-slate-400 block">De (Anterior):</span>
+            <span className="text-[11.5px] text-slate-400 block">De (Anterior):</span>
             <span className="font-mono text-slate-300">{formatVal(previousValue)}</span>
           </div>
           <span className="text-slate-500">➔</span>
           <div>
-            <span className="text-[10px] text-emerald-400 block">Para (Novo):</span>
-            <span className="font-mono font-bold text-emerald-300">{formatVal(appliedValue || targetValue)}</span>
+            <span className="text-[11.5px] text-[#a3e635] block">Para (Novo):</span>
+            <span className="num font-semibold text-[#d9f99d]">{formatVal(appliedValue || targetValue)}</span>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export function ActionExecutionStatus({
             type="button"
             onClick={onRollback}
             disabled={isRollingBack}
-            className="mt-1 text-[11px] text-purple-400 hover:text-purple-300 font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="mt-1 text-[11px] text-purple-400 hover:text-purple-300 font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <Undo2 className="w-3 h-3" />
             <span>{isRollingBack ? 'Revertendo alteração...' : 'Desfazer alteração (Rollback)'}</span>
@@ -105,7 +105,7 @@ export function ActionExecutionStatus({
       <div className="flex items-start gap-2 p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-xs text-rose-300">
         <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
         <div>
-          <span className="font-bold block">
+          <span className="font-semibold block">
             {status === 'rejected' ? '⚪ Ação descartada pelo gestor' : '🔴 Não foi possível aplicar na Meta'}
           </span>
           <span className="text-[11px] text-rose-300/80 leading-relaxed block mt-0.5">
@@ -121,7 +121,7 @@ export function ActionExecutionStatus({
       <div className="flex items-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-xs text-purple-300">
         <Undo2 className="w-4 h-4 shrink-0 text-purple-400" />
         <div>
-          <span className="font-bold block">🟣 Alteração revertida (Rollback concluído)</span>
+          <span className="font-semibold block">🟣 Alteração revertida (Rollback concluído)</span>
           <span className="text-[11px] text-purple-300/80">O orçamento da campanha foi restaurado ao valor original anterior.</span>
         </div>
       </div>

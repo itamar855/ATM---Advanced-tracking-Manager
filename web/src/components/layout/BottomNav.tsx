@@ -50,7 +50,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0E14]/90 backdrop-blur-2xl border-t border-zinc-800/80 shadow-[0_-4px_24px_rgba(0,0,0,0.6)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#020306]/90 border-t border-[#0f2a33] shadow-[0_-4px_24px_rgba(0,0,0,0.6)]"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0.5rem)" }}
       aria-label="Navegação inferior mobile"
     >
@@ -63,7 +63,7 @@ export default function BottomNav() {
               href={tab.href}
               className={cn(
                 "flex flex-col items-center justify-center flex-1 h-full py-1 transition-all duration-200 active:scale-90 select-none",
-                tab.isActive ? "text-blue-400" : "text-zinc-400 hover:text-zinc-200"
+                tab.isActive ? "text-[#22d3ee]" : "text-zinc-400 hover:text-zinc-200"
               )}
             >
               <div className="relative flex items-center justify-center">
@@ -75,13 +75,13 @@ export default function BottomNav() {
                   )}
                 />
                 {tab.isActive && (
-                  <span className="absolute -bottom-1 w-1 h-1 rounded-full bg-blue-400 shadow-[0_0_8px_#38bdf8]" />
+                  <span className="absolute -bottom-1 w-1 h-1 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#38bdf8]" />
                 )}
               </div>
               <span
                 className={cn(
-                  "text-[10px] tracking-tight mt-1 font-medium",
-                  tab.isActive ? "text-blue-400 font-bold" : "text-zinc-400"
+                  "text-[11.5px] tracking-tight mt-1 font-medium",
+                  tab.isActive ? "text-[#22d3ee] font-semibold" : "text-zinc-400"
                 )}
               >
                 {tab.label}
@@ -99,7 +99,7 @@ export default function BottomNav() {
           <div className="relative flex items-center justify-center">
             <Menu size={20} />
           </div>
-          <span className="text-[10px] tracking-tight mt-1 font-medium text-zinc-400">
+          <span className="text-[11.5px] tracking-tight mt-1 font-medium text-zinc-400">
             Mais
           </span>
         </button>

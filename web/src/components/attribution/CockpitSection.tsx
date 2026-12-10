@@ -37,18 +37,18 @@ export function CockpitSection({
   }, [mode, defaultOpen]);
 
   return (
-    <div className={cn('bg-[#11141E]/80 border border-zinc-800/90 rounded-xl overflow-hidden shadow-lg transition-all mb-5', className)}>
+    <div className={cn('bg-[#070d14]/80 border border-[#0f2a33] rounded-xl overflow-hidden shadow-lg transition-all mb-5', className)}>
       {/* Section Header */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-4 flex items-center justify-between bg-[#141822] hover:bg-[#191E2B] transition-colors cursor-pointer text-left select-none border-b border-zinc-800/60"
+        className="w-full p-4 flex items-center justify-between bg-[#070d14] hover:bg-[#191E2B] transition-colors cursor-pointer text-left select-none border-b border-[#0f2a33]"
       >
         <div className="flex items-center gap-3 flex-wrap">
-          <h2 className="text-sm font-bold text-white tracking-wide">{title}</h2>
+          <h2 className="text-sm font-semibold text-white tracking-wide">{title}</h2>
 
           {badge && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
+            <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
               {badge}
             </span>
           )}

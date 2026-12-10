@@ -24,9 +24,9 @@ export function DecisionSummaryCard({
 }: DecisionSummaryCardProps) {
   if (loading) {
     return (
-      <div className="bg-[#11141E] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-2">
-        <div className="h-4 w-48 bg-zinc-800 rounded" />
-        <div className="h-5 w-3/4 bg-zinc-800/60 rounded" />
+      <div className="bg-[#070d14] border border-purple-500/20 rounded-xl p-4 animate-pulse space-y-2">
+        <div className="h-4 w-48 bg-[#0a121b] rounded" />
+        <div className="h-5 w-3/4 bg-[#0a121b] rounded" />
       </div>
     );
   }
@@ -46,7 +46,7 @@ export function DecisionSummaryCard({
     highlightTitle = "Retorno Positivo & Espaço para Escala";
     decisionText = `🚀 Suas campanhas estão gerando retorno positivo (ROAS ${realRoas.toFixed(2)}x). Existe espaço para aumentar gradualmente o investimento nas campanhas com maior participação.`;
     icon = TrendingUp;
-    bannerStyle = "border-emerald-500/30 bg-emerald-950/20 text-emerald-200";
+    bannerStyle = "border-[#a3e635]/30 bg-[#1a2e05]/20 text-[#d9f99d]";
   } else if (topCampaign && topCampaign.attributedRevenue > 0) {
     const fmtRev = `R$ ${topCampaign.attributedRevenue.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
     highlightTitle = "Potencial Detectado de Mídia";
@@ -57,22 +57,22 @@ export function DecisionSummaryCard({
     highlightTitle = "Síntese do Período";
     decisionText = `Analise a distribuição de crédito no modelo ${modelLabel} para identificar quais anúncios estão impulsionando o fechamento das compras.`;
     icon = Lightbulb;
-    bannerStyle = "border-blue-500/30 bg-blue-950/20 text-blue-200";
+    bannerStyle = "border-[#22d3ee]/30 bg-[#062a30]/20 text-[#a5f3fc]";
   }
 
   const IconComp = icon;
 
   return (
     <div className={`border rounded-xl p-4 shadow-lg transition-all flex items-start gap-3.5 ${bannerStyle}`}>
-      <div className="p-2 rounded-lg bg-zinc-950/60 border border-white/10 shrink-0 mt-0.5">
+      <div className="p-2 rounded-lg bg-[#020306] border border-[#0f2a33] shrink-0 mt-0.5">
         <IconComp size={18} />
       </div>
       <div className="space-y-1 min-w-0">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider opacity-90">
+          <span className="text-xs font-semibold opacity-90">
             Resumo da Decisão
           </span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-white/10 border border-white/20">
+          <span className="text-[11.5px] px-2 py-0.5 rounded-full font-semibold bg-white/10 border border-white/20">
             {highlightTitle}
           </span>
         </div>

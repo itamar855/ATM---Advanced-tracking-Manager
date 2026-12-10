@@ -347,7 +347,7 @@ export default function CostsPage() {
   if (loading) {
     return (
       <div className="flex h-[70vh] items-center justify-center">
-        <Loader2 size={36} className="animate-spin text-[#2997ff]" />
+        <Loader2 size={36} className="animate-spin text-[#22d3ee]" />
       </div>
     );
   }
@@ -360,11 +360,11 @@ export default function CostsPage() {
     <div className="space-y-6 fade-in max-w-5xl mx-auto pb-16 select-none">
       {/* Page Header */}
       <div>
-        <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
-          <Shield className="text-[#2997ff]" size={22} />
+        <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
+          <Shield className="text-[#22d3ee]" size={22} />
           Custos, Impostos e Taxas
         </h1>
-        <p className="text-[13px] text-white/40 mt-1">
+        <p className="text-[13px] text-[#8ba4ae] mt-1">
           {isInfoOrApp
             ? `Projeto de ${projectInfo(activeStore).short.toLowerCase()}: cadastre imposto, taxa do gateway, afiliado e coprodução. O lucro do Resumo usa esses valores.`
             : "Configure suas alíquotas de imposto, taxas reais do gateway e custo de mercadorias (COGS) para conciliação automática com o Dashboard e Campanhas."}
@@ -374,30 +374,30 @@ export default function CostsPage() {
       {/* Grid: Impostos e Taxas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* ── CARD 1: IMPOSTOS OPERACIONAIS ── */}
-        <div className="p-6 rounded-2xl bg-[#18181a] border border-white/[0.06] flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+        <div className="p-6 rounded-xl bg-[#070d14] border border-[#0f2a33] flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white/90 flex items-center gap-2">
-                <Shield className="text-[#2997ff]" size={16} />
+              <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
+                <Shield className="text-[#22d3ee]" size={16} />
                 Impostos Operacionais
               </h3>
               <button
                 onClick={() => handleOpenTaxModal("tax")}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2997ff] hover:brightness-110 active:scale-[0.98] text-white text-xs font-semibold transition shadow-[0_4px_14px_rgba(41,151,255,0.25)]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-xs font-semibold transition"
               >
                 <Plus size={13} /> Adicionar Imposto
               </button>
             </div>
-            <p className="text-[12px] text-white/40">
+            <p className="text-[12px] text-[#8ba4ae]">
               Configure alíquotas cobradas sobre o faturamento (ex: Simples Nacional 6%).
             </p>
 
             <div className="space-y-2.5 pt-1">
               {taxesList.length === 0 ? (
-                <div className="p-6 rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] text-center">
-                  <Shield size={22} className="mx-auto text-white/20 mb-2" />
-                  <p className="text-xs font-semibold text-white/60">Nenhum imposto cadastrado</p>
-                  <p className="text-[11px] text-white/30 mt-0.5">
+                <div className="p-6 rounded-xl border border-dashed border-[#0f2a33] bg-white/[0.02] text-center">
+                  <Shield size={22} className="mx-auto text-[#6b8792] mb-2" />
+                  <p className="text-xs font-semibold text-[#aac2ca]">Nenhum imposto cadastrado</p>
+                  <p className="text-[11px] text-[#6b8792] mt-0.5">
                     Clique em &quot;Adicionar Imposto&quot; para cadastrar a alíquota da sua empresa.
                   </p>
                 </div>
@@ -405,19 +405,19 @@ export default function CostsPage() {
                 taxesList.map((item, idx) => (
                   <div
                     key={item.id || idx}
-                    className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs hover:border-white/[0.1] transition"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-[#0f2a33] text-xs hover:border-white/[0.1] transition"
                   >
                     <div>
-                      <p className="font-semibold text-white/90">{item.name}</p>
-                      <p className="text-[10px] text-white/40 mt-0.5">
+                      <p className="font-semibold text-[#e6e7ea]">{item.name}</p>
+                      <p className="text-[11.5px] text-[#8ba4ae] mt-0.5">
                         Regra: {item.calculation_rule === "revenue_value" ? "Sobre o faturamento" : "Sobre a sua comissão"}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono font-bold text-[#2997ff] text-sm">{item.value}%</span>
+                      <span className="num font-semibold text-[#22d3ee] text-sm">{item.value}%</span>
                       <button
                         onClick={() => handleDeleteTax(item)}
-                        className="text-white/30 hover:text-[#ff453a] p-1 rounded transition"
+                        className="text-[#6b8792] hover:text-[#ff4d6d] p-1 rounded transition"
                         title="Remover imposto"
                       >
                         <Trash2 size={13} />
@@ -431,33 +431,33 @@ export default function CostsPage() {
         </div>
 
         {/* ── CARD 2: TAXAS ADICIONAIS DE GATEWAY ── */}
-        <div className="p-6 rounded-2xl bg-[#18181a] border border-white/[0.06] flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+        <div className="p-6 rounded-xl bg-[#070d14] border border-[#0f2a33] flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white/90 flex items-center gap-2">
-                <DollarSign className="text-[#30d158]" size={16} />
+              <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
+                <DollarSign className="text-[#a3e635]" size={16} />
                 Taxas de Gateway
               </h3>
               <button
                 onClick={() => handleOpenTaxModal("duty")}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#30d158]/15 hover:bg-[#30d158]/25 text-[#30d158] border border-[#30d158]/25 text-xs font-semibold transition active:scale-[0.98]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#a3e635]/15 hover:bg-[#a3e635]/25 text-[#a3e635] border border-[#a3e635]/25 text-xs font-semibold transition"
               >
                 <Plus size={13} /> Adicionar Taxa
               </button>
             </div>
-            <p className="text-[12px] text-white/40">
+            <p className="text-[12px] text-[#8ba4ae]">
               Cadastre as taxas reais do seu gateway por forma de pagamento (Pix, Cartão, etc.).
             </p>
 
             <div className="space-y-2.5 pt-1">
               {dutiesList.length === 0 ? (
-                <div className="p-6 rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] text-center">
-                  <DollarSign size={22} className="mx-auto text-white/20 mb-2" />
-                  <p className="text-xs font-semibold text-white/60">Nenhuma taxa de gateway cadastrada</p>
-                  <p className="text-[11px] text-white/30 mt-0.5">
+                <div className="p-6 rounded-xl border border-dashed border-[#0f2a33] bg-white/[0.02] text-center">
+                  <DollarSign size={22} className="mx-auto text-[#6b8792] mb-2" />
+                  <p className="text-xs font-semibold text-[#aac2ca]">Nenhuma taxa de gateway cadastrada</p>
+                  <p className="text-[11px] text-[#6b8792] mt-0.5">
                     Clique em &quot;Adicionar Taxa&quot; para definir as taxas cobradas pelo seu checkout.
                   </p>
-                  <p className="text-[11px] text-white/30 mt-1.5">
+                  <p className="text-[11px] text-[#6b8792] mt-1.5">
                     {isInfoOrApp
                       ? "Enquanto não houver nenhuma regra, o Resumo considera taxa zero."
                       : "Enquanto não houver nenhuma regra, o Resumo estima 9,9% no PIX e 15% no cartão."}
@@ -467,24 +467,24 @@ export default function CostsPage() {
                 dutiesList.map((item, idx) => (
                   <div
                     key={item.id || idx}
-                    className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs hover:border-white/[0.1] transition"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-[#0f2a33] text-xs hover:border-white/[0.1] transition"
                   >
                     <div>
-                      <p className="font-semibold text-white/90">{item.name}</p>
-                      <p className="text-[10px] text-white/40 mt-0.5">
+                      <p className="font-semibold text-[#e6e7ea]">{item.name}</p>
+                      <p className="text-[11.5px] text-[#8ba4ae] mt-0.5">
                         Forma de Pagamento:{" "}
-                        <span className="text-white/70 uppercase font-semibold">
+                        <span className="text-[#aac2ca] uppercase font-semibold">
                           {item.payment_method === "all" ? "Todas" : item.payment_method}
                         </span>
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono font-bold text-[#30d158] text-sm">
+                      <span className="num font-semibold text-[#a3e635] text-sm">
                         {item.value_type === "percentage" ? `${item.value}%` : `R$ ${item.value}`}
                       </span>
                       <button
                         onClick={() => handleDeleteTax(item)}
-                        className="text-white/30 hover:text-[#ff453a] p-1 rounded transition"
+                        className="text-[#6b8792] hover:text-[#ff4d6d] p-1 rounded transition"
                         title="Remover taxa"
                       >
                         <Trash2 size={13} />
@@ -500,54 +500,54 @@ export default function CostsPage() {
 
       {/* ── CARD: AFILIADOS E COPRODUÇÃO (infoproduto e app) ── */}
       {(isInfoOrApp || shareList.length > 0) && (
-        <div className="p-6 rounded-2xl bg-[#18181a] border border-white/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.3)] space-y-4">
+        <div className="p-6 rounded-xl bg-[#070d14] border border-[#0f2a33] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold text-white/90 flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-[#e6e7ea] flex items-center gap-2">
               <Users className="text-[#bf5af2]" size={16} />
               Afiliados e Coprodução
             </h3>
             <div className="flex gap-2">
               <button
                 onClick={() => handleOpenTaxModal("affiliate")}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#bf5af2]/15 hover:bg-[#bf5af2]/25 text-[#bf5af2] border border-[#bf5af2]/25 text-xs font-semibold transition active:scale-[0.98]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#bf5af2]/15 hover:bg-[#bf5af2]/25 text-[#bf5af2] border border-[#bf5af2]/25 text-xs font-semibold transition"
               >
                 <Plus size={13} /> Afiliado
               </button>
               <button
                 onClick={() => handleOpenTaxModal("coproduction")}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#bf5af2]/15 hover:bg-[#bf5af2]/25 text-[#bf5af2] border border-[#bf5af2]/25 text-xs font-semibold transition active:scale-[0.98]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#bf5af2]/15 hover:bg-[#bf5af2]/25 text-[#bf5af2] border border-[#bf5af2]/25 text-xs font-semibold transition"
               >
                 <Plus size={13} /> Coprodução
               </button>
             </div>
           </div>
-          <p className="text-[12px] text-white/40 leading-relaxed">
+          <p className="text-[12px] text-[#8ba4ae] leading-relaxed">
             Afiliado: % sobre o valor da venda depois da taxa do gateway. Coprodução: % sobre o que sobra depois da taxa e do afiliado.
             Se só parte das vendas vem de afiliado, use a comissão média. Num reembolso, essa parte volta e não sai do seu lucro.
           </p>
           {shareList.length === 0 ? (
-            <div className="p-5 rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] text-center">
-              <p className="text-xs font-semibold text-white/60">Nenhum afiliado ou coprodutor cadastrado</p>
-              <p className="text-[11px] text-white/30 mt-0.5">Se você vende sozinho, deixe vazio.</p>
+            <div className="p-5 rounded-xl border border-dashed border-[#0f2a33] bg-white/[0.02] text-center">
+              <p className="text-xs font-semibold text-[#aac2ca]">Nenhum afiliado ou coprodutor cadastrado</p>
+              <p className="text-[11px] text-[#6b8792] mt-0.5">Se você vende sozinho, deixe vazio.</p>
             </div>
           ) : (
             <div className="space-y-2.5">
               {shareList.map((item, idx) => (
                 <div
                   key={item.id || idx}
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs hover:border-white/[0.1] transition"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-[#0f2a33] text-xs hover:border-white/[0.1] transition"
                 >
                   <div>
-                    <p className="font-semibold text-white/90">{item.name}</p>
-                    <p className="text-[10px] text-white/40 mt-0.5">
+                    <p className="font-semibold text-[#e6e7ea]">{item.name}</p>
+                    <p className="text-[11.5px] text-[#8ba4ae] mt-0.5">
                       {item.type === "affiliate" ? "Afiliado" : "Coprodução"}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-bold text-[#bf5af2] text-sm">{item.value}%</span>
+                    <span className="num font-semibold text-[#bf5af2] text-sm">{item.value}%</span>
                     <button
                       onClick={() => handleDeleteTax(item)}
-                      className="text-white/30 hover:text-[#ff453a] p-1 rounded transition"
+                      className="text-[#6b8792] hover:text-[#ff4d6d] p-1 rounded transition"
                       title="Remover regra"
                     >
                       <Trash2 size={13} />
@@ -563,14 +563,14 @@ export default function CostsPage() {
       {!isInfoOrApp && (
       <>
       {/* ── CARD 3: PREÇO DE CUSTO POR PRODUTO (COGS) ── */}
-      <div className="p-6 rounded-2xl bg-[#18181a] border border-white/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.3)] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
+      <div className="p-6 rounded-xl bg-[#070d14] border border-[#0f2a33] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#0f2a33] pb-4">
           <div>
-            <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+            <h3 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
               <Package className="text-[#bf5af2]" size={18} />
               Preço de Custo por Produto (COGS)
             </h3>
-            <p className="text-xs text-white/40 mt-0.5">
+            <p className="text-xs text-[#8ba4ae] mt-0.5">
               Cadastre o custo unitário das suas mercadorias para apurar o lucro líquido real dos produtos vendidos.
             </p>
           </div>
@@ -579,15 +579,15 @@ export default function CostsPage() {
             <button
               onClick={handleImportFromOrders}
               disabled={importingProducts}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white/80 text-xs font-semibold transition border border-white/[0.08]"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#e6e7ea] text-xs font-semibold transition border border-[#0f2a33]"
               title="Varre os pedidos aprovados e importa os nomes dos produtos para preenchimento de custo"
             >
-              {importingProducts ? <Loader2 size={13} className="animate-spin text-[#2997ff]" /> : <Sparkles size={13} className="text-[#ffd60a]" />}
+              {importingProducts ? <Loader2 size={13} className="animate-spin text-[#22d3ee]" /> : <Sparkles size={13} className="text-[#ffd60a]" />}
               Importar das Vendas
             </button>
             <button
               onClick={() => setShowProductModal(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2997ff] hover:brightness-110 active:scale-[0.98] text-white text-xs font-semibold transition shadow-[0_4px_14px_rgba(41,151,255,0.25)]"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-xs font-semibold transition"
             >
               <Plus size={13} /> Adicionar Produto
             </button>
@@ -596,25 +596,25 @@ export default function CostsPage() {
 
         {/* Tabela de Produtos */}
         {products.length === 0 ? (
-          <div className="p-8 rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] text-center space-y-2">
-            <Package size={28} className="mx-auto text-white/20" />
-            <p className="text-sm font-semibold text-white/70">Nenhum produto cadastrado no COGS</p>
-            <p className="text-xs text-white/40 max-w-md mx-auto">
+          <div className="p-8 rounded-xl border border-dashed border-[#0f2a33] bg-white/[0.02] text-center space-y-2">
+            <Package size={28} className="mx-auto text-[#6b8792]" />
+            <p className="text-sm font-semibold text-[#aac2ca]">Nenhum produto cadastrado no COGS</p>
+            <p className="text-xs text-[#8ba4ae] max-w-md mx-auto">
               Clique em <strong>&quot;Importar das Vendas&quot;</strong> para trazer os produtos das suas compras recentes ou clique em <strong>&quot;Adicionar Produto&quot;</strong> para cadastrar manualmente.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-white/80">
+            <table className="w-full text-left text-xs text-[#e6e7ea]">
               <thead>
-                <tr className="border-b border-white/[0.05] text-white/35 text-[10.5px] uppercase tracking-wider">
+                <tr className="border-b border-[#0f2a33] text-[#8ba4ae] text-[11.5px]">
                   <th className="py-3 px-3">Produto</th>
                   <th className="py-3 px-3">Variante</th>
                   <th className="py-3 px-3 text-right">Preço de Custo (R$)</th>
                   <th className="py-3 px-3 text-center w-28">Ação</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-[#0f2a33]">
                 {products.map((item, idx) => (
                   <ProductRow
                     key={item.id || idx}
@@ -636,17 +636,17 @@ export default function CostsPage() {
 
       {/* ── MODAL: ADICIONAR IMPOSTO OU TAXA ── */}
       {showTaxModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4 fade-in">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 fade-in">
           <form
             onSubmit={handleSaveTaxOrDuty}
-            className="w-full max-w-md bg-[#18181a] border border-white/[0.08] rounded-3xl shadow-[0_32px_80px_rgba(0,0,0,0.7)] p-6 space-y-4 text-white/90"
+            className="w-full max-w-md bg-[#070d14] border border-[#0f2a33] rounded-xl shadow-[0_32px_80px_rgba(0,0,0,0.7)] p-6 space-y-4 text-[#e6e7ea]"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="flex items-center justify-between border-b border-[#0f2a33] pb-3">
               <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                 {modalType === "tax" ? (
-                  <Shield className="text-[#2997ff]" size={16} />
+                  <Shield className="text-[#22d3ee]" size={16} />
                 ) : modalType === "duty" ? (
-                  <DollarSign className="text-[#30d158]" size={16} />
+                  <DollarSign className="text-[#a3e635]" size={16} />
                 ) : (
                   <Users className="text-[#bf5af2]" size={16} />
                 )}
@@ -655,62 +655,62 @@ export default function CostsPage() {
               <button
                 type="button"
                 onClick={() => setShowTaxModal(false)}
-                className="text-white/40 hover:text-white text-xs font-semibold px-2 py-1 rounded-lg"
+                className="text-[#8ba4ae] hover:text-white text-xs font-semibold px-2 py-1 rounded-lg"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Nome / Descrição</label>
+              <label className="block text-[11px] font-semibold text-[#8ba4ae]">Nome / Descrição</label>
               <input
                 type="text"
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 placeholder={modalType === "tax" ? "Ex: Simples Nacional" : "Ex: Taxa Gateway Pix"}
-                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none"
                 required
               />
             </div>
 
             {modalType === "tax" ? (
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Base de Cálculo</label>
+                <label className="block text-[11px] font-semibold text-[#8ba4ae]">Base de Cálculo</label>
                 <select
                   value={formRule}
                   onChange={(e: any) => setFormRule(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none cursor-pointer"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none cursor-pointer"
                 >
-                  <option value="revenue_value" className="bg-[#18181a]">Sobre o Faturamento Bruto (Padrão)</option>
-                  <option value="commission_value" className="bg-[#18181a]">Sobre a sua comissão (depois de taxa, afiliado e coprodução)</option>
+                  <option value="revenue_value" className="bg-[#070d14]">Sobre o Faturamento Bruto (Padrão)</option>
+                  <option value="commission_value" className="bg-[#070d14]">Sobre a sua comissão (depois de taxa, afiliado e coprodução)</option>
                 </select>
               </div>
             ) : modalType === "duty" ? (
               <>
                 <div className="space-y-1.5">
-                  <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Forma de Pagamento</label>
+                  <label className="block text-[11px] font-semibold text-[#8ba4ae]">Forma de Pagamento</label>
                   <select
                     value={formMethod}
                     onChange={(e: any) => setFormMethod(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none cursor-pointer"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none cursor-pointer"
                   >
-                    <option value="pix" className="bg-[#18181a]">Pix</option>
-                    <option value="credit_card" className="bg-[#18181a]">Cartão de Crédito</option>
-                    <option value="boleto" className="bg-[#18181a]">Boleto Bancário</option>
-                    <option value="all" className="bg-[#18181a]">Todas as Formas</option>
+                    <option value="pix" className="bg-[#070d14]">Pix</option>
+                    <option value="credit_card" className="bg-[#070d14]">Cartão de Crédito</option>
+                    <option value="boleto" className="bg-[#070d14]">Boleto Bancário</option>
+                    <option value="all" className="bg-[#070d14]">Todas as Formas</option>
                   </select>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Tipo de Taxa</label>
+                  <label className="block text-[11px] font-semibold text-[#8ba4ae]">Tipo de Taxa</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setFormValType("percentage")}
                       className={`py-2 text-xs font-semibold rounded-xl border transition ${
                         formValType === "percentage"
-                          ? "bg-[#30d158]/15 border-[#30d158]/30 text-[#30d158]"
-                          : "bg-white/[0.04] border-white/[0.07] text-white/40"
+                          ? "bg-[#a3e635]/15 border-[#a3e635]/30 text-[#a3e635]"
+                          : "bg-white/[0.04] border-[#0f2a33] text-[#8ba4ae]"
                       }`}
                     >
                       Percentual (%)
@@ -720,8 +720,8 @@ export default function CostsPage() {
                       onClick={() => setFormValType("fixed")}
                       className={`py-2 text-xs font-semibold rounded-xl border transition ${
                         formValType === "fixed"
-                          ? "bg-[#30d158]/15 border-[#30d158]/30 text-[#30d158]"
-                          : "bg-white/[0.04] border-white/[0.07] text-white/40"
+                          ? "bg-[#a3e635]/15 border-[#a3e635]/30 text-[#a3e635]"
+                          : "bg-white/[0.04] border-[#0f2a33] text-[#8ba4ae]"
                       }`}
                     >
                       Valor Fixo (R$)
@@ -730,7 +730,7 @@ export default function CostsPage() {
                 </div>
               </>
             ) : (
-              <p className="text-[11.5px] text-white/40 leading-relaxed">
+              <p className="text-[11.5px] text-[#8ba4ae] leading-relaxed">
                 {modalType === "affiliate"
                   ? "Percentual pago ao afiliado, sobre o valor da venda depois da taxa do gateway."
                   : "Percentual do coprodutor, sobre o que sobra depois da taxa do gateway e do afiliado."}
@@ -738,7 +738,7 @@ export default function CostsPage() {
             )}
 
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">
+              <label className="block text-[11px] font-semibold text-[#8ba4ae]">
                 Valor {modalType !== "duty" || formValType === "percentage" ? "(%)" : "(R$)"}
               </label>
               <input
@@ -748,22 +748,22 @@ export default function CostsPage() {
                 value={formValue}
                 onChange={(e) => setFormValue(e.target.value)}
                 placeholder={formValType === "percentage" ? "Ex: 6.00" : "Ex: 1.50"}
-                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none font-mono"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none font-mono"
                 required
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/[0.06]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#0f2a33]">
               <button
                 type="button"
                 onClick={() => setShowTaxModal(false)}
-                className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white/70 text-xs font-semibold transition"
+                className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#aac2ca] text-xs font-semibold transition"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#2997ff] hover:brightness-110 active:scale-[0.98] text-white text-xs font-semibold transition shadow-[0_4px_14px_rgba(41,151,255,0.25)]"
+                className="px-4 py-2 rounded-xl bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-xs font-semibold transition"
               >
                 Salvar Regra
               </button>
@@ -774,12 +774,12 @@ export default function CostsPage() {
 
       {/* ── MODAL: ADICIONAR PRODUTO COGS ── */}
       {showProductModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4 fade-in">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 fade-in">
           <form
             onSubmit={handleSaveNewProduct}
-            className="w-full max-w-md bg-[#18181a] border border-white/[0.08] rounded-3xl shadow-[0_32px_80px_rgba(0,0,0,0.7)] p-6 space-y-4 text-white/90"
+            className="w-full max-w-md bg-[#070d14] border border-[#0f2a33] rounded-xl shadow-[0_32px_80px_rgba(0,0,0,0.7)] p-6 space-y-4 text-[#e6e7ea]"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="flex items-center justify-between border-b border-[#0f2a33] pb-3">
               <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                 <Package className="text-[#bf5af2]" size={16} />
                 Adicionar Produto ao COGS
@@ -787,37 +787,37 @@ export default function CostsPage() {
               <button
                 type="button"
                 onClick={() => setShowProductModal(false)}
-                className="text-white/40 hover:text-white text-xs font-semibold px-2 py-1 rounded-lg"
+                className="text-[#8ba4ae] hover:text-white text-xs font-semibold px-2 py-1 rounded-lg"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Nome do Produto</label>
+              <label className="block text-[11px] font-semibold text-[#8ba4ae]">Nome do Produto</label>
               <input
                 type="text"
                 value={prodName}
                 onChange={(e) => setProdName(e.target.value)}
                 placeholder="Ex: Produto Modelo X"
-                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Variante (Opcional)</label>
+              <label className="block text-[11px] font-semibold text-[#8ba4ae]">Variante (Opcional)</label>
               <input
                 type="text"
                 value={prodVariant}
                 onChange={(e) => setProdVariant(e.target.value)}
                 placeholder="Ex: Padrão, Grande, 110V..."
-                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-semibold text-white/40 uppercase tracking-wider">Preço de Custo Unitário (R$)</label>
+              <label className="block text-[11px] font-semibold text-[#8ba4ae]">Preço de Custo Unitário (R$)</label>
               <input
                 type="number"
                 step="0.01"
@@ -825,22 +825,22 @@ export default function CostsPage() {
                 value={prodCost}
                 onChange={(e) => setProdCost(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] text-white/90 text-xs focus:border-[#2997ff]/40 focus:outline-none font-mono"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-[#e6e7ea] text-xs focus:border-[#22d3ee]/40 focus:outline-none font-mono"
                 required
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/[0.06]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#0f2a33]">
               <button
                 type="button"
                 onClick={() => setShowProductModal(false)}
-                className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white/70 text-xs font-semibold transition"
+                className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-[#aac2ca] text-xs font-semibold transition"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#2997ff] hover:brightness-110 active:scale-[0.98] text-white text-xs font-semibold transition shadow-[0_4px_14px_rgba(41,151,255,0.25)]"
+                className="px-4 py-2 rounded-xl bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-xs font-semibold transition"
               >
                 Adicionar Produto
               </button>
@@ -870,18 +870,18 @@ function ProductRow({
 
   return (
     <tr className="hover:bg-white/[0.02] transition group">
-      <td className="py-3 px-3 font-semibold text-white/90">{item.product_name}</td>
-      <td className="py-3 px-3 text-white/40">{item.variant_name || "Padrão"}</td>
+      <td className="py-3 px-3 font-semibold text-[#e6e7ea]">{item.product_name}</td>
+      <td className="py-3 px-3 text-[#8ba4ae]">{item.variant_name || "Padrão"}</td>
       <td className="py-3 px-3 text-right">
         <div className="relative inline-flex items-center">
-          <span className="absolute left-2.5 text-xs text-white/30 font-mono">R$</span>
+          <span className="absolute left-2.5 text-xs text-[#6b8792] font-mono">R$</span>
           <input
             type="number"
             step="0.01"
             min="0"
             value={costInput}
             onChange={(e) => setCostInput(e.target.value)}
-            className="w-28 pl-8 pr-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-right font-mono text-xs text-white/90 focus:border-[#2997ff]/40 focus:outline-none transition"
+            className="w-28 pl-8 pr-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-[#0f2a33] text-right font-mono text-xs text-[#e6e7ea] focus:border-[#22d3ee]/40 focus:outline-none transition"
           />
         </div>
       </td>
@@ -889,10 +889,10 @@ function ProductRow({
         <div className="flex items-center justify-center gap-1.5">
           <button
             onClick={() => onSave(Number(costInput) || 0)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1 active:scale-[0.98] ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1 ${
               isSaved
-                ? "bg-[#30d158]/15 text-[#30d158] border border-[#30d158]/30"
-                : "bg-white/[0.08] hover:bg-white/[0.12] text-white/90 border border-white/[0.08]"
+                ? "bg-[#a3e635]/15 text-[#a3e635] border border-[#a3e635]/30"
+                : "bg-white/[0.08] hover:bg-white/[0.12] text-[#e6e7ea] border border-[#0f2a33]"
             }`}
           >
             {isSaved ? (
@@ -905,7 +905,7 @@ function ProductRow({
           </button>
           <button
             onClick={onDelete}
-            className="p-1.5 text-white/30 hover:text-[#ff453a] rounded-lg transition"
+            className="p-1.5 text-[#6b8792] hover:text-[#ff4d6d] rounded-lg transition"
             title="Excluir produto"
           >
             <Trash2 size={13} />

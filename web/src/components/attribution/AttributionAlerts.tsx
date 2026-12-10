@@ -51,7 +51,7 @@ export function AttributionAlerts({
       type: 'scale' as const,
       icon: TrendingUp,
       badge: '🚀 Oportunidade de Escala',
-      badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+      badgeClass: 'bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20',
       title: `Campanha "${scaleCandidate.campaignName}" acima da média`,
       message: 'Identificamos uma oportunidade baseada nos dados atuais de vendas e faturamento.',
       actionText: 'Avaliar aumento gradual de orçamento para testar escala.',
@@ -91,7 +91,7 @@ export function AttributionAlerts({
       type: 'dependency' as const,
       icon: PieChart,
       badge: '🟡 Concentração de Receita',
-      badgeClass: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+      badgeClass: 'bg-[#c084fc]/10 text-[#c084fc] border-[#c084fc]/20',
       title: `Forte dependência da campanha "${dominantCandidate.campaignName}"`,
       message: `Grande parte das vendas (${share}%) está concentrada nesta única campanha.`,
       actionText: 'Diversificar investimentos em outros canais/anúncios para reduzir o risco.',
@@ -104,11 +104,11 @@ export function AttributionAlerts({
   }
 
   return (
-    <div className="bg-[#111C44]/50 border border-[#2B3674] rounded-xl p-5 mb-5 backdrop-blur-md">
+    <div className="bg-[#070d14]/50 border border-[#23252a] rounded-xl p-5 mb-5">
       <div className="flex items-center gap-2 mb-4">
-        <Bell className="w-5 h-5 text-indigo-400" />
+        <Bell className="w-5 h-5 text-[#c084fc]" />
         <h3 className="text-base font-semibold text-white">Alertas Importantes</h3>
-        <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 ml-auto">
+        <span className="text-xs px-2 py-0.5 rounded-full bg-[#c084fc]/10 text-[#e9d5ff] border border-[#c084fc]/20 ml-auto">
           {alerts.length} observações ativas
         </span>
       </div>
@@ -119,26 +119,26 @@ export function AttributionAlerts({
           return (
             <div
               key={alert.id}
-              className="bg-[#0B1437]/80 border border-[#1B255A] rounded-lg p-4 flex flex-col justify-between hover:border-indigo-500/40 transition-all"
+              className="bg-[#020306]/80 border border-[#23252a] rounded-lg p-4 flex flex-col justify-between hover:border-[#c084fc]/40 transition-all"
             >
               <div>
                 <div className="flex items-center gap-1.5 mb-2">
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${alert.badgeClass} inline-flex items-center gap-1`}>
+                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${alert.badgeClass} inline-flex items-center gap-1`}>
                     <Icon className="w-3 h-3" />
                     {alert.badge}
                   </span>
                 </div>
 
-                <h4 className="text-xs font-bold text-white mb-1.5">{alert.title}</h4>
+                <h4 className="text-xs font-semibold text-white mb-1.5">{alert.title}</h4>
                 <p className="text-xs text-slate-300 mb-2 leading-relaxed">{alert.message}</p>
-                <p className="text-[11px] text-indigo-300"><strong className="text-indigo-200">Ação:</strong> {alert.actionText}</p>
+                <p className="text-[11px] text-[#e9d5ff]"><strong className="text-[#e9d5ff]">Ação:</strong> {alert.actionText}</p>
               </div>
 
               {onSelectCampaign && (
                 <button
                   type="button"
                   onClick={() => onSelectCampaign(alert.campaignName)}
-                  className="mt-3 text-xs font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1 self-start transition-colors cursor-pointer"
+                  className="mt-3 text-xs font-semibold text-[#c084fc] hover:text-[#e9d5ff] inline-flex items-center gap-1 self-start transition-colors cursor-pointer"
                 >
                   <span>Analisar no ranking</span>
                   <ArrowRight className="w-3 h-3" />

@@ -29,7 +29,7 @@ export function StoreSwitcher() {
         className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[var(--color-bg-elevated)] border border-[var(--color-border-default)] hover:border-[var(--color-border-accent)] transition-all text-xs font-medium text-[var(--color-text-primary)] max-w-[200px]"
       >
         {/* Store Avatar */}
-        <div className="w-5 h-5 rounded-md bg-gradient-to-br from-[var(--color-brand-500)] to-[var(--color-accent-500)] flex items-center justify-center text-[8px] font-bold text-white shrink-0">
+        <div className="w-5 h-5 rounded-md bg-[var(--color-brand-500)] flex items-center justify-center text-[11px] font-semibold text-white shrink-0">
           {initials}
         </div>
         <span className="truncate">{activeStore.name || activeStore.shop_domain || "Minha Loja"}</span>
@@ -40,7 +40,7 @@ export function StoreSwitcher() {
         <div className="absolute left-0 top-full mt-2 w-64 bg-[var(--color-bg-card)] border border-[var(--color-border-default)] rounded-xl shadow-xl z-50 py-1.5 fade-in">
           {/* Header */}
           <div className="px-3 pb-1.5 border-b border-[var(--color-border-subtle)]">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Lojas Conectadas</p>
+            <p className="text-[11.5px] font-semibold text-[var(--color-text-muted)]">Lojas Conectadas</p>
           </div>
 
           {/* Store List */}
@@ -59,9 +59,9 @@ export function StoreSwitcher() {
                   )}
                 >
                   <div className={cn(
-                    "w-7 h-7 rounded-lg flex items-center justify-center text-[9px] font-bold text-white shrink-0",
+                    "w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-semibold text-white shrink-0",
                     isActive
-                      ? "bg-gradient-to-br from-[var(--color-brand-400)] to-[var(--color-accent-500)]"
+                      ? " bg-[var(--color-brand-400)]"
                       : "bg-[var(--color-bg-elevated)]"
                   )}>
                     {storeInitials}
@@ -70,7 +70,7 @@ export function StoreSwitcher() {
                     <p className={cn("text-xs font-medium truncate", isActive ? "text-[var(--color-brand-300)]" : "text-[var(--color-text-primary)]")}>
                       {store.name || "Sem nome"}
                     </p>
-                    <p className="text-[10px] text-[var(--color-text-muted)] truncate">
+                    <p className="text-[11.5px] text-[var(--color-text-muted)] truncate">
                       {store.shop_domain || store.platform || "Loja"}
                     </p>
                   </div>

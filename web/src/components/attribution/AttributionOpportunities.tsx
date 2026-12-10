@@ -97,14 +97,14 @@ export function AttributionOpportunities({
       id: "tracking_rescue",
       priority: "info",
       priorityLabel: "Observação 🔵",
-      priorityBadgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+      priorityBadgeColor: "bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20",
       title: "Saldo de vendas salvas pelo rastreamento",
       reason: `A ATM resgatou ${fmt(recoveredRevenue)} (${recPercent}% da receita) que seriam perdidos por bloqueio de cookies.`,
       suggestedAction: "Utilizar este valor resgatado para reinvestir em testes de criativos.",
       actionButtonText: "Ver campanhas salvas",
       actionType: "navigate_campaigns",
       icon: Sparkles,
-      iconColor: "text-blue-400",
+      iconColor: "text-[#22d3ee]",
     });
   }
 
@@ -145,9 +145,9 @@ export function AttributionOpportunities({
   };
 
   return (
-    <div className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 shadow-lg">
+    <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 space-y-3 shadow-lg">
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
+        <div className="flex items-center gap-2 text-xs font-semibold text-white">
           <Target size={15} className="text-purple-400" />
           <span>Central de Oportunidades & Ações Prioritárias</span>
         </div>
@@ -162,19 +162,19 @@ export function AttributionOpportunities({
           return (
             <div
               key={opp.id}
-              className="bg-[#161B26] border border-zinc-800/80 hover:border-zinc-700 rounded-xl p-3.5 flex flex-col justify-between space-y-2.5 transition-all shadow-md group"
+              className="bg-[#070d14] border border-[#0f2a33] hover:border-[#0f2a33] rounded-xl p-3.5 flex flex-col justify-between space-y-2.5 transition-all shadow-md group"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 shrink-0">
+                  <div className="p-1.5 rounded-lg bg-[#070d14] border border-[#0f2a33] shrink-0">
                     <Icon size={15} className={opp.iconColor} />
                   </div>
-                  <h4 className="text-xs font-bold text-white truncate" title={opp.title}>
+                  <h4 className="text-xs font-semibold text-white truncate" title={opp.title}>
                     {opp.title}
                   </h4>
                 </div>
                 <span
-                  className={`text-[9px] px-2 py-0.5 rounded font-bold border whitespace-nowrap shrink-0 ${opp.priorityBadgeColor}`}
+                  className={`text-[11px] px-2 py-0.5 rounded font-semibold border whitespace-nowrap shrink-0 ${opp.priorityBadgeColor}`}
                 >
                   {opp.priorityLabel}
                 </span>
@@ -189,11 +189,11 @@ export function AttributionOpportunities({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between">
+              <div className="pt-2 border-t border-[#0f2a33] flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => handleAction(opp)}
-                  className="w-full py-1.5 px-3 rounded-lg bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  className="w-full py-1.5 px-3 rounded-lg bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>{opp.actionButtonText}</span>
                   <ExternalLink size={12} />

@@ -28,10 +28,10 @@ export function IntelligenceAlertCards({
       value: scaleOpportunities.toString(),
       subtext: scaleOpportunities > 0 ? "ROAS alto e CPA controlado" : "Aguardando consistência",
       badge: scaleOpportunities > 0 ? "Escalar Agora" : "Monitorando",
-      badgeColor: scaleOpportunities > 0 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" : "bg-zinc-800 text-zinc-400 border-zinc-700",
+      badgeColor: scaleOpportunities > 0 ? "bg-[#a3e635]/20 text-[#a3e635] border-[#a3e635]/30" : "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
       icon: TrendingUp,
-      iconColor: "text-emerald-400",
-      iconBg: "bg-emerald-500/10",
+      iconColor: "text-[#a3e635]",
+      iconBg: "bg-[#a3e635]/10",
     },
     {
       id: "decay_campaigns",
@@ -39,7 +39,7 @@ export function IntelligenceAlertCards({
       value: decayCampaigns.toString(),
       subtext: decayCampaigns > 0 ? "Spend alto com queda de vendas" : "Zero sangramento",
       badge: decayCampaigns > 0 ? "Ação Urgente" : "Operação Saudável",
-      badgeColor: decayCampaigns > 0 ? "bg-red-500/20 text-red-400 border-red-500/30" : "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      badgeColor: decayCampaigns > 0 ? "bg-red-500/20 text-red-400 border-red-500/30" : "bg-[#a3e635]/20 text-[#a3e635] border-[#a3e635]/30",
       icon: AlertTriangle,
       iconColor: "text-red-400",
       iconBg: "bg-red-500/10",
@@ -61,7 +61,7 @@ export function IntelligenceAlertCards({
       value: fatiguedCreatives.toString(),
       subtext: fatiguedCreatives > 0 ? "Frequência alta e queda de CTR" : "Audiências respondendo",
       badge: fatiguedCreatives > 0 ? "Renovar Anúncios" : "Estável",
-      badgeColor: fatiguedCreatives > 0 ? "bg-amber-500/20 text-amber-400 border-amber-500/30" : "bg-zinc-800 text-zinc-400 border-zinc-700",
+      badgeColor: fatiguedCreatives > 0 ? "bg-amber-500/20 text-amber-400 border-amber-500/30" : "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
       icon: EyeOff,
       iconColor: "text-amber-400",
       iconBg: "bg-amber-500/10",
@@ -74,14 +74,14 @@ export function IntelligenceAlertCards({
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 animate-pulse"
+            className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 space-y-3 animate-pulse"
           >
             <div className="flex items-center justify-between">
-              <div className="h-3 w-24 bg-zinc-800 rounded" />
-              <div className="h-6 w-6 bg-zinc-800 rounded-lg" />
+              <div className="h-3 w-24 bg-[#0a121b] rounded" />
+              <div className="h-6 w-6 bg-[#0a121b] rounded-lg" />
             </div>
-            <div className="h-7 w-20 bg-zinc-800 rounded" />
-            <div className="h-3 w-32 bg-zinc-800/60 rounded" />
+            <div className="h-7 w-20 bg-[#0a121b] rounded" />
+            <div className="h-3 w-32 bg-[#0a121b] rounded" />
           </div>
         ))}
       </div>
@@ -95,7 +95,7 @@ export function IntelligenceAlertCards({
         return (
           <div
             key={card.id}
-            className="bg-[#11141E] border border-zinc-800/80 hover:border-zinc-700/80 rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-md group"
+            className="bg-[#070d14] border border-[#0f2a33] hover:border-[#0f2a33] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-md group"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium text-zinc-400 group-hover:text-zinc-300 transition-colors">
@@ -107,12 +107,12 @@ export function IntelligenceAlertCards({
             </div>
 
             <div className="space-y-1">
-              <div className="text-xl font-bold text-white tracking-tight">
+              <div className="text-xl font-semibold text-white tracking-tight">
                 {card.value}
               </div>
               <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-0.5">
                 <span className="truncate mr-1">{card.subtext}</span>
-                <span className={cn("px-1.5 py-0.5 rounded text-[9px] font-semibold border whitespace-nowrap", card.badgeColor)}>
+                <span className={cn("px-1.5 py-0.5 rounded text-[11px] font-semibold border whitespace-nowrap", card.badgeColor)}>
                   {card.badge}
                 </span>
               </div>

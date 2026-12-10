@@ -43,10 +43,10 @@ export function AttributionCards({
       subtext: "Valor das vendas conectadas às suas campanhas",
       decisionExplanation: `Atribuído pelo critério: ${modelLabel}`,
       badge: "100% Auditado",
-      badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      badgeColor: "bg-[#a3e635]/10 text-[#a3e635] border-[#a3e635]/20",
       icon: DollarSign,
-      iconColor: "text-emerald-400",
-      iconBg: "bg-emerald-500/10",
+      iconColor: "text-[#a3e635]",
+      iconBg: "bg-[#a3e635]/10",
       techSubtext: `Ledger Idempotente (${modelLabel})`,
     },
     {
@@ -74,11 +74,11 @@ export function AttributionCards({
       badge: realRoas !== null && realRoas > 0 ? "Sem Inflação" : "Pendente",
       badgeColor:
         realRoas !== null && realRoas > 0
-          ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
-          : "bg-zinc-800 text-zinc-400 border-zinc-700",
+          ? "bg-[#22d3ee]/10 text-[#22d3ee] border-[#22d3ee]/20"
+          : "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
       icon: TrendingUp,
-      iconColor: "text-blue-400",
-      iconBg: "bg-blue-500/10",
+      iconColor: "text-[#22d3ee]",
+      iconBg: "bg-[#22d3ee]/10",
       techSubtext: "Receita Atribuída ÷ Ad Spend",
     },
     {
@@ -94,7 +94,7 @@ export function AttributionCards({
       badgeColor:
         realCpa !== null && realCpa > 0
           ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
-          : "bg-zinc-800 text-zinc-400 border-zinc-700",
+          : "bg-[#0a121b] text-zinc-400 border-[#0f2a33]",
       icon: Target,
       iconColor: "text-amber-400",
       iconBg: "bg-amber-500/10",
@@ -120,10 +120,10 @@ export function AttributionCards({
       subtext: "Anúncios que participaram mesmo sem serem o último clique",
       decisionExplanation: `${assistedPercent}% das compras dependem de mais de 1 anúncio para fechar`,
       badge: "Jornada Multi-Touch",
-      badgeColor: "bg-violet-500/10 text-violet-400 border-violet-500/20",
+      badgeColor: "bg-[#c084fc]/10 text-[#c084fc] border-[#c084fc]/20",
       icon: GitFork,
-      iconColor: "text-violet-400",
-      iconBg: "bg-violet-500/10",
+      iconColor: "text-[#c084fc]",
+      iconBg: "bg-[#c084fc]/10",
       techSubtext: "Touchpoints Intermediários (is_assisted)",
     },
   ];
@@ -134,14 +134,14 @@ export function AttributionCards({
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="bg-[#11141E] border border-zinc-800/80 rounded-xl p-4 space-y-3 animate-pulse"
+            className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-4 space-y-3 animate-pulse"
           >
             <div className="flex items-center justify-between">
-              <div className="h-3 w-20 bg-zinc-800 rounded" />
-              <div className="h-6 w-6 bg-zinc-800 rounded-lg" />
+              <div className="h-3 w-20 bg-[#0a121b] rounded" />
+              <div className="h-6 w-6 bg-[#0a121b] rounded-lg" />
             </div>
-            <div className="h-7 w-28 bg-zinc-800 rounded" />
-            <div className="h-3 w-24 bg-zinc-800/60 rounded" />
+            <div className="h-7 w-28 bg-[#0a121b] rounded" />
+            <div className="h-3 w-24 bg-[#0a121b] rounded" />
           </div>
         ))}
       </div>
@@ -155,7 +155,7 @@ export function AttributionCards({
         return (
           <div
             key={card.id}
-            className="bg-[#11141E] border border-zinc-800/80 hover:border-zinc-700/80 rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg hover:shadow-xl group"
+            className="bg-[#070d14] border border-[#0f2a33] hover:border-[#0f2a33] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg hover:shadow-xl group"
           >
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-medium text-zinc-300 group-hover:text-white transition-colors">
@@ -172,7 +172,7 @@ export function AttributionCards({
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-lg font-bold text-white tracking-tight">
+              <div className="text-lg font-semibold text-white tracking-tight">
                 {card.value}
               </div>
 
@@ -180,13 +180,13 @@ export function AttributionCards({
                 {card.subtext}
               </p>
 
-              <div className="pt-2 border-t border-zinc-800/60 space-y-1">
-                <p className="text-[10px] text-purple-300/90 font-medium leading-tight">
+              <div className="pt-2 border-t border-[#0f2a33] space-y-1">
+                <p className="text-[11.5px] text-purple-300/90 font-medium leading-tight">
                   💡 {card.decisionExplanation}
                 </p>
 
                 {showTechnicalDetails && (
-                  <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500 pt-0.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-0.5">
                     <span className="truncate">{card.techSubtext}</span>
                     <span
                       className={cn(
