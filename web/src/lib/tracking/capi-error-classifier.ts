@@ -50,12 +50,20 @@ export function classifyCapiError(error: any, httpStatus?: number): CapiErrorCla
   }
 
   // A2. Token / permissão revogada ou inválida (Code 190)
-  if (errorCode === 190 || message.includes("error validating access token") || message.includes("session has expired")) {
+  // É problema da credencial, não do evento: fica como falha temporária para reenviar
+  // quando o token for corrigido, em vez de ir para a fila de descarte.
+  if (
+    errorCode === 190 ||
+    message.includes("error validating access token") ||
+    message.includes("session has expired") ||
+    message.includes("cannot parse access token") ||
+    message.includes("invalid oauth access token")
+  ) {
     return {
-      category: "PERMANENT",
+      category: "TEMPORARY",
       reason: "invalid_meta_token_or_permission",
-      isPermanent: true,
-      shouldRetry: false,
+      isPermanent: false,
+      shouldRetry: true,
       errorCode: 190,
       errorSubcode,
       description: "Token de acesso da Meta revogado ou permissões inválidas",

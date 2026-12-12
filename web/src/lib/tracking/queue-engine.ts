@@ -5,6 +5,7 @@ import { getVisitorIdentity, normalizeEmail, normalizePhone } from "./identity-s
 import { getStateFromZip } from "./event-builder";
 import { classifyCapiError } from "./capi-error-classifier";
 import { getSupabaseUrl, getServiceRoleKey } from "../supabase/env";
+import { resolveMetaAccessToken } from "../meta/token";
 
 
 export interface QueueProcessResult {
@@ -19,12 +20,15 @@ export interface QueueProcessResult {
 /**
  * Busca credenciais ativas da Meta (Pixel ID e Access Token)
  */
-async function getMetaCredentials(): Promise<{ pixelId: string; accessToken: string; testEventCode?: string } | null> {
+async function getMetaCredentials(storeId: string): Promise<{ pixelId: string; accessToken: string; testEventCode?: string } | null> {
   try {
     const supabase = createAdminClient();
+    // Sempre as credenciais da própria loja do evento: nunca a "última integração do banco",
+    // que podia ser de outra loja e fazia a Meta rejeitar o token.
     const { data: integration } = await supabase
       .from("integrations")
       .select("*")
+      .eq("store_id", storeId)
       .eq("platform", "meta")
       .eq("status", "active")
       .order("updated_at", { ascending: false })
@@ -33,14 +37,15 @@ async function getMetaCredentials(): Promise<{ pixelId: string; accessToken: str
 
     if (!integration) return null;
 
-    let accessToken = integration.access_token_enc || "";
-    if (accessToken && !accessToken.startsWith("EAA")) {
+    let accessToken = resolveMetaAccessToken(integration.access_token_enc) || "";
+    if (!accessToken && integration.access_token_enc) {
       try {
-        accessToken = decrypt(accessToken);
+        accessToken = decrypt(integration.access_token_enc);
       } catch {
         // fallback
       }
     }
+    if (!accessToken) return null;
 
     return {
       pixelId: integration.pixel_id || process.env.META_PIXEL_ID || "1104875232197441",
@@ -65,24 +70,29 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
     errors: [],
   };
 
-  const creds = await getMetaCredentials();
-  if (!creds || !creds.accessToken) {
-    result.errors.push({ eventId: "ALL", error: "Credenciais da Meta não disponíveis." });
-    return result;
-  }
-
   const supabase = createAdminClient();
+  const credsCache = new Map<string, Awaited<ReturnType<typeof getMetaCredentials>>>();
   const nowMs = Date.now();
   const sevenDaysAgoIso = new Date(nowMs - 7 * 24 * 3600 * 1000).toISOString();
 
   // 1. Busca eventos pendentes/falhos e eventos em buffer (PageView, ViewContent, AddToCart, InitiateCheckout)
   // Restringe a busca pela janela permitida de 7 dias da Meta CAPI para evitar travamento da fila
-  const [{ data: pendingEvents }, { data: bufferedEvents }] = await Promise.all([
+  const [{ data: pendingEvents }, { data: bufferedEvents }, { data: tokenRejectedEvents }] = await Promise.all([
     supabase
       .from("events")
       .select("*")
       .in("status", ["pending", "failed", "processing"])
       .lt("attempt_count", 5)
+      .gte("created_at", sevenDaysAgoIso)
+      .order("created_at", { ascending: true })
+      .limit(Math.floor(maxEvents / 2)),
+    // Eventos que foram rejeitados só porque o token usado era inválido (erro 190) voltam para a fila:
+    // o problema era a credencial, não o evento.
+    supabase
+      .from("events")
+      .select("*")
+      .eq("status", "rejected")
+      .eq("meta_response->>meta_error_code", "190")
       .gte("created_at", sevenDaysAgoIso)
       .order("created_at", { ascending: true })
       .limit(Math.floor(maxEvents / 2)),
@@ -105,7 +115,7 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
     return nowMs - createdAtMs >= 120_000;
   }).slice(0, Math.floor(maxEvents / 2));
 
-  const allEvents = [...expiredBufferedEvents, ...(pendingEvents || [])].slice(0, maxEvents);
+  const allEvents = [...expiredBufferedEvents, ...(pendingEvents || []), ...(tokenRejectedEvents || [])].slice(0, maxEvents);
 
   if (allEvents.length === 0) {
     return result;
@@ -115,6 +125,14 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
     result.totalProcessed++;
     const currentAttempt = (ev.attempt_count || 0) + 1;
     const startTime = Date.now();
+
+    // Credenciais da loja do evento (com cache por loja)
+    if (!credsCache.has(ev.store_id)) credsCache.set(ev.store_id, await getMetaCredentials(ev.store_id));
+    const creds = credsCache.get(ev.store_id);
+    if (!creds || !creds.accessToken) {
+      result.errors.push({ eventId: ev.event_id, error: "Credenciais da Meta não disponíveis para a loja deste evento." });
+      continue;
+    }
 
     // Constrói payload CAPI a partir do registro do evento com SHA-256
     const metaResp = ev.meta_response || {};
@@ -300,7 +318,8 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
       } else {
         const classification = classifyCapiError(capiResult.response, 400);
 
-        if (classification.isPermanent || currentAttempt >= 5) {
+        const isTokenProblem = classification.reason === "invalid_meta_token_or_permission";
+        if (!isTokenProblem && (classification.isPermanent || currentAttempt >= 5)) {
           result.rejected++;
           result.errors.push({ eventId: ev.event_id, error: capiResult.error || classification.description });
 
@@ -331,7 +350,8 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
             .from("events")
             .update({
               status: "failed",
-              attempt_count: currentAttempt,
+              // Problema de credencial não gasta as 5 tentativas do evento
+              attempt_count: isTokenProblem ? ev.attempt_count || 0 : currentAttempt,
               meta_response: {
                 ...(ev.meta_response || {}),
                 temporary_error_reason: classification.reason,
