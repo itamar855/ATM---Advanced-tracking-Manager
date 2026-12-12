@@ -516,6 +516,7 @@ export async function processConversion(
       utm_source: input.tracking.utm_source || undefined,
       utm_campaign: input.tracking.utm_campaign || undefined,
       tracking_params: input.tracking,
+      tracking_diagnostics: input.trackingDiagnostics,
       subscription: input.subscription,
     },
     fbp: signals.fbp || undefined,

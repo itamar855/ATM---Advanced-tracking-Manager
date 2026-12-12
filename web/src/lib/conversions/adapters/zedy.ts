@@ -141,6 +141,17 @@ export function parseZedy(payload: any): AdapterResult {
         utm_content: firstString(tp.utm_content, payload.utm_content),
         utm_term: firstString(tp.utm_term, payload.utm_term),
       }),
+      trackingDiagnostics: {
+        payload_keys: Object.keys(payload).slice(0, 60),
+        tracking_parameters_keys: Object.keys(tp).slice(0, 40),
+        tracking_parameters: Object.fromEntries(
+          Object.entries(tp)
+            .filter(([k, v]) => /^(utm_|_?fb|fbclid|track|_ztid|src|sck|gclid|ttclid)/i.test(k) && typeof v === "string")
+            .map(([k, v]) => [k, String(v).slice(0, 200)])
+        ),
+        checkout_url_param_keys: Array.from(new Set(Array.from(checkoutParams.keys()))).slice(0, 40),
+        has_checkout_url: Boolean(firstString(payload.checkoutUrl, payload.checkout_url, payload.orderUrl, tp.checkout_url)),
+      },
       signals: compact({
         fbp: firstString(tp.fbp, tp._fbp, payload.fbp, payload.meta_fbp),
         fbc: firstString(tp.fbc, tp._fbc, payload.fbc, payload.meta_fbc),

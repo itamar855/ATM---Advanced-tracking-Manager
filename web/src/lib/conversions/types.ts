@@ -74,6 +74,8 @@ export interface ConversionInput {
     utm_term?: string;
     utm_id?: string;
   };
+  /** Diagnóstico do que a origem enviou de rastreio (só nomes de campos e parâmetros de rastreio, sem dados pessoais). */
+  trackingDiagnostics?: Record<string, unknown>;
   /** Sinais do navegador do comprador, quando a origem os envia. */
   signals?: {
     fbp?: string;
