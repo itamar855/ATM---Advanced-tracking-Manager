@@ -94,10 +94,12 @@ export async function GET(request: NextRequest) {
   }
 
   if (!clientSecret) {
-    clientSecret =
+    // trim: espaço ou quebra de linha colados junto da chave na Vercel fazem a Shopify recusar o segredo
+    clientSecret = (
       process.env.SHOPIFY_API_SECRET ||
       process.env.SHOPIFY_CLIENT_SECRET ||
-      "";
+      ""
+    ).trim();
   }
 
   if (!clientId || !clientSecret) {
