@@ -112,7 +112,7 @@ export default function DashboardResumoPage() {
   const [daily, setDaily] = useState<DailyPoint[]>([]);
   const [topProducts, setTopProducts] = useState<TopProduct[]>([]);
   const [availableAccounts, setAvailableAccounts] = useState<Array<{ id: string; name: string }>>([]);
-  const [usdBrlRate, setUsdBrlRate] = useState(5.1627);
+  const [usdBrlRate, setUsdBrlRate] = useState(5.7);
 
   const loadData = async (silent = false, forceRefresh = false) => {
     if (!activeStore) return;

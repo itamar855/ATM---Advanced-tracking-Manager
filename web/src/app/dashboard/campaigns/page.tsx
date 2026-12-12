@@ -28,7 +28,7 @@ function CampaignsContent() {
   const [adsets, setAdsets] = useState<AdsetItem[]>([]);
   const [ads, setAds] = useState<AdItem[]>([]);
   const [untrackedSalesCount, setUntrackedSalesCount] = useState(0);
-  const [usdBrlRate, setUsdBrlRate] = useState<number>(5.40);
+  const [usdBrlRate, setUsdBrlRate] = useState<number>(5.7);
   const [apiError, setApiError] = useState<string | null>(null);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null);
 

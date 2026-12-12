@@ -14,26 +14,28 @@ export async function getUsdBrlRate(): Promise<number> {
     return cachedRate;
   }
 
-  try {
-    const res = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL", {
-      next: { revalidate: 1800 },
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      const bid = Number(data.USDBRL?.bid);
-      if (bid && !isNaN(bid) && bid > 0) {
-        cachedRate = Math.round(bid * 10000) / 10000;
+  // Fontes em ordem: AwesomeAPI (comercial) e, se falhar, open.er-api.com
+  const sources: Array<{ url: string; read: (d: any) => number }> = [
+    { url: "https://economia.awesomeapi.com.br/json/last/USD-BRL", read: (d) => Number(d?.USDBRL?.bid) },
+    { url: "https://open.er-api.com/v6/latest/USD", read: (d) => Number(d?.rates?.BRL) },
+  ];
+  for (const src of sources) {
+    try {
+      const res = await fetch(src.url, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(4000) });
+      if (!res.ok) continue;
+      const rate = src.read(await res.json());
+      if (rate && !isNaN(rate) && rate > 1 && rate < 20) {
+        cachedRate = Math.round(rate * 10000) / 10000;
         lastFetchTime = now;
         return cachedRate;
       }
+    } catch (e) {
+      console.warn("[Currency] Erro ao buscar cotação USD/BRL em", src.url, e);
     }
-  } catch (e) {
-    console.warn("[Currency] Erro ao buscar cotação USD/BRL, usando fallback:", e);
   }
 
   // Fallback seguro se a API de câmbio falhar
-  return cachedRate || 5.1627;
+  return cachedRate || 5.7;
 }
 
 export function convertToBrl(amount: number, currency: string, rate: number): number {
