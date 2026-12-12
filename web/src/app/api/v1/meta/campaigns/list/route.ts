@@ -544,7 +544,7 @@ export async function GET(request: NextRequest) {
           .select("id, event_name, meta_response, created_at")
           .eq("store_id", storeId)
           .in("event_name", ["Purchase", "InitiateCheckout"])
-          .in("status", ["accepted", "buffered", "completed", "processed"])
+          .in("status", ["accepted", "buffered", "completed", "processed", "sent", "failed", "rejected"])
           .gte("created_at", dateRange.startUtc)
           .lte("created_at", dateRange.endUtc)
           .order("created_at", { ascending: false })
@@ -620,6 +620,35 @@ export async function GET(request: NextRequest) {
       asInsData.forEach((ins: any) => {
         if (ins.adset_id) adsetInsightsMap.set(ins.adset_id, ins);
       });
+
+      // Quando o UTM não traz o conjunto (só campanha e anúncio), descobre o conjunto pelo ID do anúncio
+      // em vez de chutar o primeiro conjunto da campanha.
+      const adIdsWithoutAdset = Array.from(
+        new Set(
+          [...parsedPurchases, ...parsedICs]
+            .filter((e) => !e.adsetId && /^\d+$/.test(e.adId || ""))
+            .map((e) => e.adId)
+        )
+      ).slice(0, 25);
+      if (adIdsWithoutAdset.length > 0) {
+        const adToAdset = new Map<string, string>();
+        await Promise.all(
+          adIdsWithoutAdset.map(async (adId) => {
+            const r = await fetchWithResilience(
+              `https://graph.facebook.com/v23.0/${adId}?fields=adset_id&access_token=${token}`,
+              `ad_adset_${adId}`,
+              5000
+            );
+            if (r && r.ok) {
+              const j = await r.json().catch(() => null);
+              if (j?.adset_id) adToAdset.set(adId, String(j.adset_id));
+            }
+          })
+        );
+        [...parsedPurchases, ...parsedICs].forEach((e) => {
+          if (!e.adsetId && adToAdset.has(e.adId)) e.adsetId = adToAdset.get(e.adId) as string;
+        });
+      }
 
       // Atribuição de compras nos adsets
       const adsetAttribution = new Map<string, { grossRevenue: number; netRevenue: number; count: number }>();
@@ -855,7 +884,7 @@ export async function GET(request: NextRequest) {
           .select("id, event_name, meta_response, created_at")
           .eq("store_id", storeId)
           .in("event_name", ["Purchase", "InitiateCheckout"])
-          .in("status", ["accepted", "buffered", "completed", "processed"])
+          .in("status", ["accepted", "buffered", "completed", "processed", "sent", "failed", "rejected"])
           .gte("created_at", dateRange.startUtc)
           .lte("created_at", dateRange.endUtc)
           .order("created_at", { ascending: false })
@@ -1237,7 +1266,7 @@ export async function GET(request: NextRequest) {
       .select("id, event_name, meta_response, created_at")
       .eq("store_id", storeId)
       .in("event_name", ["Purchase", "InitiateCheckout"])
-      .in("status", ["accepted", "buffered", "completed", "processed"])
+      .in("status", ["accepted", "buffered", "completed", "processed", "sent", "failed", "rejected"])
       .gte("created_at", queryStartUtc)
       .lte("created_at", queryEndUtc)
       .order("created_at", { ascending: false })
