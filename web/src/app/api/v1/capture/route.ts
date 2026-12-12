@@ -106,6 +106,35 @@ export async function POST(request: NextRequest) {
         ignoreDuplicates: false,
       });
 
+    // Histórico de toques (first/last click): só acrescenta quando a origem do clique muda.
+    // O índice único (store_id, track_id, touch_key) evita duplicar o mesmo toque.
+    const hasClickSignal = Boolean(utm_campaign || utm_source || utm_content || fbclid);
+    if (hasClickSignal) {
+      const touchKey = [utm_source, utm_medium, utm_campaign, utm_content, utm_term, fbclid]
+        .map((v) => String(v || "").trim())
+        .join("¦")
+        .slice(0, 900);
+      const { error: touchError } = await supabase.from("visitor_touches").upsert(
+        {
+          store_id,
+          track_id,
+          fbp: fbp || null,
+          fbc: fbc || null,
+          fbclid: fbclid || null,
+          utm_source: utm_source || null,
+          utm_medium: utm_medium || null,
+          utm_campaign: utm_campaign || null,
+          utm_content: utm_content || null,
+          utm_term: utm_term || null,
+          touch_key: touchKey,
+          landing_page: landing_page || null,
+          event_source_url: event_source_url || null,
+        },
+        { onConflict: "store_id,track_id,touch_key", ignoreDuplicates: true }
+      );
+      if (touchError) console.warn("[Capture API] Aviso ao gravar toque:", touchError.message);
+    }
+
     if (upsertError) {
       // Logar o erro mas não bloquear a resposta — resiliência máxima
       console.error(`[Capture API] Erro ao persistir sessão (${track_id.slice(-8)}):`, upsertError.message);

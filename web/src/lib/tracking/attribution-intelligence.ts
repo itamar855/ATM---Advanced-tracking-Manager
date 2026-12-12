@@ -451,6 +451,32 @@ export async function buildCustomerJourney(
     }
   }
 
+  // Histórico de toques (visitor_touches): cada clique distinto vira um toque real.
+  // Quando o visitante tem toques gravados, eles substituem a linha única da sessão (que só guarda o último).
+  if (trackIdList.length > 0) {
+    try {
+      const { data: touches } = await supabase
+        .from("visitor_touches")
+        .select("*")
+        .eq("store_id", storeId)
+        .in("track_id", trackIdList)
+        .gte("created_at", windowStartIso)
+        .lte("created_at", windowEndIso)
+        .order("created_at", { ascending: true });
+
+      if (touches && touches.length > 0) {
+        const withTouches = new Set(touches.map((t: any) => t.track_id));
+        rawSessions = rawSessions.filter((s) => !withTouches.has(s.track_id));
+        rawSessions.push(...touches.map((t: any) => ({ ...t, id: t.id })));
+        rawSessions.sort(
+          (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        );
+      }
+    } catch {
+      // Tabela ausente ou falha: segue só com as sessões
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Converte Sessões em Candidatos a Touchpoint
   // ---------------------------------------------------------------------------
