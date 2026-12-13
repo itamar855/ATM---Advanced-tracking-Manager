@@ -64,9 +64,29 @@ const TEMPLATE = String.raw`/**
     return null;
   }
 
+  // Domínio raiz onde o navegador aceita cookie (ex.: loja.com.br). Assim www., seguro., checkout. etc.
+  // enxergam o mesmo visitante. Descobre testando do mais amplo para o mais específico.
+  var _rootDomain = (function () {
+    try {
+      var h = window.location.hostname;
+      if (!h || h === "localhost" || /^\d+\.\d+\.\d+\.\d+$/.test(h)) return "";
+      var p = h.split(".");
+      for (var i = p.length - 2; i >= 0; i--) {
+        var d = p.slice(i).join(".");
+        document.cookie = "_atm_dt=1; domain=" + d + "; path=/; max-age=10; SameSite=Lax";
+        if (document.cookie.indexOf("_atm_dt=1") !== -1) {
+          document.cookie = "_atm_dt=; domain=" + d + "; path=/; max-age=0";
+          return d;
+        }
+      }
+    } catch (e) {}
+    return "";
+  })();
+
   function setCookie(name, val, days) {
     var exp = new Date(Date.now() + (days || 730) * 864e5).toUTCString();
-    document.cookie = name + "=" + encodeURIComponent(val) + "; expires=" + exp + "; path=/; SameSite=Lax";
+    document.cookie = name + "=" + encodeURIComponent(val) + "; expires=" + exp + "; path=/; SameSite=Lax" +
+      (_rootDomain ? "; domain=" + _rootDomain : "");
   }
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
