@@ -37,8 +37,8 @@ const META_TEMPLATES = [
   },
   {
     label: "Meta Ads — Rastreamento ATM completo",
-    source: "act_{{account.id}}",
-    medium: "{{adset.id}}",
+    source: "facebook",
+    medium: "{{adset.name}}|{{adset.id}}",
     campaign: "{{campaign.name}}|{{campaign.id}}",
     content: "{{ad.name}}|{{ad.id}}",
     term: "",

@@ -450,17 +450,17 @@ export async function GET(request: NextRequest) {
         const rawCampaign = String(
           customData.utm_campaign || orderDetails.utm_campaign || tracking.utm_campaign || metaResp.utm_campaign || ""
         ).trim();
-        const rawMedium = String(
-          customData.utm_medium ||
-            orderDetails.utm_medium ||
-            tracking.utm_medium ||
-            metaResp.utm_medium ||
-            customData.utm_term ||
-            orderDetails.utm_term ||
-            tracking.utm_term ||
-            metaResp.utm_term ||
-            ""
-        ).trim();
+        // O conjunto pode vir em utm_medium ou utm_term, como "nome|id" ou só o id.
+        // Prefere o candidato que parece conjunto (tem "|" ou é numérico) e ignora "paid", "cpc" etc.
+        const mediumCandidates = [
+          customData.utm_medium || orderDetails.utm_medium || tracking.utm_medium || metaResp.utm_medium,
+          customData.utm_term || orderDetails.utm_term || tracking.utm_term || metaResp.utm_term,
+        ].map((v) => String(v || "").trim());
+        const looksLikeAdset = (v: string) => v.includes("|") || /^\d{8,}$/.test(v);
+        const rawMedium =
+          mediumCandidates.find((v) => v && !v.includes("{{") && looksLikeAdset(v)) ||
+          mediumCandidates.find((v) => v && !v.includes("{{")) ||
+          "";
         const rawContent = String(
           customData.utm_content || orderDetails.utm_content || tracking.utm_content || metaResp.utm_content || ""
         ).trim();
