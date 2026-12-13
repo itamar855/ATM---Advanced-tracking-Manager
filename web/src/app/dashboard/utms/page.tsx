@@ -1,423 +1,170 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import {
-  Link2,
-  Copy,
-  Check,
-  Trash2,
-  Sparkles,
-  Tag,
-  RefreshCw,
-  ChevronDown,
-  Clock,
-  ExternalLink,
-} from "lucide-react";
+import { useState } from "react";
+import { Copy, Check, Tag, Sparkles, Info } from "lucide-react";
 
-interface UtmEntry {
+interface UtmPreset {
   id: string;
-  url: string;
-  source: string;
-  medium: string;
-  campaign: string;
-  content: string;
-  term: string;
-  finalUrl: string;
-  createdAt: string;
+  title: string;
+  badge?: string;
+  description: string;
+  where: string;
+  params: string;
 }
 
-const META_TEMPLATES = [
+// Parâmetros prontos para colar. Sem domínio: a Meta e o Google acrescentam ao link do anúncio.
+// As macros ({{...}} da Meta, {...} do Google) são trocadas pela própria plataforma ao exibir o anúncio.
+const PRESETS: UtmPreset[] = [
   {
-    label: "Meta Ads — Campanha Padrão",
-    source: "facebook",
-    medium: "cpc",
-    campaign: "{{campaign.name}}",
-    content: "{{ad.id}}",
-    term: "{{adset.id}}",
+    id: "meta-completo",
+    title: "Meta Ads — Rastreamento completo",
+    badge: "Recomendado",
+    description:
+      "Traz nome e ID da campanha, do conjunto e do anúncio. É o que o ATM usa para ligar cada venda ao anúncio certo.",
+    where: "Anúncio → Rastreamento → Parâmetros de URL (cole sem o ?)",
+    params:
+      "utm_source=facebook&utm_medium={{adset.name}}|{{adset.id}}&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_content={{ad.name}}|{{ad.id}}",
   },
   {
-    label: "Meta Ads — Rastreamento ATM completo",
-    source: "facebook",
-    medium: "{{adset.name}}|{{adset.id}}",
-    campaign: "{{campaign.name}}|{{campaign.id}}",
-    content: "{{ad.name}}|{{ad.id}}",
-    term: "",
+    id: "meta-ids",
+    title: "Meta Ads — Só IDs (mais curto)",
+    description: "Versão enxuta, só com IDs. Boa se os nomes das campanhas forem muito longos.",
+    where: "Anúncio → Rastreamento → Parâmetros de URL (cole sem o ?)",
+    params:
+      "utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.id}}&utm_content={{ad.id}}&utm_term={{adset.id}}",
   },
   {
-    label: "Meta Ads — Apenas IDs (para atribuição precisa)",
-    source: "facebook",
-    medium: "paid",
-    campaign: "{{campaign.id}}",
-    content: "{{ad.id}}",
-    term: "{{adset.id}}",
+    id: "meta-posicionamento",
+    title: "Meta Ads — Completo + posicionamento",
+    description: "Igual ao completo, mais o posicionamento (Feed, Stories, Reels) no utm_term.",
+    where: "Anúncio → Rastreamento → Parâmetros de URL (cole sem o ?)",
+    params:
+      "utm_source=facebook&utm_medium={{adset.name}}|{{adset.id}}&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}",
   },
   {
-    label: "Google Ads — Padrão",
-    source: "google",
-    medium: "cpc",
-    campaign: "{campaign}",
-    content: "{creative}",
-    term: "{keyword}",
+    id: "google",
+    title: "Google Ads",
+    description: "Modelo de rastreamento com as variáveis do Google (ValueTrack).",
+    where: "Conta → Configurações → Opções de URL → Sufixo do URL final (cole sem o ?)",
+    params:
+      "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_content={adgroupid}&utm_term={keyword}",
   },
   {
-    label: "E-mail Marketing",
-    source: "email",
-    medium: "newsletter",
-    campaign: "",
-    content: "",
-    term: "",
+    id: "email",
+    title: "E-mail marketing",
+    description: "Para links dentro de e-mails. Acrescente ao final do link, depois de ? (ou & se o link já tiver ?).",
+    where: "Final do link no e-mail",
+    params: "utm_source=email&utm_medium=newsletter",
   },
   {
-    label: "WhatsApp / Orgânico",
-    source: "whatsapp",
-    medium: "social",
-    campaign: "",
-    content: "",
-    term: "",
+    id: "whatsapp",
+    title: "WhatsApp / Orgânico",
+    description: "Para links enviados por WhatsApp ou postados em redes sociais.",
+    where: "Final do link compartilhado",
+    params: "utm_source=whatsapp&utm_medium=social",
   },
 ];
 
-function buildUtmUrl(
-  url: string,
-  source: string,
-  medium: string,
-  campaign: string,
-  content: string,
-  term: string
-): string {
-  if (!url) return "";
-  try {
-    const base = url.startsWith("http") ? url : `https://${url}`;
-    const u = new URL(base);
-    if (source) u.searchParams.set("utm_source", source);
-    if (medium) u.searchParams.set("utm_medium", medium);
-    if (campaign) u.searchParams.set("utm_campaign", campaign);
-    if (content) u.searchParams.set("utm_content", content);
-    if (term) u.searchParams.set("utm_term", term);
-    return u.toString();
-  } catch {
-    return url;
-  }
-}
+const MACROS = [
+  { v: "{{campaign.id}}", d: "ID da campanha" },
+  { v: "{{campaign.name}}", d: "Nome da campanha" },
+  { v: "{{adset.id}}", d: "ID do conjunto" },
+  { v: "{{adset.name}}", d: "Nome do conjunto" },
+  { v: "{{ad.id}}", d: "ID do anúncio" },
+  { v: "{{ad.name}}", d: "Nome do anúncio" },
+  { v: "{{placement}}", d: "Posicionamento" },
+  { v: "{{site_source_name}}", d: "Plataforma (fb, ig...)" },
+];
 
 export default function UtmBuilderPage() {
-  const [url, setUrl] = useState("");
-  const [source, setSource] = useState("facebook");
-  const [medium, setMedium] = useState("cpc");
-  const [campaign, setCampaign] = useState("");
-  const [content, setContent] = useState("");
-  const [term, setTerm] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [history, setHistory] = useState<UtmEntry[]>([]);
-  const [showTemplates, setShowTemplates] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const finalUrl = buildUtmUrl(url, source, medium, campaign, content, term);
-
-  // Carrega histórico do localStorage
-  useEffect(() => {
+  const copy = async (id: string, text: string) => {
     try {
-      const saved = localStorage.getItem("atm_utm_history");
-      if (saved) setHistory(JSON.parse(saved));
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2200);
     } catch {}
-  }, []);
-
-  const saveToHistory = useCallback(() => {
-    if (!finalUrl || !url) return;
-    const entry: UtmEntry = {
-      id: Date.now().toString(),
-      url,
-      source,
-      medium,
-      campaign,
-      content,
-      term,
-      finalUrl,
-      createdAt: new Date().toISOString(),
-    };
-    const updated = [entry, ...history].slice(0, 20);
-    setHistory(updated);
-    try {
-      localStorage.setItem("atm_utm_history", JSON.stringify(updated));
-    } catch {}
-  }, [finalUrl, url, source, medium, campaign, content, term, history]);
-
-  const handleCopy = async () => {
-    if (!finalUrl) return;
-    await navigator.clipboard.writeText(finalUrl);
-    setCopied(true);
-    saveToHistory();
-    setTimeout(() => setCopied(false), 2500);
-  };
-
-  const applyTemplate = (tpl: (typeof META_TEMPLATES)[0]) => {
-    setSource(tpl.source);
-    setMedium(tpl.medium);
-    setCampaign(tpl.campaign);
-    setContent(tpl.content);
-    setTerm(tpl.term);
-    setShowTemplates(false);
-  };
-
-  const clearHistory = () => {
-    setHistory([]);
-    localStorage.removeItem("atm_utm_history");
-  };
-
-  const loadFromHistory = (entry: UtmEntry) => {
-    setUrl(entry.url);
-    setSource(entry.source);
-    setMedium(entry.medium);
-    setCampaign(entry.campaign);
-    setContent(entry.content);
-    setTerm(entry.term);
   };
 
   return (
-    <div className="max-w-4xl mx-auto pb-16 space-y-6 fade-in select-none">
-      {/* Header */}
+    <div className="max-w-4xl mx-auto pb-16 space-y-6 fade-in">
       <div>
-        <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight">
+        <h1 className="text-[20px] font-semibold text-[#f2f3f5] tracking-tight leading-tight flex items-center gap-2">
           <Tag size={20} className="text-[#22d3ee]" />
-          Construtor de UTMs
+          UTMs prontas para copiar
         </h1>
         <p className="text-[13px] text-[#8ba4ae] mt-1">
-          Gere links rastreáveis para campanhas de Meta Ads, Google, e-mail e outras fontes de tráfego.
+          Copie o texto e cole no campo de parâmetros do anúncio. Não precisa informar o domínio da loja.
         </p>
       </div>
 
-      {/* Form Principal */}
-      <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-5">
-        {/* URL Base + Templates */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label className="text-[11px] font-semibold text-[#8ba4ae]">
-              URL de Destino <span className="text-[#ff4d6d]">*</span>
-            </label>
-            <div className="relative">
-              <button
-                onClick={() => setShowTemplates(!showTemplates)}
-                className="flex items-center gap-1.5 text-xs font-semibold text-[#22d3ee] hover:text-[#52a8ff] transition-colors"
-              >
-                <Sparkles size={13} />
-                Templates
-                <ChevronDown size={12} className={showTemplates ? "rotate-180 transition-transform" : "transition-transform"} />
-              </button>
-
-              {showTemplates && (
-                <div className="absolute right-0 top-7 z-50 w-72 bg-[#070d14] border border-[#0f2a33] rounded-xl shadow-[0_24px_64px_rgba(0,0,0,0.7)] overflow-hidden">
-                  {META_TEMPLATES.map((tpl) => (
-                    <button
-                      key={tpl.label}
-                      onClick={() => applyTemplate(tpl)}
-                      className="w-full text-left px-4 py-3 text-xs hover:bg-white/[0.04] transition-colors border-b border-[#0f2a33] last:border-0"
-                    >
-                      <p className="font-semibold text-[#e6e7ea]">{tpl.label}</p>
-                      <p className="text-[11px] text-[#8ba4ae] mt-0.5 truncate font-mono">
-                        source={tpl.source} · medium={tpl.medium}
-                      </p>
-                    </button>
-                  ))}
+      <div className="space-y-4">
+        {PRESETS.map((p) => {
+          const isCopied = copiedId === p.id;
+          return (
+            <div key={p.id} className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-5 space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2 flex-wrap">
+                    {p.title}
+                    {p.badge && (
+                      <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#22d3ee]/15 text-[#22d3ee] border border-[#22d3ee]/30">
+                        {p.badge}
+                      </span>
+                    )}
+                  </h3>
+                  <p className="text-[12.5px] text-[#8ba4ae] mt-1">{p.description}</p>
                 </div>
-              )}
-            </div>
-          </div>
-          <div className="relative">
-            <Link2 size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b8792]" />
-            <input
-              type="url"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://suaoferta.com/produto"
-              className="w-full bg-white/[0.04] border border-[#0f2a33] rounded-xl pl-9 pr-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
-            />
-          </div>
-        </div>
-
-        {/* Grid de parâmetros */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            { label: "utm_source", desc: "Origem", value: source, setter: setSource, placeholder: "facebook, google, email" },
-            { label: "utm_medium", desc: "Canal", value: medium, setter: setMedium, placeholder: "cpc, email, social" },
-            { label: "utm_campaign", desc: "Campanha", value: campaign, setter: setCampaign, placeholder: "black_friday_2026" },
-            { label: "utm_content", desc: "Criativo", value: content, setter: setContent, placeholder: "{{ad.id}}" },
-          ].map(({ label, desc, value, setter, placeholder }) => (
-            <div key={label} className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-[#8ba4ae] flex items-center gap-1">
-                <code className="text-[#22d3ee] font-mono lowercase">{label}</code>
-                <span className="text-[#6b8792] normal-case font-normal">— {desc}</span>
-              </label>
-              <input
-                type="text"
-                value={value}
-                onChange={(e) => setter(e.target.value)}
-                placeholder={placeholder}
-                className="w-full bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
-              />
-            </div>
-          ))}
-          <div className="space-y-1.5 sm:col-span-2">
-            <label className="text-[11px] font-semibold text-[#8ba4ae] flex items-center gap-1">
-              <code className="text-[#22d3ee] font-mono lowercase">utm_term</code>
-              <span className="text-[#6b8792] normal-case font-normal">— Palavra-chave (opcional)</span>
-            </label>
-            <input
-              type="text"
-              value={term}
-              onChange={(e) => setTerm(e.target.value)}
-              placeholder="{{adset.id}} ou palavra-chave do Google"
-              className="w-full bg-white/[0.04] border border-[#0f2a33] rounded-xl px-3 py-2 text-xs text-[#e6e7ea] placeholder:text-[#6b8792] focus:outline-none focus:border-[#22d3ee]/40 transition-colors"
-            />
-          </div>
-        </div>
-
-        {/* Preview do Link */}
-        {finalUrl && (
-          <div className="space-y-2 pt-1">
-            <label className="text-[11px] font-semibold text-[#8ba4ae]">
-              Link Final Gerado
-            </label>
-            <div className="bg-white/[0.03] border border-[#0f2a33] rounded-xl p-4 flex items-center gap-3">
-              <code className="flex-1 text-xs text-[#a3e635] break-all leading-relaxed font-mono">
-                {finalUrl}
-              </code>
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={finalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-xl text-[#8ba4ae] hover:text-white hover:bg-white/[0.06] transition-colors"
-                  title="Abrir link"
-                >
-                  <ExternalLink size={14} />
-                </a>
                 <button
-                  onClick={handleCopy}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                    copied
+                  onClick={() => copy(p.id, p.params)}
+                  className={`shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                    isCopied
                       ? "bg-[#a3e635]/20 text-[#a3e635] border border-[#a3e635]/30"
-                      : "bg-[#22d3ee] text-white hover:bg-[#67e8f9]"
+                      : "bg-[#22d3ee] text-[#04121a] hover:bg-[#67e8f9]"
                   }`}
                 >
-                  {copied ? <Check size={13} /> : <Copy size={13} />}
-                  {copied ? "Copiado!" : "Copiar"}
+                  {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                  {isCopied ? "Copiado!" : "Copiar"}
                 </button>
               </div>
-            </div>
-          </div>
-        )}
 
-        {/* Botão limpar campos */}
-        <div className="flex justify-end pt-1">
-          <button
-            onClick={() => {
-              setUrl(""); setSource("facebook"); setMedium("cpc");
-              setCampaign(""); setContent(""); setTerm("");
-            }}
-            className="flex items-center gap-1.5 text-xs text-[#8ba4ae] hover:text-[#aac2ca] transition-colors"
-          >
-            <RefreshCw size={12} />
-            Limpar campos
-          </button>
-        </div>
+              <code className="block bg-white/[0.03] border border-[#0f2a33] rounded-xl px-4 py-3 text-xs text-[#a3e635] break-all leading-relaxed font-mono select-all">
+                {p.params}
+              </code>
+
+              <p className="text-[11.5px] text-[#6b8792] flex items-center gap-1.5">
+                <Info size={12} className="shrink-0" />
+                Onde colar: {p.where}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Guia de variáveis dinâmicas */}
       <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-3.5">
         <h3 className="text-sm font-semibold text-white flex items-center gap-2">
           <Sparkles size={15} className="text-[#22d3ee]" />
-          Variáveis Dinâmicas do Meta Ads
+          Variáveis dinâmicas do Meta Ads
         </h3>
         <p className="text-[12.5px] text-[#8ba4ae]">
-          O Facebook substitui automaticamente essas variáveis ao publicar o anúncio.
+          A Meta troca essas variáveis automaticamente quando o anúncio é exibido. Cole exatamente como estão, com as
+          chaves duplas. A Meta não tem variável de conta de anúncios.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-          {[
-            { var: "{{campaign.id}}", desc: "ID da Campanha" },
-            { var: "{{campaign.name}}", desc: "Nome da Campanha" },
-            { var: "{{adset.id}}", desc: "ID do Conjunto" },
-            { var: "{{adset.name}}", desc: "Nome do Conjunto" },
-            { var: "{{ad.id}}", desc: "ID do Anúncio" },
-            { var: "{{ad.name}}", desc: "Nome do Anúncio" },
-            { var: "{{account.id}}", desc: "ID da Conta" },
-            { var: "{{placement}}", desc: "Posicionamento" },
-          ].map(({ var: v, desc }) => (
-            <div
+          {MACROS.map(({ v, d }) => (
+            <button
               key={v}
-              className="p-3 rounded-xl bg-white/[0.03] border border-[#0f2a33] space-y-1 cursor-pointer hover:border-[#22d3ee]/40 transition-colors"
-              onClick={() => navigator.clipboard.writeText(v)}
+              onClick={() => copy(v, v)}
+              className="text-left p-3 rounded-xl bg-white/[0.03] border border-[#0f2a33] space-y-1 hover:border-[#22d3ee]/40 transition-colors"
               title="Clique para copiar"
             >
               <code className="text-[11.5px] font-mono text-[#22d3ee] block">{v}</code>
-              <p className="text-[11.5px] text-[#6b8792]">{desc}</p>
-            </div>
+              <p className="text-[11.5px] text-[#6b8792]">{copiedId === v ? "Copiado!" : d}</p>
+            </button>
           ))}
         </div>
       </div>
-
-      {/* Histórico */}
-      {history.length > 0 && (
-        <div className="bg-[#070d14] border border-[#0f2a33] rounded-xl p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Clock size={15} className="text-[#8ba4ae]" />
-              Histórico de Links ({history.length})
-            </h3>
-            <button
-              onClick={clearHistory}
-              className="flex items-center gap-1 text-xs text-[#8ba4ae] hover:text-[#ff4d6d] transition-colors"
-            >
-              <Trash2 size={12} />
-              Limpar
-            </button>
-          </div>
-          <div className="space-y-2">
-            {history.map((entry) => (
-              <div
-                key={entry.id}
-                onClick={() => loadFromHistory(entry)}
-                className="p-3.5 rounded-xl bg-white/[0.02] border border-[#0f2a33] cursor-pointer hover:border-white/[0.12] transition-all group"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-[#aac2ca] truncate font-mono">
-                      {entry.finalUrl}
-                    </p>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[11.5px] text-[#22d3ee] font-semibold">{entry.source}</span>
-                      <span className="text-[11.5px] text-[#6b8792]">·</span>
-                      <span className="text-[11.5px] text-[#8ba4ae]">{entry.medium}</span>
-                      {entry.campaign && (
-                        <>
-                          <span className="text-[11.5px] text-[#6b8792]">·</span>
-                          <span className="text-[11.5px] text-[#8ba4ae] truncate max-w-[140px]">{entry.campaign}</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[11.5px] text-[#6b8792]">
-                      {new Date(entry.createdAt).toLocaleString("pt-BR", {
-                        day: "2-digit", month: "2-digit",
-                        hour: "2-digit", minute: "2-digit",
-                      })}
-                    </span>
-                    <button
-                      onClick={async (e) => {
-                        e.stopPropagation();
-                        await navigator.clipboard.writeText(entry.finalUrl);
-                      }}
-                      className="p-1 rounded-lg text-[#8ba4ae] hover:text-white opacity-0 group-hover:opacity-100 transition-all"
-                      title="Copiar"
-                    >
-                      <Copy size={12} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
