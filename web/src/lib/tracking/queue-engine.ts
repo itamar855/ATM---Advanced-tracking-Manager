@@ -409,3 +409,24 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
 
   return result;
 }
+
+let lastOpportunisticFlush = 0;
+let opportunisticFlushRunning = false;
+
+/**
+ * Libera os eventos em buffer cujo prazo venceu, sem depender de cron (o plano Hobby da Vercel só
+ * permite cron diário). Chamado depois que um evento novo chega; no máximo uma vez a cada 30 s por instância.
+ */
+export async function flushDueEventsThrottled(maxEvents = 100, minIntervalMs = 30_000): Promise<void> {
+  const now = Date.now();
+  if (opportunisticFlushRunning || now - lastOpportunisticFlush < minIntervalMs) return;
+  opportunisticFlushRunning = true;
+  lastOpportunisticFlush = now;
+  try {
+    await processEventQueue(maxEvents);
+  } catch (err) {
+    console.warn("[Queue] Falha ao liberar eventos em buffer:", (err as Error).message);
+  } finally {
+    opportunisticFlushRunning = false;
+  }
+}

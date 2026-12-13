@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
+import { flushDueEventsThrottled } from "@/lib/tracking/queue-engine";
 import { createAdminClient } from "@/lib/supabase/server";
 import { buildBrowserEvent, getUserDataKeys, getStateFromZip, BrowserEventName, BrowserUserData, BrowserEventCustomData } from "@/lib/tracking/event-builder";
 import { sendMetaCAPIEvent } from "@/lib/meta/capi";
@@ -95,6 +96,9 @@ function jsonWithCors(data: any, status = 200, origin = "*") {
 }
 
 export async function POST(request: NextRequest) {
+  // Depois de responder, libera eventos em buffer vencidos (não há cron frequente no plano Hobby)
+  after(() => flushDueEventsThrottled());
+
   const startTime = Date.now();
   const origin = request.headers.get("origin") || "*";
   let currentDedupKey: string | null = null;
