@@ -110,7 +110,9 @@ export async function POST(request: NextRequest) {
     // O índice único (store_id, track_id, touch_key) evita duplicar o mesmo toque.
     const hasClickSignal = Boolean(utm_campaign || utm_source || utm_content || fbclid);
     if (hasClickSignal) {
-      const touchKey = [utm_source, utm_medium, utm_campaign, utm_content, utm_term, fbclid]
+      // utm_content ganha o sufixo "::fbclid::" nas páginas seguintes: fica de fora da chave para não duplicar o toque
+      const contentForKey = String(utm_content || "").split("::")[0];
+      const touchKey = [utm_source, utm_medium, utm_campaign, contentForKey, utm_term, fbclid]
         .map((v) => String(v || "").trim())
         .join("¦")
         .slice(0, 900);
