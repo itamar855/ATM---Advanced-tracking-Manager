@@ -142,6 +142,11 @@ const TEMPLATE = String.raw`/**
     return c || null;
   }
 
+  // Tira o carimbo "atm_<track_id>" (sozinho ou depois de "~") do utm_term
+  function stripStamp(v) {
+    return String(v || "").replace(/(?:^|~)atm_[A-Za-z0-9_-]{16,80}$/, "");
+  }
+
   // UTMs: a última campanha com UTM fica guardada por 30 dias, para as páginas seguintes
   function getUtms() {
     var p = new URLSearchParams(window.location.search);
@@ -149,8 +154,8 @@ const TEMPLATE = String.raw`/**
     var hasAny = false;
     for (var i = 0; i < UTM_KEYS.length; i++) {
       var v = p.get(UTM_KEYS[i]);
-      // utm_term "atm_<track_id>" é carimbo do próprio ATM, não é UTM de campanha
-      if (UTM_KEYS[i] === "utm_term" && v && v.indexOf("atm_") === 0) v = null;
+      // o carimbo "atm_<track_id>" no utm_term é do próprio ATM, não é UTM de campanha
+      if (UTM_KEYS[i] === "utm_term" && v) v = stripStamp(v);
       cur[UTM_KEYS[i]] = v || null;
       if (v) hasAny = true;
     }
@@ -239,24 +244,22 @@ const TEMPLATE = String.raw`/**
   var _utms = getUtms();
 
   // Checkouts externos (ex.: Zedy) descartam track_id/fbp/fbc mas repassam utm_term.
-  // Quando o utm_term está livre, carimba "atm_<track_id>" na URL para a compra voltar ligada à visita.
+  // Carimba "atm_<track_id>" no utm_term da URL para a compra voltar ligada à visita: sozinho quando o
+  // utm_term está vazio, ou depois de "~" quando já tem valor (ex.: o ID do conjunto do anúncio).
   var TERM_STAMP = "atm_" + _tid;
+  function withStamp(term) {
+    var t = String(term || "");
+    if (t.indexOf(TERM_STAMP) !== -1) return t;
+    t = stripStamp(t); // carimbo de outro id (cookie trocado): substitui
+    return t ? t + "~" + TERM_STAMP : TERM_STAMP;
+  }
   function stampTerm() {
-    // O script de UTMs do Utmify (muito usado com Zedy) lê o utm_term do localStorage ao montar o link do
-    // checkout. Grava o carimbo lá também, no mesmo formato (chave + "_exp"), sem sobrescrever UTM real.
-    try {
-      if (!new URLSearchParams(window.location.search).get("utm_term")) {
-        var prev = lsGet("utm_term");
-        if (!prev || prev === "null" || prev === "undefined" || prev.indexOf("atm_") === 0) {
-          lsSet("utm_term", TERM_STAMP);
-          lsSet("utm_term_exp", new Date(Date.now() + 7 * 864e5).toISOString());
-        }
-      }
-    } catch (e) {}
     try {
       var u = new URL(window.location.href);
-      if (u.searchParams.get("utm_term")) return;
-      u.searchParams.set("utm_term", TERM_STAMP);
+      var cur = u.searchParams.get("utm_term") || "";
+      var next = withStamp(cur);
+      if (next === cur) return;
+      u.searchParams.set("utm_term", next);
       window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
     } catch (e) {}
   }
@@ -435,7 +438,7 @@ const TEMPLATE = String.raw`/**
       for (var i = 0; i < keys.length; i++) {
         if (_utms[keys[i]] && !sp.get(keys[i])) sp.set(keys[i], _utms[keys[i]]);
       }
-      if (!sp.get("utm_term")) sp.set("utm_term", TERM_STAMP);
+      sp.set("utm_term", withStamp(sp.get("utm_term")));
       var cur = new URLSearchParams(window.location.search);
       ["src", "sck"].forEach(function (k) { if (cur.get(k) && !sp.get(k)) sp.set(k, cur.get(k)); });
       return url.toString();

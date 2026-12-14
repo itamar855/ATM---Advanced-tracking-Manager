@@ -2,6 +2,7 @@ import { requireStoreAccess } from "@/lib/auth/guard";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { resolveMetaAccessToken } from "@/lib/meta/token";
+import { stripAtmStamp } from "@/lib/tracking/atm-stamp";
 import { getUsdBrlRate, convertToBrl } from "@/lib/currency";
 import { resolveAccountDateRange, AccountDateRange } from "@/lib/date-utils";
 
@@ -455,7 +456,7 @@ export async function GET(request: NextRequest) {
         const mediumCandidates = [
           customData.utm_medium || orderDetails.utm_medium || tracking.utm_medium || metaResp.utm_medium,
           customData.utm_term || orderDetails.utm_term || tracking.utm_term || metaResp.utm_term,
-        ].map((v) => String(v || "").trim()).filter((v) => !v.startsWith("atm_")); // "atm_<track_id>" é carimbo do pixel
+        ].map((v) => stripAtmStamp(v)); // tira o carimbo "atm_<track_id>" do pixel
         const looksLikeAdset = (v: string) => v.includes("|") || /^\d{8,}$/.test(v);
         const rawMedium =
           mediumCandidates.find((v) => v && !v.includes("{{") && looksLikeAdset(v)) ||

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { stripAtmStamp } from "@/lib/tracking/atm-stamp";
 
 export async function POST(request: NextRequest) {
   try {
@@ -37,7 +38,7 @@ export async function POST(request: NextRequest) {
     } = body;
 
     // "atm_<track_id>" é carimbo do pixel no utm_term, não é UTM de campanha
-    const utm_term = typeof rawUtmTerm === "string" && rawUtmTerm.startsWith("atm_") ? "" : rawUtmTerm;
+    const utm_term = typeof rawUtmTerm === "string" ? stripAtmStamp(rawUtmTerm) : rawUtmTerm;
 
     if (!track_id || !/^[A-Za-z0-9_-]{16,80}$/.test(track_id)) {
       return NextResponse.json({ ok: false, error: "track_id inválido" }, { status: 400 });

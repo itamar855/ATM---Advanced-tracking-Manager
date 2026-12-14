@@ -1,15 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- payloads de terceiros chegam sem formato fixo; cada campo é validado ao ler */
 import type { AdapterResult, ConversionKind } from "../types";
+import { atmStampFrom, stripAtmStamp } from "../../tracking/atm-stamp";
 import { compact, detectPaymentMethod, firstString, splitName } from "./util";
-
-/** Extrai o track_id do carimbo "atm_<track_id>" que o pixel grava no utm_term. */
-export function atmStampFrom(...candidates: unknown[]): string | undefined {
-  for (const c of candidates) {
-    const m = /^atm_([A-Za-z0-9_-]{16,80})$/.exec(String(c ?? "").trim());
-    if (m) return m[1];
-  }
-  return undefined;
-}
 
 /** Valor da Zedy: centavos quando vem inteiro grande, ou texto "R$ 1.234,56". */
 export function parseZedyValue(payload: any): number {
@@ -150,7 +142,7 @@ export function parseZedy(payload: any): AdapterResult {
         utm_medium: firstString(tp.utm_medium, payload.utm_medium),
         utm_campaign: firstString(tp.utm_campaign, payload.utm_campaign),
         utm_content: firstString(tp.utm_content, payload.utm_content),
-        utm_term: atmStampFrom(tp.utm_term, payload.utm_term) ? undefined : firstString(tp.utm_term, payload.utm_term),
+        utm_term: stripAtmStamp(firstString(tp.utm_term, payload.utm_term)) || undefined,
       }),
       trackingDiagnostics: {
         payload_keys: Object.keys(payload).slice(0, 60),
