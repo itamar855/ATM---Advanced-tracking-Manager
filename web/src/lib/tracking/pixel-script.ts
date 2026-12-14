@@ -242,6 +242,17 @@ const TEMPLATE = String.raw`/**
   // Quando o utm_term está livre, carimba "atm_<track_id>" na URL para a compra voltar ligada à visita.
   var TERM_STAMP = "atm_" + _tid;
   function stampTerm() {
+    // O script de UTMs do Utmify (muito usado com Zedy) lê o utm_term do localStorage ao montar o link do
+    // checkout. Grava o carimbo lá também, no mesmo formato (chave + "_exp"), sem sobrescrever UTM real.
+    try {
+      if (!new URLSearchParams(window.location.search).get("utm_term")) {
+        var prev = lsGet("utm_term");
+        if (!prev || prev === "null" || prev === "undefined" || prev.indexOf("atm_") === 0) {
+          lsSet("utm_term", TERM_STAMP);
+          lsSet("utm_term_exp", new Date(Date.now() + 7 * 864e5).toISOString());
+        }
+      }
+    } catch (e) {}
     try {
       var u = new URL(window.location.href);
       if (u.searchParams.get("utm_term")) return;
