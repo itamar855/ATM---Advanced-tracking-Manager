@@ -257,7 +257,9 @@ const TEMPLATE = String.raw`/**
     try {
       var u = new URL(window.location.href);
       var cur = u.searchParams.get("utm_term") || "";
-      var next = withStamp(cur);
+      // Páginas sem utm_term (ex.: /cart) herdam o da visita, senão o carimbo apagaria o ID do conjunto
+      var base = stripStamp(cur) || _utms.utm_term || "";
+      var next = withStamp(base);
       if (next === cur) return;
       u.searchParams.set("utm_term", next);
       window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
