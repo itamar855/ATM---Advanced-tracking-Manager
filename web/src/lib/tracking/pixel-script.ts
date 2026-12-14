@@ -149,6 +149,8 @@ const TEMPLATE = String.raw`/**
     var hasAny = false;
     for (var i = 0; i < UTM_KEYS.length; i++) {
       var v = p.get(UTM_KEYS[i]);
+      // utm_term "atm_<track_id>" é carimbo do próprio ATM, não é UTM de campanha
+      if (UTM_KEYS[i] === "utm_term" && v && v.indexOf("atm_") === 0) v = null;
       cur[UTM_KEYS[i]] = v || null;
       if (v) hasAny = true;
     }
@@ -235,6 +237,19 @@ const TEMPLATE = String.raw`/**
   var _fbp = getFbp();
   var _fbc = getFbc();
   var _utms = getUtms();
+
+  // Checkouts externos (ex.: Zedy) descartam track_id/fbp/fbc mas repassam utm_term.
+  // Quando o utm_term está livre, carimba "atm_<track_id>" na URL para a compra voltar ligada à visita.
+  var TERM_STAMP = "atm_" + _tid;
+  function stampTerm() {
+    try {
+      var u = new URL(window.location.href);
+      if (u.searchParams.get("utm_term")) return;
+      u.searchParams.set("utm_term", TERM_STAMP);
+      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  stampTerm();
   var _currency = (_ctx.shop && _ctx.shop.currency) || (_ctx.offer && _ctx.offer.currency) || "BRL";
 
   function post(path, obj) {
@@ -409,6 +424,7 @@ const TEMPLATE = String.raw`/**
       for (var i = 0; i < keys.length; i++) {
         if (_utms[keys[i]] && !sp.get(keys[i])) sp.set(keys[i], _utms[keys[i]]);
       }
+      if (!sp.get("utm_term")) sp.set("utm_term", TERM_STAMP);
       var cur = new URLSearchParams(window.location.search);
       ["src", "sck"].forEach(function (k) { if (cur.get(k) && !sp.get(k)) sp.set(k, cur.get(k)); });
       return url.toString();

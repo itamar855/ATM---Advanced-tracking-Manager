@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
       utm_medium,
       utm_campaign,
       utm_content,
-      utm_term,
+      utm_term: rawUtmTerm,
       phone: rawPhone,
       email: rawEmail,
       firstName: rawFirstName,
@@ -35,6 +35,9 @@ export async function POST(request: NextRequest) {
       customer: rawCustomer,
       user_data: rawUserData,
     } = body;
+
+    // "atm_<track_id>" é carimbo do pixel no utm_term, não é UTM de campanha
+    const utm_term = typeof rawUtmTerm === "string" && rawUtmTerm.startsWith("atm_") ? "" : rawUtmTerm;
 
     if (!track_id || !/^[A-Za-z0-9_-]{16,80}$/.test(track_id)) {
       return NextResponse.json({ ok: false, error: "track_id inválido" }, { status: 400 });
