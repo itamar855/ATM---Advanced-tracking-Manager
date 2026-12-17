@@ -82,7 +82,9 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
     supabase
       .from("events")
       .select("*")
-      .in("status", ["pending", "failed", "processing"])
+      // "processing" só entra quando ficou travado (mais de 2 min): senão a fila disputa com a liberação
+      // do buffer e manda o evento sem os dados do cliente antes da versão enriquecida
+      .or(`status.in.(pending,failed),and(status.eq.processing,updated_at.lt.${new Date(nowMs - 120_000).toISOString()})`)
       .lt("attempt_count", 5)
       .gte("created_at", sevenDaysAgoIso)
       .order("created_at", { ascending: true })
