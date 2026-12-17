@@ -383,6 +383,37 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
     }
   };
 
+  // Salva só a chave de assinatura dos webhooks (a loja já está conectada e não mexemos no resto)
+  const handleSaveShopifyWebhookSecret = async () => {
+    const secret = shopifyWebhookSecret.trim();
+    if (!secret || secret.includes("••••")) {
+      alert("Cole a chave de assinatura mostrada no admin da Shopify.");
+      return;
+    }
+    setSavingShopifyCreds(true);
+    setSaveSuccessMsg("");
+    try {
+      const targetStoreId = activeStore?.id || storeId || "dckb5g-7d";
+      const res = await fetch("/api/v1/settings/credentials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ store_id: targetStoreId, shopify_webhook_secret: secret }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok !== false) {
+        setShopifyWebhookSecret("••••••••••••••••");
+        setSaveSuccessMsg("Chave de assinatura dos webhooks salva!");
+      } else {
+        alert("Erro ao salvar: " + (data.error || "Desconhecido"));
+      }
+    } catch (e: any) {
+      alert("Erro na requisição: " + e.message);
+    } finally {
+      setSavingShopifyCreds(false);
+      setTimeout(() => setSaveSuccessMsg(""), 5000);
+    }
+  };
+
   const normalizeShopDomain = (input: string) => {
     let d = input.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").toLowerCase();
     if (d && !d.includes(".myshopify.com") && !d.includes(".")) {
@@ -1469,6 +1500,42 @@ atm("track", "Purchase", { order_id: "txn_123", value: 97 });
                       Desconectar
                     </button>
                   </div>
+                </div>
+
+                {/* Chave de assinatura dos webhooks (também com a loja conectada) */}
+                <div className="max-w-xl">
+                  <label className="block text-xs font-semibold text-zinc-200 mb-1.5">
+                    Chave de assinatura dos webhooks
+                    {shopifyWebhookSecret.includes("••••") && (
+                      <span className="ml-2 text-[11px] text-[#a3e635] font-semibold">✓ salva</span>
+                    )}
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="password"
+                      autoComplete="off"
+                      value={shopifyWebhookSecret}
+                      onChange={(e) => setShopifyWebhookSecret(e.target.value)}
+                      onFocus={() => {
+                        if (shopifyWebhookSecret.includes("••••")) setShopifyWebhookSecret("");
+                      }}
+                      placeholder="Cole aqui a chave mostrada no admin da Shopify"
+                      className="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-[#0f2a33] hover:border-white/[0.15] focus:border-[#22d3ee] focus:ring-1 focus:ring-[#22d3ee] text-xs text-white placeholder:text-zinc-500 font-mono transition-all"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSaveShopifyWebhookSecret}
+                      disabled={savingShopifyCreds}
+                      className="px-4 py-2.5 rounded-xl bg-[#22d3ee] hover:bg-[#67e8f9] text-[#020306] text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer"
+                    >
+                      Salvar chave
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-zinc-500 mt-1">
+                    No admin da Shopify, em Configurações → Notificações → Webhooks, copie o <b>Segredo de assinatura</b> e cole aqui.
+                    Os webhooks <span className="font-mono">orders/create</span> e <span className="font-mono">orders/paid</span> devem apontar para{" "}
+                    <span className="font-mono break-all">{shopifyWebhookUrl}</span>. Webhooks sem assinatura válida são recusados.
+                  </p>
                 </div>
               </div>
             ) : (
