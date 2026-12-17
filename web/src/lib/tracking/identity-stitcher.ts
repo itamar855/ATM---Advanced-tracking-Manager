@@ -1,8 +1,9 @@
 import { createAdminClient } from "../supabase/server";
 import { sendMetaCAPIEvent, MetaEvent } from "../meta/capi";
 import { resolveMetaAccessToken } from "../meta/token";
-import { hashEmail, hashPhone, hashState, sha256Hash } from "../encryption";
-import { getStateFromZip } from "./event-builder";
+import { hashEmail, hashPhone } from "../encryption";
+import { getStateFromZip, buildUserData, calculateEmq, getUserDataKeys } from "./event-builder";
+import { resolveEventSourceUrl, buildQueueCustomData } from "./event-context";
 
 export interface VisitorPIIData {
   email?: string | null;
@@ -472,50 +473,31 @@ export async function enrichAndFlushBufferedEvents(
       .eq("id", ev.id);
 
     // Constrói payload Meta CAPI enriquecido com endereço e PII completos
-    const user_data: MetaEvent["user_data"] = {
-      fbp: fbp || evFbp || undefined,
-      fbc: pii.fbc || stitched.fbc || evMeta.fbc || undefined,
-      client_ip_address: pii.client_ip || stitched.client_ip || evMeta.client_ip || undefined,
-      client_user_agent: pii.client_user_agent || stitched.client_user_agent || evMeta.client_user_agent || undefined,
-    };
-
-    if (email) user_data.em = [hashEmail(email)!];
-    if (phone) user_data.ph = [hashPhone(phone)!];
-    if (firstName) {
-      user_data.fn = [sha256Hash(firstName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))];
-    }
-    if (lastName) {
-      user_data.ln = [sha256Hash(lastName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))];
-    }
-    if (city) {
-      user_data.ct = [sha256Hash(city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))];
-    }
-    if (state) {
-      user_data.st = [hashState(state)];
-    }
-    if (zip) {
-      user_data.zp = [sha256Hash(zip.replace(/\D/g, ""))];
-    }
-    user_data.country = [sha256Hash("br")];
-    user_data.co = [sha256Hash("br")];
-
-    if (email) {
-      user_data.external_id = [sha256Hash(`customer:${email}`)];
-    } else if (phone) {
-      user_data.external_id = [sha256Hash(`customer:${phone}`)];
-    } else if (fbp || evFbp) {
-      user_data.external_id = [sha256Hash(`visitor:${fbp || evFbp}`)];
-    }
+    // Mesmo construtor de todos os outros caminhos (telefone com DDI 55, external_id consistente, etc.)
+    const user_data = buildUserData({
+      email,
+      phone,
+      firstName,
+      lastName,
+      city,
+      state,
+      zip,
+      trackId: evTrackId || trackId,
+      fbp: fbp || evFbp,
+      fbc: pii.fbc || stitched.fbc || evMeta.fbc,
+      client_ip: pii.client_ip || stitched.client_ip || evMeta.client_ip,
+      client_user_agent: pii.client_user_agent || stitched.client_user_agent || evMeta.client_user_agent,
+    });
 
     const eventTime = Math.floor(new Date(ev.created_at || Date.now()).getTime() / 1000);
     const metaEvent: MetaEvent = {
       event_name: ev.event_name,
       event_time: eventTime,
       event_id: ev.event_id,
-      event_source_url: evMeta.event_source_url || "https://checkout.loja.com",
+      event_source_url: await resolveEventSourceUrl(finalStoreId, evMeta),
       action_source: "website",
       user_data,
-      custom_data: evMeta.custom_data || {},
+      custom_data: buildQueueCustomData(evMeta.custom_data || {}, evMeta.order_details || {}),
     };
 
     const startTime = Date.now();
@@ -532,20 +514,8 @@ export async function enrichAndFlushBufferedEvents(
     }
 
     const latencyMs = Date.now() - startTime;
-    const userDataKeys: string[] = ["fbp", "country", "co"];
-    if (user_data.fbc) userDataKeys.push("fbc");
-    if (user_data.client_ip_address) userDataKeys.push("client_ip_address");
-    if (user_data.client_user_agent) userDataKeys.push("client_user_agent");
-    if (email) userDataKeys.push("em");
-    if (phone) userDataKeys.push("ph");
-    if (firstName) userDataKeys.push("fn");
-    if (lastName) userDataKeys.push("ln");
-    if (city) userDataKeys.push("ct");
-    if (state) userDataKeys.push("st");
-    if (zip) userDataKeys.push("zp");
-    if (user_data.external_id) userDataKeys.push("external_id");
-
-    const newScore = Math.min(100, Math.round((userDataKeys.length / 8) * 100));
+    const userDataKeys = getUserDataKeys(user_data);
+    const newScore = calculateEmq(userDataKeys);
 
     // Atualiza status final do evento no banco para 'accepted' (nunca mais sofre reenvio)
     await supabase

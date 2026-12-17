@@ -1,8 +1,9 @@
 import { createAdminClient } from "../supabase/server";
 import { sendMetaCAPIEvent, MetaEvent } from "../meta/capi";
-import { decrypt, hashEmail, hashPhone, hashState, sha256Hash } from "../encryption";
+import { decrypt } from "../encryption";
 import { getVisitorIdentity, normalizeEmail, normalizePhone } from "./identity-stitcher";
-import { getStateFromZip } from "./event-builder";
+import { buildUserData, calculateEmq, getUserDataKeys } from "./event-builder";
+import { resolveEventSourceUrl, buildQueueCustomData } from "./event-context";
 import { classifyCapiError } from "./capi-error-classifier";
 import { getSupabaseUrl, getServiceRoleKey } from "../supabase/env";
 import { resolveMetaAccessToken } from "../meta/token";
@@ -158,46 +159,20 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
       } catch {}
     }
 
-    const user_data: MetaEvent["user_data"] = {
-      fbp: metaResp.fbp || customData.fbp || undefined,
-      fbc: metaResp.fbc || customData.fbc || undefined,
-      client_ip_address: metaResp.client_ip || customData.client_ip || undefined,
-      client_user_agent: metaResp.client_user_agent || customData.client_user_agent || undefined,
-    };
-
-    if (rawEmail) {
-      const h = hashEmail(rawEmail);
-      if (h) user_data.em = [h];
-    }
-    if (rawPhone) {
-      const h = hashPhone(rawPhone);
-      if (h) user_data.ph = [h];
-    }
-    if (rawName) {
-      const parts = rawName.trim().split(" ");
-      user_data.fn = [sha256Hash(parts[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))];
-      if (parts.length > 1) {
-        user_data.ln = [sha256Hash(parts.slice(1).join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))];
-      }
-    }
-    if (orderDetails.customer_city) {
-      user_data.ct = [sha256Hash(orderDetails.customer_city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))];
-    }
-    const queueState = (orderDetails.customer_state || "").trim() || getStateFromZip(orderDetails.customer_zip);
-    if (queueState) {
-      user_data.st = [hashState(queueState)];
-    }
-    if (orderDetails.customer_zip) {
-      user_data.zp = [sha256Hash(orderDetails.customer_zip.replace(/\D/g, ""))];
-    }
-    user_data.country = [sha256Hash("br")];
-    user_data.co = [sha256Hash("br")];
-
-    if (rawEmail) {
-      user_data.external_id = [sha256Hash(`customer:${rawEmail.trim().toLowerCase()}`)];
-    } else if (metaResp.fbp || customData.fbp) {
-      user_data.external_id = [sha256Hash(`visitor:${metaResp.fbp || customData.fbp}`)];
-    }
+    // Mesmo construtor de todos os outros caminhos: telefone com DDI 55, external_id consistente, etc.
+    const user_data = buildUserData({
+      email: rawEmail,
+      phone: rawPhone,
+      fullName: rawName,
+      city: orderDetails.customer_city,
+      state: orderDetails.customer_state,
+      zip: orderDetails.customer_zip,
+      trackId: metaResp.track_id,
+      fbp: metaResp.fbp || customData.fbp,
+      fbc: metaResp.fbc || customData.fbc,
+      client_ip: metaResp.client_ip || customData.client_ip,
+      client_user_agent: metaResp.client_user_agent || customData.client_user_agent,
+    });
 
     const eventTimeSec = Math.floor(new Date(ev.created_at || Date.now()).getTime() / 1000);
     const nowSec = Math.floor(nowMs / 1000);
@@ -236,15 +211,10 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
       event_name: ev.event_name,
       event_time: eventTimeSec,
       event_id: ev.event_id,
-      event_source_url: metaResp.event_source_url || metaResp.custom_data?.event_source_url || metaResp.order_details?.event_source_url || "https://checkout.loja.com",
+      event_source_url: await resolveEventSourceUrl(ev.store_id, metaResp),
       action_source: "website",
       user_data,
-      custom_data: {
-        value: Number(customData.value || orderDetails.value || 0),
-        currency: customData.currency || orderDetails.currency || "BRL",
-        content_type: "product",
-        ...(customData || {}),
-      },
+      custom_data: buildQueueCustomData(customData, orderDetails),
     };
 
     try {
@@ -286,11 +256,8 @@ export async function processEventQueue(maxEvents = 100): Promise<QueueProcessRe
 
       if (isAccepted) {
         result.succeeded++;
-        const keys = ["fbp", "fbc", "ip", "ua", "addr"];
-        if (rawEmail) keys.push("em");
-        if (rawPhone) keys.push("ph");
-        if (user_data.external_id) keys.push("external_id");
-        const emq = Math.min(100, Math.round((keys.length / 8) * 100));
+        const keys = getUserDataKeys(user_data);
+        const emq = calculateEmq(keys);
 
         await supabase
           .from("events")

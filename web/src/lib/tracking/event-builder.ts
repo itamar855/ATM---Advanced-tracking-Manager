@@ -121,21 +121,150 @@ function hashGender(gender: string): string {
 }
 
 /**
- * Identificação estável do cliente para external_id.
- * NUNCA usa order_id — representa o comprador, não a transação.
+ * Telefone no padrão internacional (E.164 com DDI 55 para números brasileiros de 10 ou 11 dígitos).
+ * Devolve o hash com DDI e, quando o número veio sem DDI, também o hash sem ele (a Meta casa com qualquer um).
  */
-function getStableCustomerId(order: NormalizedOrder): string | undefined {
-  if (order.customer.externalId) {
-    return `customer:${order.customer.externalId.trim()}`;
+export function buildPhoneHashes(phone?: string | null): string[] {
+  const digits = (phone || "").replace(/\D/g, "");
+  if (!digits) return [];
+  const primary = digits.length === 10 || digits.length === 11 ? `55${digits}` : digits;
+  const hashes = [sha256Hash(primary)];
+  if (primary !== digits) hashes.push(sha256Hash(digits));
+  return hashes;
+}
+
+/**
+ * external_id: o MESMO conjunto de identificadores em todos os eventos do visitante (PageView até Purchase),
+ * para a Meta ligar o funil inteiro à mesma pessoa. Nunca usa order_id (é a transação, não o comprador).
+ *   visitor:<track_id>  → existe desde o primeiro PageView
+ *   customer:<e-mail>   → entra assim que o visitante se identifica
+ *   customer:<id/CPF>   → id do cliente na plataforma, quando existe
+ */
+export function buildExternalIds(p: {
+  trackId?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  externalId?: string | null;
+  fbp?: string | null;
+}): string[] {
+  const ids: string[] = [];
+  const add = (raw?: string | null) => {
+    const v = (raw || "").trim();
+    if (!v) return;
+    const h = sha256Hash(v);
+    if (!ids.includes(h)) ids.push(h);
+  };
+  const email = (p.email || "").trim().toLowerCase();
+  const phoneDigits = (p.phone || "").replace(/\D/g, "");
+  if (p.trackId) add(`visitor:${p.trackId}`);
+  else if (p.fbp) add(`visitor:${p.fbp}`);
+  if (email.includes("@")) add(`customer:${email}`);
+  else if (phoneDigits) add(`customer:${phoneDigits}`);
+  if (p.externalId && !String(p.externalId).startsWith("visitor:")) add(`customer:${String(p.externalId).trim().toLowerCase()}`);
+  return ids;
+}
+
+export interface UserDataInput {
+  email?: string | null;
+  phone?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  /** Nome completo, quando a origem não separa nome e sobrenome */
+  fullName?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zip?: string | null;
+  country?: string | null;
+  dateOfBirth?: string | null;
+  gender?: string | null;
+  externalId?: string | null;
+  trackId?: string | null;
+  fbp?: string | null;
+  fbc?: string | null;
+  client_ip?: string | null;
+  client_user_agent?: string | null;
+}
+
+/**
+ * ÚNICO ponto que monta e criptografa (SHA-256) o user_data da Meta.
+ * Usado por TODOS os caminhos (navegador, buffer, liberação do buffer, Zedy/Shopify, Purchase),
+ * para que o mesmo dado gere sempre o mesmo hash.
+ * fbp, fbc, IP e user agent seguem SEM hash, como a Meta exige.
+ */
+export function buildUserData(i: UserDataInput): MetaEvent["user_data"] {
+  const ud: MetaEvent["user_data"] = {};
+
+  const email = (i.email || "").trim();
+  if (email) {
+    const h = hashEmail(email);
+    if (h) ud.em = [h];
   }
-  if (order.customer.email) {
-    return `email:${order.customer.email.trim().toLowerCase()}`;
+
+  const ph = buildPhoneHashes(i.phone);
+  if (ph.length) ud.ph = ph;
+
+  // Primeiro nome = só a primeira palavra; sobrenome só se existir e for diferente (nada de dado inventado)
+  const nameWords = (i.firstName || i.fullName || "").trim().split(/\s+/).filter(Boolean);
+  const first = nameWords[0] || "";
+  if (first) ud.fn = [hashName(first)];
+  let lastRaw = (i.lastName || "").trim();
+  if (!lastRaw && nameWords.length > 1) lastRaw = nameWords.slice(1).join(" ");
+  if (lastRaw && lastRaw.toLowerCase() !== first.toLowerCase()) ud.ln = [hashName(lastRaw)];
+
+  if (i.city && i.city.trim()) ud.ct = [hashCity(i.city)];
+  const state = (i.state || "").trim() || getStateFromZip(i.zip);
+  if (state) ud.st = [hashState(state)];
+  if (i.zip && i.zip.replace(/\D/g, "")) ud.zp = [hashZip(i.zip)];
+
+  // Loja brasileira: sem país informado, assume BR
+  const cHash = hashCountry((i.country || "").trim() || "br");
+  ud.country = [cHash];
+  ud.co = [cHash];
+
+  if (i.dateOfBirth && i.dateOfBirth.replace(/\D/g, "")) ud.db = [hashDateOfBirth(i.dateOfBirth)];
+  if (i.gender && i.gender.trim()) ud.ge = [hashGender(i.gender)];
+
+  const ext = buildExternalIds({ trackId: i.trackId, email, phone: i.phone, externalId: i.externalId, fbp: i.fbp });
+  if (ext.length) ud.external_id = ext;
+
+  if (i.fbp) ud.fbp = i.fbp;
+  if (i.fbc) ud.fbc = i.fbc;
+  if (i.client_ip) ud.client_ip_address = i.client_ip;
+  if (i.client_user_agent) ud.client_user_agent = i.client_user_agent;
+  return ud;
+}
+
+/**
+ * Qualidade de correspondência estimada (0-100) pelos sinais presentes.
+ * Pesos aproximam a importância de cada sinal para a Meta.
+ */
+export function calculateEmq(userDataKeys: string[]): number {
+  const weights: Record<string, number> = {
+    em: 20, ph: 15, fbp: 15, fbc: 10, external_id: 10,
+    fn: 5, ln: 5, ct: 5, st: 5, zp: 4, co: 3, country: 0, db: 2, ge: 1,
+    client_ip_address: 0, client_user_agent: 0,
+  };
+  let score = 0;
+  for (const key of userDataKeys) score += weights[key] || 0;
+  return Math.min(Math.round(score), 100);
+}
+
+/** Campos que NUNCA podem ir dentro de custom_data (dado pessoal sem hash ou interno do ATM). */
+const FORBIDDEN_CUSTOM_KEYS = new Set([
+  "customer_email", "customer_phone", "customer_name", "email", "phone", "first_name", "last_name",
+  "firstName", "lastName", "fbp", "fbc", "client_ip", "client_user_agent", "event_source_url",
+  "track_id", "order_details", "user_data",
+]);
+
+/** Tira de custom_data qualquer dado pessoal ou interno e valores vazios. */
+export function sanitizeCustomData(cd?: Record<string, any> | null): Record<string, any> {
+  const out: Record<string, any> = {};
+  for (const [k, v] of Object.entries(cd || {})) {
+    if (FORBIDDEN_CUSTOM_KEYS.has(k)) continue;
+    if (v === undefined || v === null || v === "") continue;
+    out[k] = v;
   }
-  if (order.customer.phone) {
-    const digits = order.customer.phone.replace(/\D/g, "");
-    if (digits) return `phone:${digits}`;
-  }
-  return undefined;
+  return out;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -162,6 +291,8 @@ export interface BrowserEventSession {
   // IP e UA do comprador capturados no momento da sessão
   client_ip?: string | null;
   client_user_agent?: string | null;
+  // Identificador da visita: vira external_id (hash) e liga todos os eventos da mesma pessoa
+  track_id?: string | null;
 }
 
 /**
@@ -221,83 +352,23 @@ export function buildMetaPurchaseEvent(
     ? Math.floor(new Date(order.timestamps.paid).getTime() / 1000)
     : Math.floor(Date.now() / 1000);
 
-  const user_data: MetaEvent["user_data"] = {};
-
-  // ── PII com hash SHA-256 ──
-  if (order.customer.email && order.customer.email.trim()) {
-    const h = hashEmail(order.customer.email);
-    if (h) user_data.em = [h];
-  }
-
-  // Telefone: normaliza para padrão internacional (E.164 com DDI 55 para Brasil)
-  if (order.customer.phone && order.customer.phone.trim()) {
-    const digits = order.customer.phone.replace(/\D/g, "");
-    if (digits) {
-      const hashes: string[] = [];
-      const primary = (digits.length === 10 || digits.length === 11) ? `55${digits}` : digits;
-      hashes.push(sha256Hash(primary));
-      if (primary !== digits) {
-        hashes.push(sha256Hash(digits));
-      }
-      user_data.ph = hashes;
-    }
-  }
-
-  // Primeiro Nome (fn): isola estritamente a primeira palavra
-  const rawFirstName = (order.customer.firstName || "").trim().split(/\s+/)[0];
-  if (rawFirstName) {
-    user_data.fn = [hashName(rawFirstName)];
-  }
-
-  // Sobrenome (ln): NÃO criar dados fictícios. Só envia se realmente existir sobrenome distinto do primeiro nome
-  const rawLastName = (order.customer.lastName || "").trim();
-  if (rawLastName && rawLastName.toLowerCase() !== rawFirstName.toLowerCase()) {
-    user_data.ln = [hashName(rawLastName)];
-  }
-
-  // Cidade (ct)
-  if (order.address?.city && order.address.city.trim()) {
-    user_data.ct = [hashCity(order.address.city)];
-  }
-
-  // Estado (st): código de 2 letras em lowercase
-  const purchaseState = (order.address?.state || "").trim() || getStateFromZip(order.address?.zip);
-  if (purchaseState) {
-    user_data.st = [hashState(purchaseState)];
-  }
-
-  // CEP (zp): apenas números
-  if (order.address?.zip && order.address.zip.trim()) {
-    user_data.zp = [hashZip(order.address.zip)];
-  }
-
-  // País (country e co): Meta Conversions API exige "country", pixels usam "co". Enviamos ambos.
-  if (order.address?.country && order.address.country.trim()) {
-    const countryHash = hashCountry(order.address.country);
-    user_data.country = [countryHash];
-    user_data.co = [countryHash];
-  } else if (order.address?.city || order.address?.state || order.address?.zip || purchaseState) {
-    const brHash = hashCountry("br");
-    user_data.country = [brHash];
-    user_data.co = [brHash];
-  }
-
-  // External ID universal garantido em 100% das compras
-  const stableId =
-    getStableCustomerId(order) ||
-    (order.customer.email ? `customer:${order.customer.email.toLowerCase().trim()}` : null) ||
-    (order.customer.phone ? `customer:${order.customer.phone.replace(/\D/g, "")}` : null) ||
-    `customer:${order.orderId}`;
-
-  if (stableId) {
-    user_data.external_id = [sha256Hash(stableId)];
-  }
-
-  // ── Sinais de sessão do browser — NÃO hasheados ──
-  if (session.fbp) user_data.fbp = session.fbp;
-  if (session.fbc) user_data.fbc = session.fbc;
-  if (session.client_ip) user_data.client_ip_address = session.client_ip;
-  if (session.client_user_agent) user_data.client_user_agent = session.client_user_agent;
+  // user_data completo (SHA-256 nos dados pessoais), igual ao dos eventos de funil
+  const user_data = buildUserData({
+    email: order.customer.email,
+    phone: order.customer.phone,
+    firstName: order.customer.firstName,
+    lastName: order.customer.lastName,
+    city: order.address?.city,
+    state: order.address?.state,
+    zip: order.address?.zip,
+    country: order.address?.country,
+    externalId: order.customer.externalId,
+    trackId: order.trackId,
+    fbp: session.fbp,
+    fbc: session.fbc,
+    client_ip: session.client_ip,
+    client_user_agent: session.client_user_agent,
+  });
 
   // Custom data
   const content_ids = order.products.map(p => p.id);
@@ -306,6 +377,8 @@ export function buildMetaPurchaseEvent(
     quantity: p.quantity,
     item_price: p.price,
   }));
+  const num_items = order.products.reduce((sum, p) => sum + (Number(p.quantity) || 0), 0);
+  const content_name = order.products.map(p => p.name).filter(Boolean).join(", ").slice(0, 200);
 
   return {
     event_name: "Purchase",
@@ -320,6 +393,8 @@ export function buildMetaPurchaseEvent(
       content_type: "product",
       content_ids,
       contents,
+      ...(num_items > 0 ? { num_items } : {}),
+      ...(content_name ? { content_name } : {}),
       order_id: order.orderId,
       utm_source: order.trackingParams.utm_source,
       utm_medium: order.trackingParams.utm_medium,
@@ -355,68 +430,24 @@ export function buildBrowserEvent(
 ): MetaEvent {
   const eventTime = Math.floor(Date.now() / 1000);
 
-  const user_data: MetaEvent["user_data"] = {};
+  // user_data completo (SHA-256 nos dados pessoais), igual ao de todos os outros caminhos
+  const user_data = buildUserData({
+    ...userData,
+    trackId: session.track_id,
+    fbp: session.fbp || userData.fbp,
+    fbc: session.fbc || userData.fbc,
+    client_ip: session.client_ip,
+    client_user_agent: session.client_user_agent,
+  });
 
-  // ── PII com hash SHA-256 (todos os disponíveis) ──
-  if (userData.email) {
-    const h = hashEmail(userData.email);
-    if (h) user_data.em = [h];
-  }
-  // Telefone: mesma normalização E.164 + dual-hash do buildMetaPurchaseEvent
-  if (userData.phone) {
-    const digits = userData.phone.replace(/\D/g, "");
-    if (digits) {
-      const primary = (digits.length === 10 || digits.length === 11) ? `55${digits}` : digits;
-      const phHashes: string[] = [sha256Hash(primary)];
-      if (primary !== digits) phHashes.push(sha256Hash(digits));
-      user_data.ph = phHashes;
-    }
-  }
-  if (userData.firstName) {
-    user_data.fn = [hashName(userData.firstName)];
-  }
-  if (userData.lastName) {
-    user_data.ln = [hashName(userData.lastName)];
-  }
-  if (userData.city) {
-    user_data.ct = [hashCity(userData.city)];
-  }
-  const browserState = (userData.state || "").trim() || getStateFromZip(userData.zip);
-  if (browserState) {
-    user_data.st = [hashState(browserState)];
-  }
-  if (userData.zip) {
-    user_data.zp = [hashZip(userData.zip)];
-  }
-  const effectiveCountry = (userData.country || "").trim() || (browserState || userData.zip ? "br" : "br");
-  const cHash = hashCountry(effectiveCountry);
-  user_data.country = [cHash];
-  user_data.co = [cHash];
-  if (userData.dateOfBirth) {
-    user_data.db = [hashDateOfBirth(userData.dateOfBirth)];
-  }
-  if (userData.gender) {
-    user_data.ge = [hashGender(userData.gender)];
-  }
-  if (userData.externalId) {
-    user_data.external_id = [sha256Hash(`customer:${userData.externalId.trim()}`)];
-  } else if (session.fbp) {
-    user_data.external_id = [sha256Hash(`visitor:${session.fbp}`)];
-  }
-
-  // ── Sinais de sessão — NÃO hasheados ──
-  if (session.fbp) user_data.fbp = session.fbp;
-  if (session.fbc) user_data.fbc = session.fbc;
-  if (session.client_ip) user_data.client_ip_address = session.client_ip;
-  if (session.client_user_agent) user_data.client_user_agent = session.client_user_agent;
-
-  // Custom data com defaults
+  // Custom data com defaults (sem dado pessoal e sem campos internos)
   let builtCustomData: MetaEvent["custom_data"] | undefined;
-  if (customData && Object.keys(customData).length > 0) {
+  const cleanCustom = sanitizeCustomData(customData as Record<string, any> | undefined);
+  if (Object.keys(cleanCustom).length > 0) {
     builtCustomData = {
       content_type: "product",
       currency: "BRL",
-      ...customData,
+      ...cleanCustom,
     };
     // Remove campos null/undefined
     Object.keys(builtCustomData).forEach(key => {

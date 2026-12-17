@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { flushDueEventsThrottled } from "@/lib/tracking/queue-engine";
 import { createAdminClient } from "@/lib/supabase/server";
-import { buildBrowserEvent, getUserDataKeys, getStateFromZip, BrowserEventName, BrowserUserData, BrowserEventCustomData } from "@/lib/tracking/event-builder";
+import { buildBrowserEvent, getUserDataKeys, getStateFromZip, calculateEmq, BrowserEventName, BrowserUserData, BrowserEventCustomData } from "@/lib/tracking/event-builder";
 import { sendMetaCAPIEvent } from "@/lib/meta/capi";
 import { reserveEvent, updateEventResult } from "@/lib/tracking/dedup-engine";
 import { resolveMetaAccessToken } from "@/lib/meta/token";
@@ -14,33 +14,6 @@ import {
 } from "@/lib/tracking/identity-stitcher";
 
 export const dynamic = "force-dynamic";
-
-/**
- * Calcula o EMQ (Event Match Quality) com base nos sinais PII presentes no payload.
- * Retorna um score 0-100 proporcional ao número de sinais enviados.
- */
-function calculateEmq(userDataKeys: string[]): number {
-  const weights: Record<string, number> = {
-    em: 20,     // E-mail (mais importante)
-    ph: 15,     // Telefone
-    fbp: 15,    // Cookie first-party Facebook
-    fbc: 10,    // Click ID Facebook
-    external_id: 10, // ID externo
-    fn: 5,      // Primeiro nome
-    ln: 5,      // Sobrenome
-    ct: 5,      // Cidade
-    st: 5,      // Estado
-    zp: 4,      // CEP
-    co: 3,      // País
-    db: 2,      // Data de nascimento
-    ge: 1,      // Gênero
-  };
-  let score = 0;
-  for (const key of userDataKeys) {
-    score += weights[key] || 0;
-  }
-  return Math.min(Math.round(score), 100);
-}
 
 /**
  * Verifica se o usuário possui sinal de identidade real (email, telefone ou external_id de cliente)
@@ -291,10 +264,8 @@ export async function POST(request: NextRequest) {
     }
 
     // ── 4. Construir dados de usuário com enriquecimento cruzado máximo ──
-    const enrichedUserData: BrowserUserData = {
-      ...(rawUserData || {}),
-      externalId: (rawUserData && rawUserData.externalId) || track_id || undefined,
-    };
+    // O track_id NÃO entra como externalId de cliente: vira external_id "visitor:" dentro do builder
+    const enrichedUserData: BrowserUserData = { ...(rawUserData || {}) };
 
     if (!enrichedUserData.fbp && sessionData.fbp) enrichedUserData.fbp = sessionData.fbp;
     if (!enrichedUserData.fbc && sessionData.fbc) enrichedUserData.fbc = sessionData.fbc;
@@ -327,11 +298,11 @@ export async function POST(request: NextRequest) {
       if (event_name === "PageView") {
         bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_PAGEVIEW_MS || 120_000);
       } else if (event_name === "ViewContent") {
-        bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_VIEWCONTENT_MS || 120_000);
+        bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_VIEWCONTENT_MS || 600_000);
       } else if (event_name === "AddToCart") {
-        bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_ADDTOCART_MS || 120_000);
+        bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_ADDTOCART_MS || 600_000);
       } else if (event_name === "InitiateCheckout") {
-        bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_CHECKOUT_MS || 45_000);
+        bufferTimeoutMs = Number(process.env.META_BUFFER_TIMEOUT_CHECKOUT_MS || 300_000);
       }
     }
 
@@ -417,7 +388,7 @@ export async function POST(request: NextRequest) {
       event_name,
       event_id,
       event_source_url || "",
-      sessionData,
+      { ...sessionData, track_id },
       enrichedUserData,
       rawCustomData
     );
